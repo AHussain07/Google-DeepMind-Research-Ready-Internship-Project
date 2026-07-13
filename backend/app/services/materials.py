@@ -10,6 +10,7 @@ import random
 import re
 import tempfile
 import threading
+from collections import OrderedDict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -79,7 +80,14 @@ MATERIAL_TITLES = {
 # Keep the prompt within a sensible size; word count is a fair token proxy.
 MAX_MATERIAL_WORDS = 40_000
 
-_generations: dict[str, dict] = {}
+# Generated materials are held in memory only so they can be downloaded moments
+# later. Without a bound every generation would be retained for the life of the
+# process, so the oldest is evicted once the cap is reached. A download link
+# therefore does not survive a restart, which is why the frontend offers the
+# download immediately rather than storing the link.
+MAX_RETAINED_GENERATIONS = 50
+
+_generations: OrderedDict[str, dict] = OrderedDict()
 _lock = threading.Lock()
 
 
@@ -156,13 +164,19 @@ def generate_material(material_type: str, document_ids: list[str]) -> dict:
     }
     with _lock:
         _generations[generation_id] = record
+        while len(_generations) > MAX_RETAINED_GENERATIONS:
+            evicted, _ = _generations.popitem(last=False)  # oldest first
+            logger.info("Evicted generation %s to stay within the retention cap", evicted)
     return dict(record)
 
 
 def get_generation(generation_id: str) -> dict | None:
     with _lock:
         record = _generations.get(generation_id)
-        return dict(record) if record else None
+        if record is None:
+            return None
+        _generations.move_to_end(generation_id)  # recently downloaded, keep it
+        return dict(record)
 
 
 # --- PDF export, best effort -------------------------------------------------

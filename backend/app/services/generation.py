@@ -26,6 +26,18 @@ REFUSAL_MARKERS = ("cannot find", "can't find", "could not find", "do not contai
 
 
 def is_refusal(answer: str) -> bool:
+    """True when the answer used none of the retrieved material.
+
+    A citation is the deciding signal, because it is structural rather than
+    lexical: a refusal has nothing to cite, so anything carrying an [Sn] marker
+    is a grounded answer. Phrase matching alone misclassified answers that cite
+    their sources but note a gap in them ("the sources do not contain the exact
+    date"), which silently stripped their sources and skipped their
+    faithfulness score.
+    """
+    if CITATION_PATTERN.search(answer):
+        return False
+
     lowered = answer.lower()
     if not any(marker in lowered for marker in REFUSAL_MARKERS):
         return False

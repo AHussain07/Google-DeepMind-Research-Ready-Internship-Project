@@ -3,10 +3,8 @@
 export default function ConfidenceBadge({ confidence, retrievalStrength }) {
   if (confidence === undefined) return null
 
-  const level =
-    confidence === null ? 'na' : confidence >= 70 ? 'high' : 'medium'
-  const label =
-    confidence === null ? 'Confidence: n/a' : `Confidence: ${confidence}%`
+  const level = confidence === null ? 'na' : confidence >= 70 ? 'high' : 'medium'
+  const label = confidence === null ? 'Confidence: n/a' : `Confidence: ${confidence}%`
   const tooltip =
     retrievalStrength === null || retrievalStrength === undefined
       ? 'Share of the answer supported by your materials'

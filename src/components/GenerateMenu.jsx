@@ -20,8 +20,7 @@ export default function GenerateMenu({ documents }) {
   const [error, setError] = useState(null)
 
   const readyDocuments = documents.filter((doc) => doc.status === 'ready')
-  const activeLabel =
-    MATERIAL_TYPES.find((type) => type.id === materialType)?.label || ''
+  const activeLabel = MATERIAL_TYPES.find((type) => type.id === materialType)?.label || ''
 
   function open(typeId) {
     setMaterialType(typeId)
@@ -90,8 +89,8 @@ export default function GenerateMenu({ documents }) {
             {phase === 'pick' && (
               <>
                 <p className="modal-text">
-                  Choose the documents to generate from. The result uses only
-                  the material in the documents you pick.
+                  Choose the documents to generate from. The result uses only the material
+                  in the documents you pick.
                 </p>
                 {readyDocuments.length === 0 ? (
                   <p className="modal-empty">
@@ -136,8 +135,8 @@ export default function GenerateMenu({ documents }) {
               <div className="modal-working">
                 <span className="document-spinner" aria-hidden="true" />
                 <p className="modal-text">
-                  Generating your {activeLabel.toLowerCase()}. This can take a
-                  little while.
+                  Generating your {activeLabel.toLowerCase()}. This can take a little
+                  while.
                 </p>
               </div>
             )}

@@ -6,9 +6,7 @@ export default function DocumentsPanel({ documents, onUpload, onRemove }) {
     <aside className="documents">
       <header className="documents-header">
         <h2 className="documents-title">Study material</h2>
-        <p className="documents-subtitle">
-          The bot answers using the documents below.
-        </p>
+        <p className="documents-subtitle">The bot answers using the documents below.</p>
       </header>
 
       <UploadArea onFiles={onUpload} />
@@ -20,11 +18,7 @@ export default function DocumentsPanel({ documents, onUpload, onRemove }) {
       ) : (
         <ul className="documents-list">
           {documents.map((document) => (
-            <DocumentItem
-              key={document.id}
-              document={document}
-              onRemove={onRemove}
-            />
+            <DocumentItem key={document.id} document={document} onRemove={onRemove} />
           ))}
         </ul>
       )}

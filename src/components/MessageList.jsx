@@ -11,8 +11,8 @@ function EmptyState() {
       </div>
       <h2 className="empty-state-title">Ask about your study material</h2>
       <p className="empty-state-text">
-        Upload your notes on the right, then ask a question to get started. You
-        can pick a Direct, Hint based or Socratic answer for each question.
+        Upload your notes on the right, then ask a question to get started. You can pick a
+        Direct, Hint based or Socratic answer for each question.
       </p>
     </div>
   )
@@ -50,10 +50,7 @@ export default function MessageList({ messages, isResponding, isLoadingMessages 
   return (
     <div className="message-list">
       {messages.map((message) => (
-        <div
-          key={message.id}
-          className={`message message-${message.role}`}
-        >
+        <div key={message.id} className={`message message-${message.role}`}>
           <div className="message-bubble">{message.text}</div>
           {message.role === 'bot' && (
             <ConfidenceBadge

@@ -45,11 +45,7 @@ export default function MessageInput({ onSend, disabled }) {
       </div>
 
       <div className="composer-controls">
-        <ApproachDropdown
-          value={approach}
-          onChange={setApproach}
-          disabled={disabled}
-        />
+        <ApproachDropdown value={approach} onChange={setApproach} disabled={disabled} />
         <span className="composer-hint">
           Enter to send, Shift and Enter for a new line
         </span>

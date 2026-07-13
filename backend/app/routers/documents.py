@@ -15,6 +15,12 @@ logger = logging.getLogger(__name__)
 
 ALLOWED_EXTENSIONS = {".pdf": "pdf", ".pptx": "pptx"}
 
+# Uploads are streamed to disk in these chunks and refused past this size, so a
+# large file cannot be read into memory in one go. Lecture slides and notes sit
+# far below this; the limit exists to bound the damage, not to be reached.
+MAX_UPLOAD_BYTES = 50 * 1024 * 1024  # 50 MB
+UPLOAD_CHUNK_BYTES = 1024 * 1024  # 1 MB
+
 
 @router.get("/documents", response_model=list[DocumentOut])
 def list_documents() -> list[DocumentOut]:
@@ -38,16 +44,35 @@ async def upload_document(
             detail="Only PDF and PPTX files are supported. Please upload a .pdf or .pptx file.",
         )
 
-    content = await file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="The uploaded file is empty.")
-
     settings = get_settings()
     records = get_record_store()
 
     doc_id = new_id()
     destination = settings.upload_dir / f"{doc_id}{extension}"
-    destination.write_bytes(content)
+
+    # Stream to disk rather than reading the whole upload into memory, and stop
+    # as soon as the limit is passed so an oversized file is never fully read.
+    written = 0
+    try:
+        with destination.open("wb") as out:
+            while chunk := await file.read(UPLOAD_CHUNK_BYTES):
+                written += len(chunk)
+                if written > MAX_UPLOAD_BYTES:
+                    raise HTTPException(
+                        status_code=413,
+                        detail=(
+                            f"That file is too large. The limit is "
+                            f"{MAX_UPLOAD_BYTES // (1024 * 1024)} MB."
+                        ),
+                    )
+                out.write(chunk)
+    except HTTPException:
+        destination.unlink(missing_ok=True)  # do not leave a partial file behind
+        raise
+
+    if written == 0:
+        destination.unlink(missing_ok=True)
+        raise HTTPException(status_code=400, detail="The uploaded file is empty.")
 
     # The record starts as "indexing" and ingestion runs in the background,
     # so this request returns straight away and the frontend can poll.

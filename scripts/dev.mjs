@@ -12,7 +12,12 @@ import process from 'node:process'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const backendDir = join(root, 'backend')
 const isWin = process.platform === 'win32'
-const venvPython = join(backendDir, '.venv', isWin ? 'Scripts' : 'bin', isWin ? 'python.exe' : 'python')
+const venvPython = join(
+  backendDir,
+  '.venv',
+  isWin ? 'Scripts' : 'bin',
+  isWin ? 'python.exe' : 'python',
+)
 const combinedCert = join(backendDir, '.venv', 'cacert-combined.pem')
 
 const children = []

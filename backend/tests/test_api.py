@@ -1,0 +1,156 @@
+"""End-to-end API behaviour through FastAPI's TestClient.
+
+No network: the index starts empty, so /api/chat takes the refusal path and
+never reaches Gemini.
+"""
+
+import io
+
+from app.services import store
+
+
+class TestHealth:
+    def test_health_ok(self, client):
+        response = client.get("/api/health")
+        assert response.status_code == 200
+        assert response.json()["status"] == "ok"
+
+
+class TestDocuments:
+    def test_list_is_empty_initially(self, client):
+        assert client.get("/api/documents").json() == []
+
+    def test_rejects_unsupported_extension(self, client):
+        response = client.post(
+            "/api/documents",
+            files={"file": ("notes.txt", io.BytesIO(b"hello"), "text/plain")},
+        )
+        assert response.status_code == 400
+        assert "PDF and PPTX" in response.json()["detail"]
+
+    def test_rejects_empty_file(self, client):
+        response = client.post(
+            "/api/documents",
+            files={"file": ("empty.pdf", io.BytesIO(b""), "application/pdf")},
+        )
+        assert response.status_code == 400
+
+    def test_rejects_a_file_over_the_size_limit(self, client):
+        """Without a cap the whole upload is read into memory."""
+        from app.routers.documents import MAX_UPLOAD_BYTES
+
+        oversized = b"x" * (MAX_UPLOAD_BYTES + 1)
+        response = client.post(
+            "/api/documents",
+            files={"file": ("huge.pdf", io.BytesIO(oversized), "application/pdf")},
+        )
+        assert response.status_code == 413
+        assert "too large" in response.json()["detail"].lower()
+
+    def test_extension_check_is_case_insensitive(self, client):
+        response = client.post(
+            "/api/documents",
+            files={"file": ("NOTES.PDF", io.BytesIO(b"%PDF-1.4 fake"), "application/pdf")},
+        )
+        assert response.status_code == 201
+
+    def test_missing_document_is_404(self, client):
+        assert client.get("/api/documents/nope").status_code == 404
+        assert client.delete("/api/documents/nope").status_code == 404
+
+
+class TestConversations:
+    def test_create_returns_201_with_default_title(self, client):
+        response = client.post("/api/conversations")
+        assert response.status_code == 201
+        assert response.json()["title"] == "New chat"
+
+    def test_created_conversation_appears_in_the_list(self, client):
+        conv_id = client.post("/api/conversations").json()["id"]
+        listed = client.get("/api/conversations").json()
+        assert any(c["id"] == conv_id for c in listed)
+
+    def test_new_conversation_has_no_messages(self, client):
+        conv_id = client.post("/api/conversations").json()["id"]
+        assert client.get(f"/api/conversations/{conv_id}").json()["messages"] == []
+
+    def test_missing_conversation_is_404(self, client):
+        assert client.get("/api/conversations/does-not-exist").status_code == 404
+
+    def test_delete_removes_it(self, client):
+        conv_id = client.post("/api/conversations").json()["id"]
+        assert client.delete(f"/api/conversations/{conv_id}").status_code == 204
+        assert client.get(f"/api/conversations/{conv_id}").status_code == 404
+
+
+class TestChat:
+    def test_empty_index_gives_an_honest_refusal(self, client):
+        """With nothing indexed the tutor must say so rather than answering
+        from the model's own knowledge."""
+        response = client.post(
+            "/api/chat", json={"question": "What is a gene?", "approach": "direct"}
+        )
+        assert response.status_code == 200
+        body = response.json()
+        assert "cannot find" in body["answer"].lower()
+        assert body["sources"] == []
+        assert body["conversation_id"]
+
+    def test_whitespace_only_question_is_rejected(self, client):
+        # Passes Pydantic's min_length, so the router's strip() check catches it.
+        assert client.post("/api/chat", json={"question": "   "}).status_code == 400
+
+    def test_empty_question_is_rejected_by_validation(self, client):
+        assert client.post("/api/chat", json={"question": ""}).status_code == 422
+
+    def test_both_messages_are_persisted(self, client):
+        conv_id = client.post(
+            "/api/chat", json={"question": "What is a gene?", "approach": "direct"}
+        ).json()["conversation_id"]
+
+        messages = client.get(f"/api/conversations/{conv_id}").json()["messages"]
+        assert len(messages) == 2
+        assert [m["role"] for m in messages] == ["user", "bot"]
+
+    def test_conversation_is_titled_from_the_question(self, client):
+        conv_id = client.post(
+            "/api/chat", json={"question": "What is a gene?", "approach": "direct"}
+        ).json()["conversation_id"]
+        assert client.get(f"/api/conversations/{conv_id}").json()["title"].startswith(
+            "What is a gene"
+        )
+
+    def test_chat_reuses_an_existing_conversation(self, client):
+        conv_id = client.post("/api/conversations").json()["id"]
+        response = client.post(
+            "/api/chat",
+            json={"question": "What is a gene?", "conversation_id": conv_id},
+        )
+        assert response.json()["conversation_id"] == conv_id
+
+    def test_unknown_conversation_id_starts_a_new_one(self, client):
+        response = client.post(
+            "/api/chat", json={"question": "Hi?", "conversation_id": "ghost"}
+        )
+        assert response.status_code == 200
+        assert response.json()["conversation_id"] != "ghost"
+
+    def test_invalid_approach_is_rejected(self, client):
+        response = client.post(
+            "/api/chat", json={"question": "Hi?", "approach": "telepathy"}
+        )
+        assert response.status_code == 422
+
+
+class TestPersistence:
+    def test_conversation_survives_a_store_reload(self, client):
+        """The stores are module singletons; dropping them forces a read back
+        from disk, which is what happens on a real restart."""
+        conv_id = client.post(
+            "/api/chat", json={"question": "What is a gene?", "approach": "direct"}
+        ).json()["conversation_id"]
+
+        store._record_store = None  # force a reload from disk
+        reloaded = store.get_record_store().get_conversation(conv_id)
+        assert reloaded is not None
+        assert len(reloaded["messages"]) == 2
