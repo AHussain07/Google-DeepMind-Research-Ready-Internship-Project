@@ -39,9 +39,31 @@ Notes:
   2 GB). It loads in the background at startup, so a freshly uploaded document
   may sit on "indexing" for a few minutes the first time. After that it is
   cached and fast.
-- To run only the frontend against mocks is no longer the default. Use
-  `npm run dev:frontend` if you want Vite on its own, but API calls will fail
-  without the backend.
+- `npm run dev:frontend` runs Vite on its own, but API calls will fail without
+  the backend.
+
+## Tests, linting and evaluation
+
+```bash
+# Backend: 113 tests, hermetic (no network, no Gemini key, no model download)
+cd backend && pytest
+cd backend && ruff check app/ tests/ eval/
+
+# Frontend
+npm run lint
+npm run format:check
+npm run build
+
+# Evaluation: retrieval quality, refusal threshold sweep, faithfulness
+cd backend && python -m eval.run --corpus data/uploads/<your-deck>.pptx
+```
+
+Both suites run on every push via [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+The evaluation harness is what sets `MIN_SIMILARITY`, the threshold below which
+the tutor refuses to answer rather than guess. It is derived from a gold set of
+26 answerable and 10 out-of-scope questions, not picked by hand — see
+[backend/eval/README.md](backend/eval/README.md).
 
 ## Layout
 
