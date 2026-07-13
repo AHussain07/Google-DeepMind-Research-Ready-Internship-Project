@@ -1,0 +1,305 @@
+import { useEffect, useState } from 'react'
+import ChatHistory from './components/ChatHistory.jsx'
+import ConversationPanel from './components/ConversationPanel.jsx'
+import DocumentsPanel from './components/DocumentsPanel.jsx'
+import {
+  getConversations,
+  getMessages,
+  createConversation,
+  deleteConversation,
+  sendMessage,
+  getDocuments,
+  uploadDocument,
+  deleteDocument,
+} from './api/studyBot.js'
+
+const NEW_CHAT_TITLE = 'New chat'
+
+let localMessageCount = 0
+const makeMessageId = () => `msg-${Date.now()}-${localMessageCount++}`
+
+export default function App() {
+  const [conversations, setConversations] = useState([])
+  const [activeId, setActiveId] = useState(null)
+  const [messagesByConv, setMessagesByConv] = useState({})
+  const [documents, setDocuments] = useState([])
+  const [isResponding, setIsResponding] = useState(false)
+  const [isLoadingMessages, setIsLoadingMessages] = useState(false)
+
+  // Which side drawer is open on narrow screens.
+  const [openDrawer, setOpenDrawer] = useState(null) // 'history' | 'documents' | null
+
+  // Initial load of history and documents.
+  useEffect(() => {
+    let active = true
+
+    async function load() {
+      // The backend may still be starting when the page first opens (npm run
+      // dev launches both together), so keep retrying the initial load until
+      // it is up. Failed attempts already take about two seconds on Windows
+      // (refused connections are slow), so keep the extra wait short and the
+      // window generous rather than giving up and leaving the panels empty.
+      let convs = []
+      let docs = []
+      const maxAttempts = 60
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+          ;[convs, docs] = await Promise.all([getConversations(), getDocuments()])
+          break
+        } catch {
+          if (!active || attempt === maxAttempts - 1) return
+          await new Promise((resolve) => setTimeout(resolve, 500))
+        }
+      }
+      if (!active) return
+
+      setConversations(convs)
+      setDocuments(docs)
+
+      if (convs.length > 0) {
+        const first = convs[0]
+        setActiveId(first.id)
+        setIsLoadingMessages(true)
+        try {
+          // A couple of retries in case the backend is still warming up.
+          let messages = null
+          for (let attempt = 0; attempt < 3 && active; attempt++) {
+            try {
+              messages = await getMessages(first.id)
+              break
+            } catch {
+              await new Promise((resolve) => setTimeout(resolve, 800))
+            }
+          }
+          if (active && messages) {
+            setMessagesByConv((prev) => ({ ...prev, [first.id]: messages }))
+          }
+        } finally {
+          if (active) setIsLoadingMessages(false)
+        }
+      }
+    }
+
+    load()
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const activeMessages = activeId ? messagesByConv[activeId] || [] : []
+  const activeConversation = conversations.find((c) => c.id === activeId)
+  const activeTitle = activeConversation?.title || NEW_CHAT_TITLE
+
+  async function handleSelectConversation(id) {
+    setActiveId(id)
+    setOpenDrawer(null)
+    if (messagesByConv[id] === undefined) {
+      setIsLoadingMessages(true)
+      try {
+        const messages = await getMessages(id)
+        setMessagesByConv((prev) => ({ ...prev, [id]: messages }))
+      } finally {
+        setIsLoadingMessages(false)
+      }
+    }
+  }
+
+  async function handleDeleteConversation(id) {
+    const remaining = conversations.filter((c) => c.id !== id)
+    setConversations(remaining)
+    setMessagesByConv((prev) => {
+      const next = { ...prev }
+      delete next[id]
+      return next
+    })
+
+    // If the open chat was deleted, fall back to the next one, or an empty view.
+    if (activeId === id) {
+      const nextActive = remaining[0]
+      setActiveId(nextActive ? nextActive.id : null)
+      if (nextActive && messagesByConv[nextActive.id] === undefined) {
+        setIsLoadingMessages(true)
+        try {
+          const messages = await getMessages(nextActive.id)
+          setMessagesByConv((prev) => ({ ...prev, [nextActive.id]: messages }))
+        } finally {
+          setIsLoadingMessages(false)
+        }
+      }
+    }
+
+    try {
+      await deleteConversation(id)
+    } catch (error) {
+      window.alert(error.message || 'That chat could not be deleted.')
+    }
+  }
+
+  async function handleNewChat() {
+    const conv = await createConversation()
+    setConversations((prev) => [{ id: conv.id, title: conv.title }, ...prev])
+    setMessagesByConv((prev) => ({ ...prev, [conv.id]: [] }))
+    setActiveId(conv.id)
+    setOpenDrawer(null)
+  }
+
+  async function handleSend({ question, approach }) {
+    // Make sure a backend conversation exists to write into.
+    let conversationId = activeId
+    if (!conversationId) {
+      const conv = await createConversation()
+      conversationId = conv.id
+      setConversations((prev) => [{ id: conv.id, title: conv.title }, ...prev])
+      setMessagesByConv((prev) => ({ ...prev, [conv.id]: [] }))
+      setActiveId(conv.id)
+    }
+
+    const userMessage = {
+      id: makeMessageId(),
+      role: 'user',
+      text: question,
+      approach,
+    }
+
+    setMessagesByConv((prev) => ({
+      ...prev,
+      [conversationId]: [...(prev[conversationId] || []), userMessage],
+    }))
+
+    // Give an untitled conversation a title from its first question.
+    setConversations((prev) =>
+      prev.map((conv) =>
+        conv.id === conversationId && conv.title === NEW_CHAT_TITLE
+          ? { ...conv, title: truncateTitle(question) }
+          : conv,
+      ),
+    )
+
+    setIsResponding(true)
+    try {
+      const documentIds = documents
+        .filter((doc) => doc.status === 'ready')
+        .map((doc) => doc.id)
+
+      const { message, conversationId: returnedId } = await sendMessage({
+        question,
+        approach,
+        documentIds,
+        conversationId,
+      })
+      const targetId = returnedId || conversationId
+      setMessagesByConv((prev) => ({
+        ...prev,
+        [targetId]: [...(prev[targetId] || []), message],
+      }))
+    } catch (error) {
+      const message = {
+        id: makeMessageId(),
+        role: 'bot',
+        text: `Sorry, something went wrong. ${error.message || ''}`.trim(),
+        sources: [],
+      }
+      setMessagesByConv((prev) => ({
+        ...prev,
+        [conversationId]: [...(prev[conversationId] || []), message],
+      }))
+    } finally {
+      setIsResponding(false)
+    }
+  }
+
+  function handleUpload(files) {
+    files.forEach(async (file) => {
+      // Optimistically add the document, then let the api drive its status.
+      try {
+        await uploadDocument(file, (updated) => {
+          setDocuments((prev) => {
+            const exists = prev.some((doc) => doc.id === updated.id)
+            if (exists) {
+              return prev.map((doc) => (doc.id === updated.id ? updated : doc))
+            }
+            return [...prev, updated]
+          })
+        })
+      } catch (error) {
+        window.alert(error.message || 'That file could not be uploaded.')
+      }
+    })
+  }
+
+  async function handleRemoveDocument(id) {
+    setDocuments((prev) => prev.filter((doc) => doc.id !== id))
+    await deleteDocument(id)
+  }
+
+  return (
+    <div className="app">
+      <div className="mobile-bar">
+        <button
+          type="button"
+          className="mobile-toggle"
+          onClick={() => setOpenDrawer(openDrawer === 'history' ? null : 'history')}
+        >
+          Chats
+        </button>
+        <span className="mobile-title">{activeTitle}</span>
+        <button
+          type="button"
+          className="mobile-toggle"
+          onClick={() => setOpenDrawer(openDrawer === 'documents' ? null : 'documents')}
+        >
+          Material
+        </button>
+      </div>
+
+      <div className="layout">
+        <div
+          className={`panel panel-left${openDrawer === 'history' ? ' panel-open' : ''}`}
+        >
+          <ChatHistory
+            conversations={conversations}
+            activeConversationId={activeId}
+            onSelect={handleSelectConversation}
+            onNewChat={handleNewChat}
+            onDelete={handleDeleteConversation}
+          />
+        </div>
+
+        <div className="panel panel-centre">
+          <ConversationPanel
+            title={activeTitle}
+            messages={activeMessages}
+            isResponding={isResponding}
+            isLoadingMessages={isLoadingMessages}
+            onSend={handleSend}
+            documents={documents}
+          />
+        </div>
+
+        <div
+          className={`panel panel-right${openDrawer === 'documents' ? ' panel-open' : ''}`}
+        >
+          <DocumentsPanel
+            documents={documents}
+            onUpload={handleUpload}
+            onRemove={handleRemoveDocument}
+          />
+        </div>
+
+        {openDrawer && (
+          <button
+            type="button"
+            className="drawer-backdrop"
+            aria-label="Close panel"
+            onClick={() => setOpenDrawer(null)}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+function truncateTitle(text) {
+  const clean = text.trim().replace(/\s+/g, ' ')
+  return clean.length > 40 ? `${clean.slice(0, 40)}…` : clean
+}

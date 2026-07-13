@@ -1,0 +1,17 @@
+fastapi>=0.111
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.7
+pydantic-settings>=2.2
+numpy>=1.26
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+google-genai>=1.0
+PyMuPDF>=1.24
+python-pptx>=0.6.23
+markdown>=3.5
+fpdf2>=2.7
+genanki>=0.13
+# Optional, nicer PDF output than fpdf2 but needs system libraries (GTK on
+# Windows). The app falls back to fpdf2 when it is missing.
+# weasyprint>=62
