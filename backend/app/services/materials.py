@@ -10,7 +10,7 @@ import random
 import re
 import tempfile
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .. import prompts
@@ -143,7 +143,7 @@ def generate_material(material_type: str, document_ids: list[str]) -> dict:
         raise MaterialError("Generation returned no content. Please try again.")
 
     generation_id = new_id()
-    date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    date = datetime.now(UTC).strftime("%Y-%m-%d")
     filename = f"{material_type.replace('_', '-')}-{date}"
     record = {
         "generation_id": generation_id,

@@ -1,0 +1,49 @@
+[project]
+name = "study-bot-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # bugbear
+    "SIM", # simplify
+]
+ignore = [
+    # Line length is left to the formatter; several long log lines and prompt
+    # strings read better unwrapped.
+    "E501",
+    # SIM108 wants a ternary where the if/else block is clearer.
+    "SIM108",
+    # SIM115 wants a context manager, but genanki only writes to a named path,
+    # so the temp file must outlive the `with` block. It is closed in a finally.
+    "SIM115",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# B008 flags calls in argument defaults, but `file: UploadFile = File(...)` is
+# how FastAPI declares parameters. Not a bug here.
+"app/routers/*" = ["B008"]
+# Heavy imports (torch, PyMuPDF, python-pptx) are deliberately made inside
+# functions to keep API startup fast, so they cannot sit at the top of the file.
+"app/services/*" = ["E402"]
+# Tests and eval scripts set environment variables before importing the app,
+# so their imports cannot all sit at the top either.
+"tests/*" = ["E402"]
+"eval/*" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Keep output quiet but show which test failed and why.
+addopts = "-q --strict-markers"
+markers = [
+    "llm: needs a live Gemini API key (deselect with -m 'not llm')",
+    "embeddings: needs the BGE-M3 model downloaded (deselect with -m 'not embeddings')",
+]

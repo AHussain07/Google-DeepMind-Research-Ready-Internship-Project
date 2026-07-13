@@ -1,5 +1,6 @@
 import logging
 import time
+from contextlib import suppress
 from pathlib import Path
 
 from fastapi import APIRouter, BackgroundTasks, File, HTTPException, UploadFile
@@ -78,7 +79,6 @@ def delete_document(document_id: str) -> None:
     get_vector_store().remove_document(document_id)
 
     if doc.get("path"):
-        try:
+        # The index and record are already gone, so a stray file is harmless.
+        with suppress(OSError):
             Path(doc["path"]).unlink(missing_ok=True)
-        except OSError:
-            pass  # the index and record are already gone, a stray file is harmless

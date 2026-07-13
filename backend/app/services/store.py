@@ -11,7 +11,7 @@ import json
 import os
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import faiss
@@ -23,7 +23,7 @@ EMBEDDING_DIM = 1024  # BGE-M3 dense vector size
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def new_id() -> str:
@@ -66,7 +66,7 @@ class VectorStore:
         with self.lock:
             ids = np.arange(self.next_id, self.next_id + len(metadatas), dtype="int64")
             self.index.add_with_ids(embeddings, ids)
-            for chunk_id, meta in zip(ids.tolist(), metadatas):
+            for chunk_id, meta in zip(ids.tolist(), metadatas, strict=True):
                 self.chunks[chunk_id] = meta
             self.next_id += len(metadatas)
             self._save()
@@ -91,7 +91,7 @@ class VectorStore:
             allowed = set(document_ids) if document_ids else None
 
             results = []
-            for score, chunk_id in zip(scores[0].tolist(), ids[0].tolist()):
+            for score, chunk_id in zip(scores[0].tolist(), ids[0].tolist(), strict=True):
                 if chunk_id == -1:
                     continue
                 meta = self.chunks.get(chunk_id)

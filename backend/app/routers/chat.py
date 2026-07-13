@@ -32,7 +32,7 @@ def chat(request: ChatRequest) -> ChatResponse:
             document_ids=request.document_ids,
         )
     except LLMNotConfiguredError as error:
-        raise HTTPException(status_code=503, detail=str(error))
+        raise HTTPException(status_code=503, detail=str(error)) from error
 
     records.append_message(
         conversation["id"],

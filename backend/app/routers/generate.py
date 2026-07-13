@@ -14,9 +14,9 @@ def generate_material(request: GenerateRequest) -> GenerateResponse:
     try:
         record = materials.generate_material(request.material_type, request.document_ids)
     except materials.MaterialError as error:
-        raise HTTPException(status_code=400, detail=str(error))
+        raise HTTPException(status_code=400, detail=str(error)) from error
     except LLMNotConfiguredError as error:
-        raise HTTPException(status_code=503, detail=str(error))
+        raise HTTPException(status_code=503, detail=str(error)) from error
     return GenerateResponse(**record)
 
 
