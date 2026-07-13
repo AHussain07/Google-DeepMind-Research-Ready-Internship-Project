@@ -115,6 +115,9 @@ export async function sendMessage({ question, approach, documentIds, conversatio
 
   return {
     conversationId: data.conversation_id,
+    // The backend names an untitled conversation after its first question, so
+    // its title is authoritative and the UI adopts it rather than guessing.
+    title: data.title,
     message: {
       id: `bot-${Date.now()}`,
       role: 'bot',

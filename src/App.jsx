@@ -185,11 +185,14 @@ export default function App() {
       [conversationId]: [...(prev[conversationId] || []), userMessage],
     }))
 
-    // Give an untitled conversation a title from its first question.
+    // Show the question as the title straight away so the sidebar does not sit
+    // on "New chat" while the answer is generated. This is provisional: the
+    // backend owns the naming rule and its title replaces this one below. The
+    // history row truncates with an ellipsis in CSS, so the length is fine.
     setConversations((prev) =>
       prev.map((conv) =>
         conv.id === conversationId && conv.title === NEW_CHAT_TITLE
-          ? { ...conv, title: truncateTitle(question) }
+          ? { ...conv, title: question }
           : conv,
       ),
     )
@@ -200,7 +203,11 @@ export default function App() {
         .filter((doc) => doc.status === 'ready')
         .map((doc) => doc.id)
 
-      const { message, conversationId: returnedId } = await sendMessage({
+      const {
+        message,
+        conversationId: returnedId,
+        title,
+      } = await sendMessage({
         question,
         approach,
         documentIds,
@@ -211,6 +218,13 @@ export default function App() {
         ...prev,
         [targetId]: [...(prev[targetId] || []), message],
       }))
+
+      // Adopt the backend's title, replacing the provisional one set above.
+      if (title) {
+        setConversations((prev) =>
+          prev.map((conv) => (conv.id === targetId ? { ...conv, title } : conv)),
+        )
+      }
     } catch (error) {
       const message = {
         id: makeMessageId(),
@@ -327,9 +341,4 @@ export default function App() {
       <Toast message={error} onDismiss={dismissError} />
     </div>
   )
-}
-
-function truncateTitle(text) {
-  const clean = text.trim().replace(/\s+/g, ' ')
-  return clean.length > 40 ? `${clean.slice(0, 40)}…` : clean
 }

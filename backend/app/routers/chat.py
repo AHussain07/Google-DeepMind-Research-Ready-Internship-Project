@@ -59,10 +59,15 @@ def chat(request: ChatRequest) -> ChatResponse:
         },
     )
 
+    # Read the title back rather than deriving it here: append_message is what
+    # names an untitled conversation after its first question.
+    updated = records.get_conversation(conversation["id"])
+
     return ChatResponse(
         answer=answer,
         sources=sources,
         conversation_id=conversation["id"],
+        title=updated["title"] if updated else conversation["title"],
         confidence=confidence,
         retrieval_strength=retrieval_strength,
     )

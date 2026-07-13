@@ -25,6 +25,10 @@ class ChatResponse(BaseModel):
     answer: str
     sources: list[Source]
     conversation_id: str
+    # The conversation's title after this message. An untitled conversation is
+    # named after its first question, and the rule for doing so lives in the
+    # store: returning the result means the frontend never has to reimplement it.
+    title: str
     # Faithfulness based confidence, 0 to 100. None when not applicable
     # (refusals, scoring disabled, or the check failed).
     confidence: int | None = None

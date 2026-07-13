@@ -120,6 +120,20 @@ class TestChat:
             "What is a gene"
         )
 
+    def test_chat_returns_the_canonical_title(self, client):
+        """The frontend adopts this rather than reimplementing the naming rule,
+        so it has to match what the store actually stored."""
+        body = client.post(
+            "/api/chat", json={"question": "What is a gene?", "approach": "direct"}
+        ).json()
+        stored = client.get(f"/api/conversations/{body['conversation_id']}").json()
+        assert body["title"] == stored["title"]
+
+    def test_long_question_title_is_truncated_by_the_backend(self, client):
+        body = client.post("/api/chat", json={"question": "w " * 100}).json()
+        assert body["title"].endswith("…")
+        assert len(body["title"]) == 41
+
     def test_chat_reuses_an_existing_conversation(self, client):
         conv_id = client.post("/api/conversations").json()["id"]
         response = client.post(
