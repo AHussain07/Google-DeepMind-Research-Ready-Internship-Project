@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { generateMaterial, materialDownloadUrl } from '../api/studyBot.js'
+import Markdown from './Markdown.jsx'
 
 const MATERIAL_TYPES = [
   { id: 'summary', label: 'Summary' },
@@ -143,7 +144,7 @@ export default function GenerateMenu({ documents }) {
 
             {phase === 'done' && result && (
               <>
-                <pre className="modal-preview">{preview}</pre>
+                <Markdown className="modal-preview">{preview}</Markdown>
                 <div className="modal-actions">
                   <button type="button" className="modal-secondary" onClick={close}>
                     Close

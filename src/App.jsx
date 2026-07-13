@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import ChatHistory from './components/ChatHistory.jsx'
 import ConversationPanel from './components/ConversationPanel.jsx'
 import DocumentsPanel from './components/DocumentsPanel.jsx'
+import Toast from './components/Toast.jsx'
 import {
   getConversations,
   getMessages,
@@ -25,6 +26,9 @@ export default function App() {
   const [documents, setDocuments] = useState([])
   const [isResponding, setIsResponding] = useState(false)
   const [isLoadingMessages, setIsLoadingMessages] = useState(false)
+  const [error, setError] = useState(null)
+
+  const dismissError = useCallback(() => setError(null), [])
 
   // Which side drawer is open on narrow screens.
   const [openDrawer, setOpenDrawer] = useState(null) // 'history' | 'documents' | null
@@ -98,6 +102,8 @@ export default function App() {
       try {
         const messages = await getMessages(id)
         setMessagesByConv((prev) => ({ ...prev, [id]: messages }))
+      } catch (err) {
+        setError(err.message || 'That chat could not be loaded.')
       } finally {
         setIsLoadingMessages(false)
       }
@@ -122,6 +128,8 @@ export default function App() {
         try {
           const messages = await getMessages(nextActive.id)
           setMessagesByConv((prev) => ({ ...prev, [nextActive.id]: messages }))
+        } catch (err) {
+          setError(err.message || 'That chat could not be loaded.')
         } finally {
           setIsLoadingMessages(false)
         }
@@ -131,27 +139,38 @@ export default function App() {
     try {
       await deleteConversation(id)
     } catch (error) {
-      window.alert(error.message || 'That chat could not be deleted.')
+      // Put the chat back: it still exists on the server.
+      setConversations(conversations)
+      setError(error.message || 'That chat could not be deleted.')
     }
   }
 
   async function handleNewChat() {
-    const conv = await createConversation()
-    setConversations((prev) => [{ id: conv.id, title: conv.title }, ...prev])
-    setMessagesByConv((prev) => ({ ...prev, [conv.id]: [] }))
-    setActiveId(conv.id)
-    setOpenDrawer(null)
+    try {
+      const conv = await createConversation()
+      setConversations((prev) => [{ id: conv.id, title: conv.title }, ...prev])
+      setMessagesByConv((prev) => ({ ...prev, [conv.id]: [] }))
+      setActiveId(conv.id)
+      setOpenDrawer(null)
+    } catch (err) {
+      setError(err.message || 'A new chat could not be started.')
+    }
   }
 
   async function handleSend({ question, approach }) {
     // Make sure a backend conversation exists to write into.
     let conversationId = activeId
     if (!conversationId) {
-      const conv = await createConversation()
-      conversationId = conv.id
-      setConversations((prev) => [{ id: conv.id, title: conv.title }, ...prev])
-      setMessagesByConv((prev) => ({ ...prev, [conv.id]: [] }))
-      setActiveId(conv.id)
+      try {
+        const conv = await createConversation()
+        conversationId = conv.id
+        setConversations((prev) => [{ id: conv.id, title: conv.title }, ...prev])
+        setMessagesByConv((prev) => ({ ...prev, [conv.id]: [] }))
+        setActiveId(conv.id)
+      } catch (err) {
+        setError(err.message || 'A new chat could not be started.')
+        return
+      }
     }
 
     const userMessage = {
@@ -222,14 +241,23 @@ export default function App() {
           })
         })
       } catch (error) {
-        window.alert(error.message || 'That file could not be uploaded.')
+        setError(`${file.name} could not be uploaded. ${error.message || ''}`.trim())
       }
     })
   }
 
   async function handleRemoveDocument(id) {
+    // Remove it optimistically so the list feels responsive, but keep the
+    // previous state: if the delete fails the document is still indexed on the
+    // server, and leaving it out of the list would be a lie.
+    const previous = documents
     setDocuments((prev) => prev.filter((doc) => doc.id !== id))
-    await deleteDocument(id)
+    try {
+      await deleteDocument(id)
+    } catch (error) {
+      setDocuments(previous)
+      setError(error.message || 'That document could not be removed.')
+    }
   }
 
   return (
@@ -295,6 +323,8 @@ export default function App() {
           />
         )}
       </div>
+
+      <Toast message={error} onDismiss={dismissError} />
     </div>
   )
 }

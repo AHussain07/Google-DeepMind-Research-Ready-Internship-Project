@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import ConfidenceBadge from './ConfidenceBadge.jsx'
+import Markdown from './Markdown.jsx'
 import SourceChips from './SourceChips.jsx'
 import TypingIndicator from './TypingIndicator.jsx'
 
@@ -48,10 +49,21 @@ export default function MessageList({ messages, isResponding, isLoadingMessages 
   }
 
   return (
-    <div className="message-list">
+    // aria-live announces each new answer to a screen reader as it arrives.
+    // "polite" waits for the user to finish what they are doing; the tutor's
+    // reply is not urgent enough to interrupt them mid-sentence.
+    <div className="message-list" role="log" aria-live="polite" aria-atomic="false">
       {messages.map((message) => (
         <div key={message.id} className={`message message-${message.role}`}>
-          <div className="message-bubble">{message.text}</div>
+          {/* The student's own text is shown verbatim; only the model replies
+              in Markdown, so only those are rendered as Markdown. */}
+          {message.role === 'bot' ? (
+            <div className="message-bubble">
+              <Markdown>{message.text}</Markdown>
+            </div>
+          ) : (
+            <div className="message-bubble">{message.text}</div>
+          )}
           {message.role === 'bot' && (
             <ConfidenceBadge
               confidence={message.confidence}
