@@ -5,6 +5,7 @@ never reaches Gemini.
 """
 
 import io
+import json
 
 from app.services import store
 
@@ -154,6 +155,63 @@ class TestChat:
             "/api/chat", json={"question": "Hi?", "approach": "telepathy"}
         )
         assert response.status_code == 422
+
+
+class TestChatStream:
+    """The streaming endpoint. On an empty index it takes the refusal path, so
+    these run without Gemini."""
+
+    def _events(self, client, payload) -> list[dict]:
+        response = client.post("/api/chat/stream", json=payload)
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("text/event-stream")
+
+        events = []
+        for block in response.text.split("\n\n"):
+            for line in block.split("\n"):
+                if line.startswith("data: "):
+                    events.append(json.loads(line[6:]))
+        return events
+
+    def test_stream_starts_with_the_conversation_id(self, client):
+        """Sent before generation so the frontend can adopt the conversation
+        even if the answer then fails."""
+        events = self._events(client, {"question": "What is a gene?"})
+        assert events[0]["type"] == "start"
+        assert events[0]["conversation_id"]
+
+    def test_stream_ends_with_a_done_event(self, client):
+        events = self._events(client, {"question": "What is a gene?"})
+        assert events[-1]["type"] == "done"
+        assert "cannot find" in events[-1]["answer"].lower()
+        assert events[-1]["sources"] == []
+        assert events[-1]["title"].startswith("What is a gene")
+
+    def test_tokens_concatenate_to_the_final_answer(self, client):
+        events = self._events(client, {"question": "What is a gene?"})
+        tokens = "".join(e["text"] for e in events if e["type"] == "token")
+        done = events[-1]
+        assert tokens.strip() == done["answer"].strip()
+
+    def test_stream_persists_both_messages(self, client):
+        """The stream must store the exchange, exactly as /api/chat does."""
+        events = self._events(client, {"question": "What is a gene?"})
+        conv_id = events[-1]["conversation_id"]
+
+        messages = client.get(f"/api/conversations/{conv_id}").json()["messages"]
+        assert len(messages) == 2
+        assert [m["role"] for m in messages] == ["user", "bot"]
+
+    def test_stream_reuses_an_existing_conversation(self, client):
+        conv_id = client.post("/api/conversations").json()["id"]
+        events = self._events(
+            client, {"question": "What is a gene?", "conversation_id": conv_id}
+        )
+        assert events[0]["conversation_id"] == conv_id
+        assert events[-1]["conversation_id"] == conv_id
+
+    def test_blank_question_is_rejected_before_streaming(self, client):
+        assert client.post("/api/chat/stream", json={"question": "   "}).status_code == 400
 
 
 class TestPersistence:

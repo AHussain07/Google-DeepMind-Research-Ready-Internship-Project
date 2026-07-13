@@ -7,6 +7,7 @@ and the frontend receives one source per document with its locations merged.
 """
 
 import re
+from collections.abc import Iterator
 
 from .. import prompts
 from ..config import get_settings
@@ -126,22 +127,23 @@ def extract_sources(answer: str, groups: list[dict]) -> list[dict]:
     return sources
 
 
-def answer_question(
+def _prepare(
     question: str,
-    approach: str,
     history: list[dict],
-    document_ids: list[str] | None = None,
-) -> tuple[str, list[dict], int | None, float | None]:
-    """Retrieve, generate, cite and score.
-    Returns (answer, sources, confidence, retrieval_strength)."""
+    document_ids: list[str] | None,
+) -> tuple[list[dict] | None, str, str, float | None]:
+    """Retrieve and build the prompt.
+
+    Returns (groups, context, user_prompt, retrieval_strength). `groups` is None
+    when nothing cleared the similarity threshold, which is the refusal case:
+    answering from barely related chunks would be guessing.
+    """
     settings = get_settings()
     chunks = retrieval.retrieve(question, document_ids)
     strength = confidence.retrieval_strength(chunks)
 
-    # Refuse when nothing clears the similarity threshold: answering from
-    # barely related chunks would be guessing, and confidence does not apply.
     if not chunks or max(chunk["score"] for chunk in chunks) < settings.min_similarity:
-        return NOT_FOUND_ANSWER, [], None, strength
+        return None, "", "", strength
 
     groups = group_chunks_by_document(chunks)
     context = build_context(groups)
@@ -152,15 +154,88 @@ def answer_question(
         parts += ["", "CONVERSATION SO FAR:", history_block]
     parts += ["", "STUDENT QUESTION:", question]
 
-    answer = llm.generate(
-        system_prompt=prompts.system_prompt_for(approach),
-        user_prompt="\n".join(parts),
-    )
+    return groups, context, "\n".join(parts), strength
 
-    # A refusal used none of the retrieved material: no sources, and no
-    # faithfulness call on an answer that makes no claims from the sources.
+
+def _finalise(
+    answer: str,
+    groups: list[dict],
+    context: str,
+    strength: float | None,
+) -> tuple[str, list[dict], int | None, float | None]:
+    """Cite and score a completed answer.
+
+    A refusal used none of the retrieved material, so it gets no sources and no
+    faithfulness call: there are no claims drawn from the sources to check.
+    """
     if is_refusal(answer):
         return answer, [], None, strength
 
     score = confidence.faithfulness_score(answer, context)
     return answer, extract_sources(answer, groups), score, strength
+
+
+def answer_question(
+    question: str,
+    approach: str,
+    history: list[dict],
+    document_ids: list[str] | None = None,
+) -> tuple[str, list[dict], int | None, float | None]:
+    """Retrieve, generate, cite and score.
+    Returns (answer, sources, confidence, retrieval_strength)."""
+    groups, context, user_prompt, strength = _prepare(question, history, document_ids)
+    if groups is None:
+        return NOT_FOUND_ANSWER, [], None, strength
+
+    answer = llm.generate(
+        system_prompt=prompts.system_prompt_for(approach),
+        user_prompt=user_prompt,
+    )
+    return _finalise(answer, groups, context, strength)
+
+
+def answer_question_stream(
+    question: str,
+    approach: str,
+    history: list[dict],
+    document_ids: list[str] | None = None,
+) -> Iterator[dict]:
+    """The same pipeline, but yielding the answer as it is generated.
+
+    Yields {"type": "token", "text": ...} zero or more times, then exactly one
+    {"type": "done", ...} carrying the sources, confidence and retrieval
+    strength. Faithfulness needs the whole answer, so it is scored after the
+    last token: the student reads the reply while it is being checked, instead
+    of waiting on two sequential Gemini calls before seeing anything.
+    """
+    groups, context, user_prompt, strength = _prepare(question, history, document_ids)
+
+    if groups is None:
+        yield {"type": "token", "text": NOT_FOUND_ANSWER}
+        yield {
+            "type": "done",
+            "answer": NOT_FOUND_ANSWER,
+            "sources": [],
+            "confidence": None,
+            "retrieval_strength": strength,
+        }
+        return
+
+    pieces: list[str] = []
+    for piece in llm.generate_stream(
+        system_prompt=prompts.system_prompt_for(approach),
+        user_prompt=user_prompt,
+    ):
+        pieces.append(piece)
+        yield {"type": "token", "text": piece}
+
+    answer = "".join(pieces).strip()
+    answer, sources, score, strength = _finalise(answer, groups, context, strength)
+
+    yield {
+        "type": "done",
+        "answer": answer,
+        "sources": sources,
+        "confidence": score,
+        "retrieval_strength": strength,
+    }

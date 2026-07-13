@@ -6,6 +6,7 @@ export default function ConversationPanel({
   title,
   messages,
   isResponding,
+  isStreaming,
   isLoadingMessages,
   onSend,
   documents,
@@ -17,9 +18,12 @@ export default function ConversationPanel({
         <GenerateMenu documents={documents} />
       </header>
 
+      {/* Once tokens start arriving the answer itself is the progress
+          indicator, so the typing dots stand down. The input stays disabled
+          until the whole exchange is finished and scored. */}
       <MessageList
         messages={messages}
-        isResponding={isResponding}
+        isResponding={isResponding && !isStreaming}
         isLoadingMessages={isLoadingMessages}
       />
 

@@ -8,7 +8,7 @@ import {
   getMessages,
   createConversation,
   deleteConversation,
-  sendMessage,
+  sendMessageStream,
   getDocuments,
   uploadDocument,
   deleteDocument,
@@ -25,6 +25,9 @@ export default function App() {
   const [messagesByConv, setMessagesByConv] = useState({})
   const [documents, setDocuments] = useState([])
   const [isResponding, setIsResponding] = useState(false)
+  // True once the first token of an answer has arrived, so the typing dots can
+  // give way to the answer itself.
+  const [isStreaming, setIsStreaming] = useState(false)
   const [isLoadingMessages, setIsLoadingMessages] = useState(false)
   const [error, setError] = useState(null)
 
@@ -198,6 +201,13 @@ export default function App() {
     )
 
     setIsResponding(true)
+
+    // The bot's bubble is created empty and filled as tokens arrive, so the
+    // student reads the answer forming instead of watching a typing indicator
+    // through two sequential Gemini calls.
+    const streamingId = makeMessageId()
+    let streamStarted = false
+
     try {
       const documentIds = documents
         .filter((doc) => doc.status === 'ready')
@@ -207,17 +217,50 @@ export default function App() {
         message,
         conversationId: returnedId,
         title,
-      } = await sendMessage({
-        question,
-        approach,
-        documentIds,
-        conversationId,
-      })
+      } = await sendMessageStream(
+        { question, approach, documentIds, conversationId },
+        {
+          onToken: (text) => {
+            setIsStreaming(true)
+            setMessagesByConv((prev) => {
+              const existing = prev[conversationId] || []
+              if (!streamStarted) {
+                streamStarted = true
+                return {
+                  ...prev,
+                  [conversationId]: [
+                    ...existing,
+                    { id: streamingId, role: 'bot', text, sources: [] },
+                  ],
+                }
+              }
+              return {
+                ...prev,
+                [conversationId]: existing.map((m) =>
+                  m.id === streamingId ? { ...m, text } : m,
+                ),
+              }
+            })
+          },
+        },
+      )
+
       const targetId = returnedId || conversationId
-      setMessagesByConv((prev) => ({
-        ...prev,
-        [targetId]: [...(prev[targetId] || []), message],
-      }))
+
+      // Replace the streamed placeholder with the finished message, which
+      // carries the sources and the confidence score the stream could not.
+      setMessagesByConv((prev) => {
+        const existing = prev[targetId] || []
+        const replaced = existing.some((m) => m.id === streamingId)
+        return {
+          ...prev,
+          [targetId]: replaced
+            ? existing.map((m) =>
+                m.id === streamingId ? { ...message, id: streamingId } : m,
+              )
+            : [...existing, message],
+        }
+      })
 
       // Adopt the backend's title, replacing the provisional one set above.
       if (title) {
@@ -226,6 +269,13 @@ export default function App() {
         )
       }
     } catch (error) {
+      // Drop a half-streamed bubble rather than leaving a truncated answer.
+      setMessagesByConv((prev) => ({
+        ...prev,
+        [conversationId]: (prev[conversationId] || []).filter(
+          (m) => m.id !== streamingId,
+        ),
+      }))
       const message = {
         id: makeMessageId(),
         role: 'bot',
@@ -238,6 +288,7 @@ export default function App() {
       }))
     } finally {
       setIsResponding(false)
+      setIsStreaming(false)
     }
   }
 
@@ -312,6 +363,7 @@ export default function App() {
             title={activeTitle}
             messages={activeMessages}
             isResponding={isResponding}
+            isStreaming={isStreaming}
             isLoadingMessages={isLoadingMessages}
             onSend={handleSend}
             documents={documents}

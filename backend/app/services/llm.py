@@ -5,6 +5,7 @@ without touching the rest of the code.
 """
 
 import threading
+from collections.abc import Iterator
 
 from ..config import get_settings
 
@@ -52,3 +53,31 @@ def generate(
         ),
     )
     return (response.text or "").strip()
+
+
+def generate_stream(
+    system_prompt: str,
+    user_prompt: str,
+    temperature: float = 0.2,
+) -> Iterator[str]:
+    """Yield the answer in pieces as the model produces it.
+
+    Used by the streaming chat endpoint so the student sees the reply forming
+    rather than waiting on the whole thing. Faithfulness scoring still needs the
+    complete answer, so it runs after the stream finishes.
+    """
+    from google.genai import types
+
+    settings = get_settings()
+    client = _get_client()
+    stream = client.models.generate_content_stream(
+        model=settings.gemini_model,
+        contents=user_prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=system_prompt,
+            temperature=temperature,
+        ),
+    )
+    for chunk in stream:
+        if chunk.text:
+            yield chunk.text

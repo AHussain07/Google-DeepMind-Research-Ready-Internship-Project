@@ -129,6 +129,94 @@ export async function sendMessage({ question, approach, documentIds, conversatio
   }
 }
 
+/*
+ * The same request as sendMessage, but streamed.
+ *
+ * The backend answers with Server-Sent Events: `token` events as the model
+ * produces text, then one `done` event carrying the sources, confidence and
+ * title. onToken is called with each piece so the UI can show the reply
+ * forming; the resolved value is the finished message.
+ *
+ * EventSource cannot be used because it only issues GET requests and this needs
+ * a JSON body, so the stream is read off fetch's response body directly.
+ */
+export async function sendMessageStream(
+  { question, approach, documentIds, conversationId },
+  { onToken, onStart } = {},
+) {
+  const response = await fetch(`${BASE}/chat/stream`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      question,
+      approach,
+      conversation_id: conversationId ?? null,
+      document_ids: documentIds && documentIds.length ? documentIds : null,
+    }),
+  })
+
+  if (!response.ok || !response.body) {
+    let detail = response.statusText
+    try {
+      detail = (await response.json()).detail || detail
+    } catch {
+      // Non JSON error body, keep the status text.
+    }
+    throw new Error(detail)
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let text = ''
+  let final = null
+
+  // An SSE event ends at a blank line. A chunk off the wire can split an event
+  // anywhere, so incomplete tails stay in the buffer until the rest arrives.
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+
+    buffer += decoder.decode(value, { stream: true })
+    const events = buffer.split('\n\n')
+    buffer = events.pop() ?? ''
+
+    for (const event of events) {
+      const line = event.split('\n').find((l) => l.startsWith('data: '))
+      if (!line) continue
+
+      const payload = JSON.parse(line.slice(6))
+      if (payload.type === 'token') {
+        text += payload.text
+        onToken?.(text)
+      } else if (payload.type === 'start') {
+        onStart?.(payload.conversation_id)
+      } else if (payload.type === 'done') {
+        final = payload
+      } else if (payload.type === 'error') {
+        throw new Error(payload.detail)
+      }
+    }
+  }
+
+  if (!final) throw new Error('The answer was cut short. Please try again.')
+
+  return {
+    conversationId: final.conversation_id,
+    title: final.title,
+    message: {
+      id: `bot-${Date.now()}`,
+      role: 'bot',
+      // The accumulated text and the final answer agree, but the backend's copy
+      // is the one that was stored and scored, so it wins.
+      text: final.answer || text,
+      sources: (final.sources || []).map(formatSource),
+      confidence: final.confidence ?? null,
+      retrievalStrength: final.retrieval_strength ?? null,
+    },
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Generate (study materials)
 // ---------------------------------------------------------------------------

@@ -42,6 +42,7 @@ Notes:
 | Method | Path | Purpose |
 | --- | --- | --- |
 | POST | `/api/chat` | Ask a question. Body: `question`, `approach` (`direct`, `hint`, `socratic`), optional `conversation_id`, optional `document_ids`. Returns `answer`, `sources`, `conversation_id`, `title` (the conversation's name, which the backend derives from the first question), `confidence` (0 to 100 faithfulness score, null when not applicable) and `retrieval_strength` (0 to 1 mean similarity of the retrieved chunks). |
+| POST | `/api/chat/stream` | The same answer, streamed as Server-Sent Events. Emits `start` (carrying the `conversation_id`), then `token` events as the model generates, then one `done` event with `answer`, `sources`, `confidence`, `retrieval_strength` and `title`. Failures after the stream opens arrive as an `error` event, since the status code is already sent. This is what the frontend uses. |
 | POST | `/api/generate` | Generate study material. Body: `material_type` (`summary`, `flashcards`, `faq`, `study_guide`) and `document_ids` (non empty). Returns the Markdown `content`, a `generation_id`, a suggested `filename` and `pdf_available`. |
 | GET | `/api/generate/{id}/download?format=markdown\|pdf` | Download the generated material as a file. Markdown always works; PDF is best effort and returns 501 when no converter is available. |
 | GET | `/api/documents` | List documents with status (`indexing`, `ready`, `error`). |
@@ -64,6 +65,12 @@ breaks the answer into claims and checks each against the retrieved context
 `ENABLE_CONFIDENCE=false` to save latency and quota. `MIN_SIMILARITY` sets
 the retrieval floor below which the tutor refuses, and `DEBUG_TIMING=true`
 logs per request timings.
+
+Answering therefore costs two Gemini calls, one to write the answer and one to
+score it. `/api/chat` waits for both before replying; `/api/chat/stream` sends
+the answer as it is generated and scores it afterwards, so the student starts
+reading at roughly the halfway point (measured on the sample deck: first token
+at 3.8s, fully scored at 7.7s) instead of watching a spinner for the lot.
 
 ## Tests
 
