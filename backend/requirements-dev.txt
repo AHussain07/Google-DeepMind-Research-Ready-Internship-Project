@@ -1,6 +1,10 @@
-# Development and CI tooling. Install alongside requirements.txt:
+# Development, test and evaluation tooling. Install alongside requirements.txt:
 #   pip install -r requirements.txt -r requirements-dev.txt
 -r requirements.txt
 
 pytest>=8.0
 ruff>=0.6
+
+# Plots the evaluation threshold sweep. The harness runs without it and simply
+# skips the figure.
+matplotlib>=3.8

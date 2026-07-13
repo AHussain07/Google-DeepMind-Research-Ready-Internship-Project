@@ -25,7 +25,19 @@ class Settings(BaseSettings):
     enable_confidence: bool = True
     # Retrieved chunks below this cosine similarity do not count as evidence.
     # If nothing clears it, the tutor refuses instead of answering.
-    min_similarity: float = 0.30
+    #
+    # Derived, not guessed: `python -m eval.run --corpus <deck>` sweeps this
+    # threshold over a gold set of 26 answerable and 10 out-of-scope questions.
+    # On the week 1 Cloud Computing deck the two score distributions separate
+    # cleanly (out-of-scope top-1 peaks at 0.460, in-scope bottoms out at
+    # 0.512), so anything in 0.46-0.51 answers every in-scope question and
+    # refuses every out-of-scope one. 0.48 sits inside that band.
+    #
+    # The previous default of 0.30 sat below every out-of-scope score, so the
+    # threshold never fired and the tutor answered out-of-scope questions from
+    # loosely related chunks. Re-run the sweep when the corpus changes: this is
+    # tuned against one deck.
+    min_similarity: float = 0.48
 
     allowed_origins: str = "http://localhost:5173"
     data_dir: Path = Path("data")
