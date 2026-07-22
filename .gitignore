@@ -30,3 +30,8 @@ backend/eval/results/
 Thumbs.db
 .idea/
 .vscode/
+
+# Unrelated coursework and local agent tooling, not part of this project.
+hw2/
+.agents/
+skills-lock.json

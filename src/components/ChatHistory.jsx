@@ -7,6 +7,13 @@ export default function ChatHistory({
 }) {
   return (
     <div className="history">
+      <div className="brand">
+        <span className="brand-mark" aria-hidden="true">
+          ¶
+        </span>
+        <span className="brand-name">Study Bot</span>
+      </div>
+
       <button type="button" className="new-chat-button" onClick={onNewChat}>
         <span className="new-chat-plus" aria-hidden="true">
           +
