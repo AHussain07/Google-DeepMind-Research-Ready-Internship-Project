@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "in_scope_factual_000",
+    "category": "in_scope_factual",
+    "question": "What does CSS stand for?",
+    "expected": [
+      {
+        "document_id": "d91013f0447d",
+        "filename": "CO1101 Lecture9-2023-24.pdf",
+        "location": "page 4"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 4",
+        "score": 0.7458362579345703
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 5",
+        "score": 0.6338528394699097
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 7",
+        "score": 0.6286450624465942
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 26",
+        "score": 0.5993530750274658
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 9",
+        "score": 0.5899140238761902
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 8",
+        "score": 0.566879391670227
+      },
+      {
+        "document_id": "d8ce47452dfa",
+        "location": "page 1",
+        "score": 0.5616552829742432
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 32",
+        "score": 0.5517977476119995
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 11",
+        "score": 0.5515569448471069
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 18",
+        "score": 0.5509958267211914
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_001",
+    "category": "in_scope_factual",
+    "question": "In HTML, what does the href attribute of an anchor element specify?",
+    "expected": [
+      {
+        "document_id": "766e4ab92111",
+        "filename": "CO1101 Lecture7-2023-24.pdf",
+        "location": "page 8"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "766e4ab92111",
+        "location": "page 8",
+        "score": 0.5901340246200562
+      },
+      {
+        "document_id": "bd8f9f5bbe77",
+        "location": "page 16",
+        "score": 0.584774374961853
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 11",
+        "score": 0.581545889377594
+      },
+      {
+        "document_id": "bd8f9f5bbe77",
+        "location": "page 15",
+        "score": 0.5760077238082886
+      },
+      {
+        "document_id": "0c5b21dbdfbd",
+        "location": "page 28",
+        "score": 0.5751345157623291
+      },
+      {
+        "document_id": "fd803389b540",
+        "location": "page 3",
+        "score": 0.5739927291870117
+      },
+      {
+        "document_id": "766e4ab92111",
+        "location": "page 5",
+        "score": 0.5718387365341187
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 20",
+        "score": 0.5675826072692871
+      },
+      {
+        "document_id": "2cb13e60e30f",
+        "location": "page 16",
+        "score": 0.5584080219268799
+      },
+      {
+        "document_id": "766e4ab92111",
+        "location": "page 23",
+        "score": 0.5536248087882996
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_002",
+    "category": "in_scope_factual",
+    "question": "Who released the Linux kernel and in what year?",
+    "expected": [
+      {
+        "document_id": "6bee89615379",
+        "filename": "CO1101 Lecture15-2023-24.pdf",
+        "location": "page 12"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "6bee89615379",
+        "location": "page 12",
+        "score": 0.7149621844291687
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 11",
+        "score": 0.5035514235496521
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 7",
+        "score": 0.4930625557899475
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 7",
+        "score": 0.4917878806591034
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 2",
+        "score": 0.48701125383377075
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 13",
+        "score": 0.4844169020652771
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 14",
+        "score": 0.4779214560985565
+      },
+      {
+        "document_id": "b49a612efaff",
+        "location": "page 1",
+        "score": 0.4766412377357483
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 6",
+        "score": 0.4763792157173157
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 15",
+        "score": 0.4680350422859192
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_003",
+    "category": "in_scope_factual",
+    "question": "What does the HTML <head> element contain?",
+    "expected": [
+      {
+        "document_id": "fd803389b540",
+        "filename": "CO1101 Lecture6-2023-24.pdf",
+        "location": "page 9"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "fd803389b540",
+        "location": "page 9",
+        "score": 0.725071907043457
+      },
+      {
+        "document_id": "bd8f9f5bbe77",
+        "location": "page 17",
+        "score": 0.6913973689079285
+      },
+      {
+        "document_id": "fd803389b540",
+        "location": "page 6",
+        "score": 0.6639508008956909
+      },
+      {
+        "document_id": "fd803389b540",
+        "location": "page 3",
+        "score": 0.65651535987854
+      },
+      {
+        "document_id": "2cb13e60e30f",
+        "location": "page 3",
+        "score": 0.6380451321601868
+      },
+      {
+        "document_id": "01856f7cbbf6",
+        "location": "page 1",
+        "score": 0.6325783729553223
+      },
+      {
+        "document_id": "9a77354dc9ee",
+        "location": "page 1",
+        "score": 0.6250795722007751
+      },
+      {
+        "document_id": "bd8f9f5bbe77",
+        "location": "page 18",
+        "score": 0.6048728227615356
+      },
+      {
+        "document_id": "bd8f9f5bbe77",
+        "location": "page 8",
+        "score": 0.60140061378479
+      },
+      {
+        "document_id": "d8ce47452dfa",
+        "location": "page 1",
+        "score": 0.5997207164764404
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_004",
+    "category": "in_scope_factual",
+    "question": "What are the two types of variables in the Unix shell?",
+    "expected": [
+      {
+        "document_id": "9f882544f0ad",
+        "filename": "CO1101 Lecture16-2023-24.pdf",
+        "location": "page 22"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "357066bffa88",
+        "location": "page 1",
+        "score": 0.6748743057250977
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 22",
+        "score": 0.6733840703964233
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 26",
+        "score": 0.6645238995552063
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 8",
+        "score": 0.6417807340621948
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 2",
+        "score": 0.6102480292320251
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 3",
+        "score": 0.6058237552642822
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 10",
+        "score": 0.5908769369125366
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 6",
+        "score": 0.5881077647209167
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 13",
+        "score": 0.5833313465118408
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 2",
+        "score": 0.575531542301178
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_005",
+    "category": "in_scope_factual",
+    "question": "What is a checksum used for?",
+    "expected": [
+      {
+        "document_id": "f5dd3c695477",
+        "filename": "CO1101 Lecture20-2023-24.pdf",
+        "location": "page 17"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 17",
+        "score": 0.6095573902130127
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 9",
+        "score": 0.5110974311828613
+      },
+      {
+        "document_id": "9a11ae3506f4",
+        "location": "page 8",
+        "score": 0.5053505301475525
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 7",
+        "score": 0.4862915277481079
+      },
+      {
+        "document_id": "9ca33b45a657",
+        "location": "page 3",
+        "score": 0.477929025888443
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 10",
+        "score": 0.4722227454185486
+      },
+      {
+        "document_id": "7f625901b7ac",
+        "location": "page 3",
+        "score": 0.45573675632476807
+      },
+      {
+        "document_id": "90d71e86c7b9",
+        "location": "page 3",
+        "score": 0.45573675632476807
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 7",
+        "score": 0.454782098531723
+      },
+      {
+        "document_id": "6bdd667c7c6e",
+        "location": "page 3",
+        "score": 0.4465552568435669
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_006",
+    "category": "in_scope_factual",
+    "question": "In CSS, what is 1 em equal to?",
+    "expected": [
+      {
+        "document_id": "5f1697c4f305",
+        "filename": "CO1101 Lecture10-2023-24.pdf",
+        "location": "page 14"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 14",
+        "score": 0.6604163646697998
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 1",
+        "score": 0.5588972568511963
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 4",
+        "score": 0.5415092706680298
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 19",
+        "score": 0.534631609916687
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 27",
+        "score": 0.5336892604827881
+      },
+      {
+        "document_id": "766e4ab92111",
+        "location": "page 3",
+        "score": 0.52898108959198
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 29",
+        "score": 0.5280455350875854
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 21",
+        "score": 0.5249314308166504
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 1",
+        "score": 0.5213154554367065
+      },
+      {
+        "document_id": "9a77354dc9ee",
+        "location": "page 3",
+        "score": 0.5185808539390564
+      }
+    ]
+  },
+  {
+    "id": "in_scope_factual_007",
+    "category": "in_scope_factual",
+    "question": "What is Direct Memory Access (DMA)?",
+    "expected": [
+      {
+        "document_id": "6c930ea03547",
+        "filename": "CO1101 Lecture14-2023-24.pdf",
+        "location": "page 10"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 10",
+        "score": 0.6664366126060486
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 5",
+        "score": 0.6059108376502991
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 2",
+        "score": 0.49696943163871765
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 3",
+        "score": 0.47892382740974426
+      },
+      {
+        "document_id": "c4e46c9a6a02",
+        "location": "page 29",
+        "score": 0.46906375885009766
+      },
+      {
+        "document_id": "59763e4ea2fa",
+        "location": "page 11",
+        "score": 0.40914785861968994
+      },
+      {
+        "document_id": "3c1938fe8af2",
+        "location": "page 2",
+        "score": 0.40640461444854736
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 9",
+        "score": 0.4061789810657501
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 8",
+        "score": 0.4061789810657501
+      },
+      {
+        "document_id": "3c1938fe8af2",
+        "location": "page 6",
+        "score": 0.40099775791168213
+      }
+    ]
+  },
+  {
+    "id": "in_scope_inferential_000",
+    "category": "in_scope_inferential",
+    "question": "Why is it recommended to set CSS font size using em rather than pixels?",
+    "expected": [
+      {
+        "document_id": "5f1697c4f305",
+        "filename": "CO1101 Lecture10-2023-24.pdf",
+        "location": "page 14"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 14",
+        "score": 0.7653515338897705
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 13",
+        "score": 0.6082528829574585
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 11",
+        "score": 0.5594826340675354
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 12",
+        "score": 0.5459678769111633
+      },
+      {
+        "document_id": "766e4ab92111",
+        "location": "page 3",
+        "score": 0.5364863872528076
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 5",
+        "score": 0.535324215888977
+      },
+      {
+        "document_id": "d8ce47452dfa",
+        "location": "page 1",
+        "score": 0.5243545770645142
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 8",
+        "score": 0.5239077210426331
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 26",
+        "score": 0.5208032727241516
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 27",
+        "score": 0.5161995887756348
+      }
+    ]
+  },
+  {
+    "id": "in_scope_inferential_001",
+    "category": "in_scope_inferential",
+    "question": "Why does polling waste CPU resources compared with DMA?",
+    "expected": [
+      {
+        "document_id": "6c930ea03547",
+        "filename": "CO1101 Lecture14-2023-24.pdf",
+        "location": "page 7"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 7",
+        "score": 0.5894806385040283
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 3",
+        "score": 0.5543814897537231
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 10",
+        "score": 0.5497510433197021
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 5",
+        "score": 0.5451761484146118
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 2",
+        "score": 0.5128059983253479
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 13",
+        "score": 0.5059956312179565
+      },
+      {
+        "document_id": "c4e46c9a6a02",
+        "location": "page 29",
+        "score": 0.5013970732688904
+      },
+      {
+        "document_id": "6c930ea03547",
+        "location": "page 12",
+        "score": 0.47367534041404724
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 21",
+        "score": 0.4696471691131592
+      },
+      {
+        "document_id": "6bee89615379",
+        "location": "page 20",
+        "score": 0.4696471691131592
+      }
+    ]
+  },
+  {
+    "id": "in_scope_inferential_002",
+    "category": "in_scope_inferential",
+    "question": "Why can XOR be used for simple reversible encryption?",
+    "expected": [
+      {
+        "document_id": "f5dd3c695477",
+        "filename": "CO1101 Lecture20-2023-24.pdf",
+        "location": "page 12"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 11",
+        "score": 0.6330001354217529
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 13",
+        "score": 0.5916408896446228
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 12",
+        "score": 0.5816775560379028
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 7",
+        "score": 0.48813703656196594
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 8",
+        "score": 0.4854034185409546
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 14",
+        "score": 0.47418004274368286
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 15",
+        "score": 0.47205889225006104
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 9",
+        "score": 0.47053587436676025
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 21",
+        "score": 0.46491432189941406
+      },
+      {
+        "document_id": "f5dd3c695477",
+        "location": "page 2",
+        "score": 0.45666438341140747
+      }
+    ]
+  },
+  {
+    "id": "in_scope_inferential_003",
+    "category": "in_scope_inferential",
+    "question": "What is the difference between a quotation and a paraphrase in academic writing?",
+    "expected": [
+      {
+        "document_id": "3a8f1e9ba99d",
+        "filename": "CO1101 Lecture18-2023-24.pdf",
+        "location": "page 7"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 6",
+        "score": 0.7031402587890625
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 7",
+        "score": 0.7001485824584961
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 8",
+        "score": 0.6246997117996216
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 26",
+        "score": 0.6093394756317139
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 11",
+        "score": 0.581169605255127
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 25",
+        "score": 0.5656415820121765
+      },
+      {
+        "document_id": "9ca33b45a657",
+        "location": "page 1",
+        "score": 0.5642750263214111
+      },
+      {
+        "document_id": "6bdd667c7c6e",
+        "location": "page 17",
+        "score": 0.5608446002006531
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 27",
+        "score": 0.5560938119888306
+      },
+      {
+        "document_id": "3a8f1e9ba99d",
+        "location": "page 5",
+        "score": 0.553390622138977
+      }
+    ]
+  },
+  {
+    "id": "in_scope_multihop_000",
+    "category": "in_scope_multihop",
+    "question": "In JavaScript, how does a for loop use a counter, and which kind of operators update that counter?",
+    "expected": [
+      {
+        "document_id": "0c5b21dbdfbd",
+        "filename": "CO1101 Lecture11-2023-24.pdf",
+        "location": "page 13"
+      },
+      {
+        "document_id": "0c5b21dbdfbd",
+        "filename": "CO1101 Lecture11-2023-24.pdf",
+        "location": "page 10"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "0c5b21dbdfbd",
+        "location": "page 13",
+        "score": 0.7299931645393372
+      },
+      {
+        "document_id": "0c5b21dbdfbd",
+        "location": "page 10",
+        "score": 0.6292266845703125
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 9",
+        "score": 0.6146273016929626
+      },
+      {
+        "document_id": "da77274f47e4",
+        "location": "page 2",
+        "score": 0.6083840131759644
+      },
+      {
+        "document_id": "0c5b21dbdfbd",
+        "location": "page 14",
+        "score": 0.6002057194709778
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 7",
+        "score": 0.5817830562591553
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 8",
+        "score": 0.5759472250938416
+      },
+      {
+        "document_id": "3c1938fe8af2",
+        "location": "page 14",
+        "score": 0.5699878931045532
+      },
+      {
+        "document_id": "da77274f47e4",
+        "location": "page 1",
+        "score": 0.5524380207061768
+      },
+      {
+        "document_id": "0c5b21dbdfbd",
+        "location": "page 15",
+        "score": 0.5347258448600769
+      }
+    ]
+  },
+  {
+    "id": "in_scope_multihop_001",
+    "category": "in_scope_multihop",
+    "question": "What does CSS stand for, and how would you set a table's border using a CSS selector?",
+    "expected": [
+      {
+        "document_id": "d91013f0447d",
+        "filename": "CO1101 Lecture9-2023-24.pdf",
+        "location": "page 4"
+      },
+      {
+        "document_id": "d91013f0447d",
+        "filename": "CO1101 Lecture9-2023-24.pdf",
+        "location": "page 14"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 14",
+        "score": 0.7384068965911865
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 4",
+        "score": 0.668877363204956
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 20",
+        "score": 0.6249401569366455
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 9",
+        "score": 0.6074512600898743
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 19",
+        "score": 0.5996731519699097
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 5",
+        "score": 0.5960571765899658
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 18",
+        "score": 0.5685094594955444
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 15",
+        "score": 0.5673714876174927
+      },
+      {
+        "document_id": "d91013f0447d",
+        "location": "page 7",
+        "score": 0.561475932598114
+      },
+      {
+        "document_id": "5f1697c4f305",
+        "location": "page 21",
+        "score": 0.5516461730003357
+      }
+    ]
+  },
+  {
+    "id": "in_scope_multihop_002",
+    "category": "in_scope_multihop",
+    "question": "How do you create a shell script file, and how can it display its arguments after a shift?",
+    "expected": [
+      {
+        "document_id": "33fc481e5c77",
+        "filename": "CO1101 Lecture17-2023-24.pdf",
+        "location": "page 6"
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "filename": "CO1101 Lecture17-2023-24.pdf",
+        "location": "page 15"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 15",
+        "score": 0.7373037934303284
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 14",
+        "score": 0.6541672945022583
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 13",
+        "score": 0.6296472549438477
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 2",
+        "score": 0.6224351525306702
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 6",
+        "score": 0.6157754063606262
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 5",
+        "score": 0.6126781702041626
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 3",
+        "score": 0.6063135862350464
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 1",
+        "score": 0.586627185344696
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 18",
+        "score": 0.5773362517356873
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 11",
+        "score": 0.5614607930183411
+      }
+    ]
+  },
+  {
+    "id": "in_scope_multihop_003",
+    "category": "in_scope_multihop",
+    "question": "What are the two shell variable types, and how do metacharacters like * help act on many files at once?",
+    "expected": [
+      {
+        "document_id": "9f882544f0ad",
+        "filename": "CO1101 Lecture16-2023-24.pdf",
+        "location": "page 22"
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "filename": "CO1101 Lecture16-2023-24.pdf",
+        "location": "page 29"
+      }
+    ],
+    "retrieved": [
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 29",
+        "score": 0.7000429630279541
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 28",
+        "score": 0.6675655841827393
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 22",
+        "score": 0.6242468357086182
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 30",
+        "score": 0.6009849309921265
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 7",
+        "score": 0.5920460224151611
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 8",
+        "score": 0.5725226998329163
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 3",
+        "score": 0.5650967955589294
+      },
+      {
+        "document_id": "357066bffa88",
+        "location": "page 3",
+        "score": 0.5648360252380371
+      },
+      {
+        "document_id": "9f882544f0ad",
+        "location": "page 26",
+        "score": 0.5629363059997559
+      },
+      {
+        "document_id": "33fc481e5c77",
+        "location": "page 2",
+        "score": 0.5627862215042114
+      }
+    ]
+  }
+]

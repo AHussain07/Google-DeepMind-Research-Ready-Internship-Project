@@ -1,0 +1,59 @@
+{
+  "question": "How is a computer defined?",
+  "approach": "direct",
+  "refused": false,
+  "answer": "A computer is defined as a device that computes and converts data into information [S1].\n\nMore specifically, a computer system is a machine that performs the following functions:\n*   It accepts data, which can be in many forms [S1]. Data represents real-world items like texts, pictures, sounds, and documents [S1].\n*   It processes that data [S1].\n*   It produces an output, which is information in many forms [S1]. Information is defined as processed data [S1].\n*   The output produced is intelligible (meaningful) to the human user [S1].\n\nModern computers are digital, meaning they use two digits (1s and 0s) to create data, whereas older computers were analog and used a range of values to make data [S1]. The earliest known form of a computer, or calculator, was an abacus, which first appeared around 2400 BC [S1].\n\nFor further reading, you can refer to pages 3, 4, and 5 of your CO1101 Lecture2-2023-24 notes [S1].",
+  "sources": [
+    {
+      "document_id": "c4e46c9a6a02",
+      "filename": "CO1101 Lecture2-2023-24.pdf",
+      "location": "pages 3, 4, 5, 12",
+      "number": 1
+    }
+  ],
+  "confidence": 100,
+  "retrieval_strength": 0.68,
+  "retrieved": [
+    {
+      "location": "page 3",
+      "document_id": "c4e46c9a6a02",
+      "score": 0.7415578365325928
+    },
+    {
+      "location": "page 4",
+      "document_id": "c4e46c9a6a02",
+      "score": 0.7382078170776367
+    },
+    {
+      "location": "page 12",
+      "document_id": "c4e46c9a6a02",
+      "score": 0.6510783433914185
+    },
+    {
+      "location": "page 6",
+      "document_id": "59763e4ea2fa",
+      "score": 0.6355164051055908
+    },
+    {
+      "location": "page 5",
+      "document_id": "c4e46c9a6a02",
+      "score": 0.632144033908844
+    }
+  ],
+  "timings": {
+    "embed_s": 10.9793380999472,
+    "retrieve_s": 0.002983700018376112,
+    "prompt_s": 3.929995000362396e-05,
+    "generate_s": 5.078201399999671,
+    "ttft_s": 2.615634400048293,
+    "post_s": 5.394286899943836,
+    "end_to_end_s": 21.4548938999651
+  },
+  "gen_input_tokens": 908,
+  "gen_output_tokens": 240,
+  "faith_input_tokens": 910,
+  "faith_output_tokens": 399,
+  "gen_model": "gemini-2.5-flash",
+  "cost_gbp": 0.00167146,
+  "cost_usd": 0.0021429
+}

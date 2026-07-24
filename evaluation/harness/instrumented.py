@@ -9,11 +9,56 @@ suite; the system under test is never modified.
 
 from __future__ import annotations
 
+import os
+import random
+import re
+import threading
 import time
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from . import config as C
+
+# --- Rate limiting -----------------------------------------------------------
+# The configured Gemini key is on the free tier (measured: 5 requests/minute for
+# gemini-2.5-flash). Without throttling, anything past ~2 queries/minute 429s.
+# A single global limiter across the process paces ALL Gemini traffic (Flash and
+# Pro), and 429s are retried honouring the server's retryDelay. Override the
+# ceiling with EVAL_MAX_RPM once billing raises the real limit.
+_MAX_RPM = int(os.environ.get("EVAL_MAX_RPM", "5"))
+_MIN_INTERVAL = 60.0 / _MAX_RPM if _MAX_RPM > 0 else 0.0
+_rate_lock = threading.Lock()
+_last_call = [0.0]
+
+_RETRY_RE = re.compile(r"retryDelay['\"]?:\s*['\"]?(\d+(?:\.\d+)?)s")
+
+
+def _throttle() -> None:
+    if _MIN_INTERVAL <= 0:
+        return
+    with _rate_lock:
+        wait = _MIN_INTERVAL - (time.perf_counter() - _last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.perf_counter()
+
+
+def _with_retry(fn, *, max_attempts: int = 6):
+    """Call fn(), retrying on 429/RESOURCE_EXHAUSTED with the server's suggested
+    delay (or exponential backoff). Raises after max_attempts. fn is responsible
+    for its own throttling so the retry loop does not double-count it."""
+    for attempt in range(max_attempts):
+        try:
+            return fn()
+        except Exception as e:  # google.genai.errors.ClientError etc.
+            msg = str(e)
+            is_429 = "429" in msg or "RESOURCE_EXHAUSTED" in msg
+            if not is_429 or attempt == max_attempts - 1:
+                raise
+            m = _RETRY_RE.search(msg)
+            delay = float(m.group(1)) + 1.0 if m else min(2 ** attempt, 60)
+            time.sleep(delay + random.uniform(0, 1.0))
+    raise RuntimeError("unreachable")
 
 
 @dataclass
@@ -69,17 +114,24 @@ def generate(
     from google.genai import types
 
     client = _client()
-    start = time.perf_counter()
-    response = client.models.generate_content(
-        model=model,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            temperature=temperature,
-            response_mime_type="application/json" if json_output else None,
-        ),
+    cfg = types.GenerateContentConfig(
+        system_instruction=system_prompt,
+        temperature=temperature,
+        response_mime_type="application/json" if json_output else None,
     )
-    total_s = time.perf_counter() - start
+
+    holder: dict = {}
+
+    def _call():
+        # Throttle outside the timer so queue-wait is not counted as latency.
+        _throttle()
+        t0 = time.perf_counter()
+        resp = client.models.generate_content(model=model, contents=user_prompt, config=cfg)
+        holder["total_s"] = time.perf_counter() - t0
+        return resp
+
+    response = _with_retry(_call)
+    total_s = holder["total_s"]
     pt, ct, tt = _usage(response)
     return LLMResult(
         text=(response.text or "").strip(),
@@ -103,30 +155,33 @@ def generate_stream(
     from google.genai import types
 
     client = _client()
+    cfg = types.GenerateContentConfig(
+        system_instruction=system_prompt, temperature=temperature,
+    )
     pieces: list[str] = []
     ttft: float | None = None
     pt = ct = tt = 0
+    holder: dict = {}
 
-    start = time.perf_counter()
-    stream = client.models.generate_content_stream(
-        model=model,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            temperature=temperature,
-        ),
-    )
-    for chunk in stream:
-        if chunk.text:
-            if ttft is None:
-                ttft = time.perf_counter() - start
-            pieces.append(chunk.text)
-        # usage_metadata typically arrives on the final chunk
-        u = getattr(chunk, "usage_metadata", None)
-        if u is not None:
-            cpt, cct, ctt = _usage(chunk)
-            pt, ct, tt = cpt or pt, cct or ct, ctt or tt
-    total_s = time.perf_counter() - start
+    def _call():
+        nonlocal pieces, ttft, pt, ct, tt
+        pieces, ttft, pt, ct, tt = [], None, 0, 0, 0
+        _throttle()
+        start = time.perf_counter()
+        stream = client.models.generate_content_stream(model=model, contents=user_prompt, config=cfg)
+        for chunk in stream:
+            if chunk.text:
+                if ttft is None:
+                    ttft = time.perf_counter() - start
+                pieces.append(chunk.text)
+            u = getattr(chunk, "usage_metadata", None)
+            if u is not None:
+                cpt, cct, ctt = _usage(chunk)
+                pt, ct, tt = cpt or pt, cct or ct, ctt or tt
+        holder["total_s"] = time.perf_counter() - start
+
+    _with_retry(_call)
+    total_s = holder["total_s"]
 
     return LLMResult(
         text="".join(pieces).strip(),

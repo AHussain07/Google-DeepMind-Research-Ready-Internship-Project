@@ -1,0 +1,179 @@
+[
+  {
+    "question": "What is Moore's Law?",
+    "approach": "direct",
+    "refused": false,
+    "answer": "Moore's Law, proposed by Gordon E. Moore, co-founder of Intel Corp., defines the increasing trend in the number of transistors per square inch on integrated circuits [S1].\n\nIt has two definitions:\n*   **Old Definition**: The number of transistors per square inch on integrated circuits doubled every year since their invention [S1].\n*   **New Definition**: The number of transistors per square inch on integrated circuits doubles every 18 months, which means computing power also doubles every 18 months [S1].\n\nYou can find more details about Moore's Law on page 26 of your CO1101 Lecture2-2023-24 notes [S1].",
+    "sources": [
+      {
+        "document_id": "c4e46c9a6a02",
+        "filename": "CO1101 Lecture2-2023-24.pdf",
+        "location": "page 26",
+        "number": 1
+      }
+    ],
+    "confidence": 100,
+    "retrieval_strength": 0.451,
+    "retrieved": [
+      {
+        "location": "page 26",
+        "document_id": "c4e46c9a6a02",
+        "score": 0.628538191318512
+      },
+      {
+        "location": "page 3",
+        "document_id": "9ca33b45a657",
+        "score": 0.42989134788513184
+      },
+      {
+        "location": "page 7",
+        "document_id": "3a8f1e9ba99d",
+        "score": 0.40646934509277344
+      },
+      {
+        "location": "page 9",
+        "document_id": "6bdd667c7c6e",
+        "score": 0.4006543755531311
+      },
+      {
+        "location": "page 2",
+        "document_id": "6c930ea03547",
+        "score": 0.3918249309062958
+      }
+    ],
+    "timings": {
+      "embed_s": 0.09761739999521524,
+      "retrieve_s": 0.0036788000725209713,
+      "prompt_s": 4.810001701116562e-05,
+      "generate_s": 2.089848400093615,
+      "ttft_s": 1.7040962000610307,
+      "post_s": 3.795612799935043,
+      "end_to_end_s": 5.98685700003989
+    },
+    "gen_input_tokens": 1752,
+    "gen_output_tokens": 148,
+    "faith_input_tokens": 1660,
+    "faith_output_tokens": 287,
+    "gen_model": "gemini-2.5-flash",
+    "cost_gbp": 0.00164666,
+    "cost_usd": 0.0021111
+  },
+  {
+    "question": "What is a network protocol?",
+    "approach": "direct",
+    "refused": false,
+    "answer": "A network protocol defines the format, order of messages sent and received among network entities, and the actions taken upon message transmission or receipt [S1]. Essentially, protocols are the rules that govern all communication activity on the Internet, allowing machines to communicate with each other [S1].\n\nTo elaborate:\n*   **Machines, not humans:** Unlike human protocols (like asking \"what's the time?\"), network protocols are designed for communication between machines [S1].\n*   **Governs communication:** Every communication activity on the Internet is controlled by these protocols [S1].\n*   **Defines rules:** They specify how messages should be structured (format), the sequence in which they are sent and received (order), and what actions should be performed when a message is sent or received [S1].\n\nFor example, HTTP (hypertext transfer protocol) is an application layer protocol used by the Web. It dictates how web browsers (clients) request and receive web objects from web servers [S1].\n\nYou can find more details about protocols on page 16 of your CO1101 Lecture3-2023-24.pdf [S1].",
+    "sources": [
+      {
+        "document_id": "59763e4ea2fa",
+        "filename": "CO1101 Lecture3-2023-24.pdf",
+        "location": "pages 4, 6, 11, 16, 30",
+        "number": 1
+      }
+    ],
+    "confidence": 100,
+    "retrieval_strength": 0.602,
+    "retrieved": [
+      {
+        "location": "page 16",
+        "document_id": "59763e4ea2fa",
+        "score": 0.6307377815246582
+      },
+      {
+        "location": "page 6",
+        "document_id": "59763e4ea2fa",
+        "score": 0.615760862827301
+      },
+      {
+        "location": "page 4",
+        "document_id": "59763e4ea2fa",
+        "score": 0.604832649230957
+      },
+      {
+        "location": "page 30",
+        "document_id": "59763e4ea2fa",
+        "score": 0.586685836315155
+      },
+      {
+        "location": "page 11",
+        "document_id": "59763e4ea2fa",
+        "score": 0.5709800124168396
+      }
+    ],
+    "timings": {
+      "embed_s": 0.1191535999532789,
+      "retrieve_s": 0.0038926000706851482,
+      "prompt_s": 3.530003596097231e-05,
+      "generate_s": 1.9413363999919966,
+      "ttft_s": 0.9680471000028774,
+      "post_s": 5.469476099940948,
+      "end_to_end_s": 7.533934599952772
+    },
+    "gen_input_tokens": 985,
+    "gen_output_tokens": 242,
+    "faith_input_tokens": 988,
+    "faith_output_tokens": 252,
+    "gen_model": "gemini-2.5-flash",
+    "cost_gbp": 0.00142498,
+    "cost_usd": 0.0018269
+  },
+  {
+    "question": "What is the Internet?",
+    "approach": "direct",
+    "refused": false,
+    "answer": "The Internet is a global network comprising millions of connected computing devices, known as hosts or end systems, which run network applications [S1, page 13]. These devices include PCs, servers, wireless laptops, and smartphones [S1, page 13].\n\nThe Internet's structure is a complex \"network of networks\" [S1, page 20]. End systems connect to the Internet through access Internet Service Providers (ISPs), such as residential, company, or university ISPs [S1, page 20]. These access ISPs are interconnected, allowing any two hosts to send packets to each other [S1, page 20].\n\nCommunication across the Internet occurs via various communication links, including fibre, copper, radio, and satellite, which have a transmission rate known as bandwidth [S1, page 13]. The evolution of the Internet's structure has been influenced by economics and national policies [S1, page 20].\n\nFor further reading on the Internet, you can refer to pages 13, 20, and 28 of your CO1101 Lecture3-2023-24 material [S1].",
+    "sources": [
+      {
+        "document_id": "59763e4ea2fa",
+        "filename": "CO1101 Lecture3-2023-24.pdf",
+        "location": "pages 2, 11, 13, 20, 28",
+        "number": 1
+      }
+    ],
+    "confidence": 100,
+    "retrieval_strength": 0.603,
+    "retrieved": [
+      {
+        "location": "page 13",
+        "document_id": "59763e4ea2fa",
+        "score": 0.6618672609329224
+      },
+      {
+        "location": "page 28",
+        "document_id": "59763e4ea2fa",
+        "score": 0.5976306200027466
+      },
+      {
+        "location": "page 20",
+        "document_id": "59763e4ea2fa",
+        "score": 0.5959758758544922
+      },
+      {
+        "location": "page 2",
+        "document_id": "59763e4ea2fa",
+        "score": 0.5814221501350403
+      },
+      {
+        "location": "page 11",
+        "document_id": "59763e4ea2fa",
+        "score": 0.5788916349411011
+      }
+    ],
+    "timings": {
+      "embed_s": 0.09936140000354499,
+      "retrieve_s": 0.003713599988259375,
+      "prompt_s": 3.100000321865082e-05,
+      "generate_s": 3.4393760999664664,
+      "ttft_s": 2.5739275000523776,
+      "post_s": 5.479908199980855,
+      "end_to_end_s": 9.022429200005718
+    },
+    "gen_input_tokens": 1035,
+    "gen_output_tokens": 245,
+    "faith_input_tokens": 1042,
+    "faith_output_tokens": 420,
+    "gen_model": "gemini-2.5-flash",
+    "cost_gbp": 0.00178277,
+    "cost_usd": 0.0022856
+  }
+]

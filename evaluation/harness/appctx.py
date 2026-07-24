@@ -31,11 +31,29 @@ if str(_BACKEND) not in sys.path:
 from . import config as C  # noqa: E402
 
 
+def _ensure_ca_bundle() -> None:
+    """This machine runs Avast, which SSL-intercepts HTTPS. Python's certifi
+    bundle does not trust Avast's MITM root, so Gemini calls fail with
+    CERTIFICATE_VERIFY_FAILED. Point the SSL stack at Avast's CA (which httpx
+    loads on top of certifi) when it is present and nothing is set yet. Harmless
+    on machines without Avast."""
+    if os.environ.get("SSL_CERT_FILE"):
+        return
+    candidates = [os.environ.get("NODE_EXTRA_CA_CERTS"),
+                  r"C:\ProgramData\Avast Software\Avast\wscert.pem"]
+    for c in candidates:
+        if c and Path(c).exists():
+            os.environ["SSL_CERT_FILE"] = c
+            os.environ.setdefault("REQUESTS_CA_BUNDLE", c)
+            return
+
+
 def load_backend_env() -> bool:
     """Make the Gemini key available whatever the cwd. The app loads
     backend/.env only when run from backend/; the suite may run from the repo
     root, so the key is copied into the process environment here. Returns True
     when a key is present."""
+    _ensure_ca_bundle()
     if os.environ.get("GEMINI_API_KEY"):
         return True
     env_path = _BACKEND / ".env"

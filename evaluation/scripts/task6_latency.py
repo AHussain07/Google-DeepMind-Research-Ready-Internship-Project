@@ -84,16 +84,29 @@ def token_and_cost(records: list[pipeline.PipelineRecord]) -> dict:
 
 def projection(mean_cost_gbp: float) -> dict:
     per_week = config.PROJECTION_STUDENTS * config.PROJECTION_QUESTIONS_PER_WEEK
+    per_day_peak = per_week / 5  # spread over a 5-day teaching week
     return {
+        "tier_now": "free",
+        "real_cost_gbp_today": 0.0,  # the key runs on the free tier; nothing is billed
+        "real_cost_note": "The system currently runs on the Gemini free tier, so actual "
+                          "spend is GBP 0. The figures below are what it WOULD cost at paid "
+                          "list pricing; they are estimates, not money spent.",
         "assumptions": {
             "students": config.PROJECTION_STUDENTS,
             "questions_per_student_per_week": config.PROJECTION_QUESTIONS_PER_WEEK,
             "weeks": config.PROJECTION_WEEKS,
             "mean_cost_gbp_per_query": round(mean_cost_gbp, 8),
+            "api_calls_per_answered_query": 2,  # generation + faithfulness
         },
         "queries_per_week": per_week,
-        "cost_gbp_per_week": round(per_week * mean_cost_gbp, 4),
-        "cost_gbp_per_semester": round(per_week * config.PROJECTION_WEEKS * mean_cost_gbp, 2),
+        "cost_gbp_per_week_paid": round(per_week * mean_cost_gbp, 4),
+        "cost_gbp_per_semester_paid": round(per_week * config.PROJECTION_WEEKS * mean_cost_gbp, 2),
+        "free_tier_feasible": False,
+        "free_tier_note": (
+            f"The target load is {per_week} queries/week (~{per_day_peak:.0f}/day), each making "
+            f"2 API calls. The free tier is 5 requests/minute plus a low daily cap, so it "
+            f"CANNOT serve this load: a paid tier is required to run at scale."
+        ),
     }
 
 
@@ -102,11 +115,11 @@ def warm_run(warm_n: int, run_dir: Path) -> tuple[dict, dict, dict, list]:
     records: list[pipeline.PipelineRecord] = []
     cold = None
     i = 0
-    while len(records) < warm_n + 1:
+    while len(records) < warm_n:
         q = LATENCY_PROBES[i % len(LATENCY_PROBES)]
         rec = pipeline.run(q, approach="direct", score_faithfulness=True, stream=True)
         if i == 0:
-            cold = rec  # includes BGE-M3 load
+            cold = rec  # first query: includes BGE-M3 load, not a warm sample
         else:
             records.append(rec)
         i += 1
@@ -170,6 +183,9 @@ def main() -> None:
     ap.add_argument("--warm-n", type=int, default=20)
     ap.add_argument("--concurrency", type=int, nargs="*", default=[1, 5, 10, 25])
     ap.add_argument("--skip-concurrency", action="store_true")
+    ap.add_argument("--run-concurrency", action="store_true",
+                    help="Force the concurrency test. Only meaningful with paid billing "
+                         "(EVAL_MAX_RPM high); on the free tier it just measures 429 backoff.")
     args = ap.parse_args()
 
     config.seed_everything()
@@ -203,13 +219,29 @@ def main() -> None:
     print(f"  cost/query: GBP {tokcost['cost_gbp_per_query']['mean']:.6f}")
 
     proj = projection(tokcost["cost_gbp_per_query"]["mean"])
-    print(f"  projection: GBP {proj['cost_gbp_per_week']}/week, "
-          f"GBP {proj['cost_gbp_per_semester']}/semester ({config.PROJECTION_WEEKS} weeks)")
+    print(f"  real cost today: GBP 0.00 (free tier)")
+    print(f"  paid projection: GBP {proj['cost_gbp_per_week_paid']}/week, "
+          f"GBP {proj['cost_gbp_per_semester_paid']}/semester ({config.PROJECTION_WEEKS} weeks)")
 
-    conc = {}
-    if not args.skip_concurrency:
+    # Concurrency is only interpretable on a paid tier. On the free tier (5 RPM)
+    # it measures rate-limit backoff, not real degradation, so it is skipped and
+    # the reason is recorded rather than producing a misleading number.
+    rpm = int(__import__("os").environ.get("EVAL_MAX_RPM", "5"))
+    if args.run_concurrency and rpm >= 60:
         print("concurrency test:")
         conc = concurrency_test(args.concurrency, run_dir)
+    else:
+        conc = {
+            "measured": False,
+            "reason": (
+                f"Not measurable on the free tier: EVAL_MAX_RPM={rpm}. With a 5 requests/minute "
+                f"ceiling, a 1/5/10/25-user concurrency test measures 429 backoff, not genuine "
+                f"latency degradation. Enable paid billing, set EVAL_MAX_RPM high, and re-run "
+                f"with --run-concurrency to measure this properly."
+            ),
+            "levels_requested": args.concurrency,
+        }
+        print(f"concurrency: SKIPPED - {conc['reason']}")
 
     summary = {
         "hardware": hw,

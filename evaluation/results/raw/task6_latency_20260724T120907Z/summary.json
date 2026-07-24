@@ -1,0 +1,104 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "python": "3.11.5",
+    "gpu": "none (CPU embedding)",
+    "network": "residential broadband; Gemini API over the public internet",
+    "logical_cpus": 12
+  },
+  "warm_n": 2,
+  "cold": {
+    "cold_end_to_end_s": 21.455,
+    "cold_embed_s_incl_model_load": 10.979,
+    "note": "Cold = first query in a fresh process; embed includes BGE-M3 load."
+  },
+  "stage_latency": {
+    "embed_s": {
+      "p50": 0.0994,
+      "p90": 0.1152,
+      "p95": 0.1172,
+      "p99": 0.1188,
+      "mean": 0.1054,
+      "n": 3
+    },
+    "retrieve_s": {
+      "p50": 0.0037,
+      "p90": 0.0039,
+      "p95": 0.0039,
+      "p99": 0.0039,
+      "mean": 0.0038,
+      "n": 3
+    },
+    "prompt_s": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "mean": 0.0,
+      "n": 3
+    },
+    "generate_s": {
+      "p50": 2.0898,
+      "p90": 3.1695,
+      "p95": 3.3044,
+      "p99": 3.4124,
+      "mean": 2.4902,
+      "n": 3
+    },
+    "post_s": {
+      "p50": 5.4695,
+      "p90": 5.4778,
+      "p95": 5.4789,
+      "p99": 5.4797,
+      "mean": 4.915,
+      "n": 3
+    },
+    "end_to_end_s": {
+      "p50": 7.5339,
+      "p90": 8.7247,
+      "p95": 8.8736,
+      "p99": 8.9927,
+      "mean": 7.5144,
+      "n": 3
+    },
+    "ttft_s": {
+      "p50": 1.7041,
+      "p90": 2.4,
+      "p95": 2.4869,
+      "p99": 2.5565,
+      "mean": 1.7487,
+      "n": 3
+    }
+  },
+  "tokens_and_cost": {
+    "answered_n": 3,
+    "input_tokens": {
+      "mean": 2487.3,
+      "p95": 3278.5
+    },
+    "output_tokens": {
+      "mean": 531.3,
+      "p95": 647.9
+    },
+    "cost_gbp_per_query": {
+      "mean": 0.00161814,
+      "p95": 0.0018
+    }
+  },
+  "projection": {
+    "assumptions": {
+      "students": 100,
+      "questions_per_student_per_week": 20,
+      "weeks": 12,
+      "mean_cost_gbp_per_query": 0.00161814
+    },
+    "queries_per_week": 2000,
+    "cost_gbp_per_week": 3.2363,
+    "cost_gbp_per_semester": 38.84
+  },
+  "concurrency": {},
+  "underpowered_flags": {
+    "p99": true
+  }
+}

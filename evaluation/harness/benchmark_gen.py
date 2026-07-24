@@ -8,11 +8,10 @@ Six categories, each targeting >=40 questions:
   oos_unrelated        nothing to do with the module (easy refusals)
   ambiguous            underspecified / missing-referent questions
 
-In-scope questions are authored by the JUDGE model (Gemini 2.5 Pro), grounded
-in specific chunks, so each carries a reference answer and the ground-truth
-source locations. Authoring with Pro keeps the benchmark independent of the
-Flash system-under-test that will answer it. (Pro both authors and later judges,
-a mild circularity noted in CV_METRICS.md.)
+In-scope questions are authored by Flash (see AUTHOR_MODEL below), grounded in
+specific chunks, so each carries a reference answer and the ground-truth source
+locations. Authoring with Flash conserves the scarce free-tier Pro quota for the
+judge; the tradeoff is discussed at AUTHOR_MODEL and in CV_METRICS.md.
 
 Ground truth is a list of (document_id, location) because FAISS ids are not
 stable across re-ingestion and, here, one page == one chunk anyway.
@@ -26,9 +25,23 @@ import re
 from dataclasses import asdict, dataclass, field
 
 from . import config as C
-from . import judge
+from . import instrumented, judge
+
+# The benchmark is authored by Flash, not the Pro judge. Two reasons under the
+# free-tier quota: (1) it conserves the scarce Pro quota for judging, where the
+# "judge must differ from the generator" rule actually bites; (2) it avoids Pro
+# both authoring and judging the same items. The tradeoff is that the SUT (Flash)
+# authors questions it will also answer; because every in-scope question is
+# grounded in a specific chunk, that bias is limited. Documented in CV_METRICS.
+AUTHOR_MODEL = C.GEMINI_GEN_MODEL
 
 MIN_CHUNK_WORDS = 25  # skip near-empty slides that cannot support a real question
+
+
+def _author(system_prompt: str, user_prompt: str):
+    """One benchmark-authoring call (Flash), returning the instrumented result."""
+    return instrumented.generate(system_prompt, user_prompt, model=AUTHOR_MODEL,
+                                 temperature=0.4, json_output=True)
 
 CATEGORIES = [
     "in_scope_factual",
@@ -49,7 +62,7 @@ class BenchItem:
     reference_answer: str | None = None
     expected_locations: list = field(default_factory=list)   # [{document_id, filename, location}]
     source_document_id: str | None = None
-    generator_model: str = C.GEMINI_JUDGE_MODEL
+    generator_model: str = AUTHOR_MODEL
     in_scope: bool = True
     note: str = ""
 
@@ -115,7 +128,7 @@ def _loc(chunk: dict) -> dict:
 
 
 def gen_factual(chunk: dict, sys_prompt: str) -> BenchItem | None:
-    res = judge.ask(sys_prompt, f"SOURCE PASSAGE ({chunk['filename']}, {chunk['location']}):\n{chunk['text']}")
+    res = _author(sys_prompt, f"SOURCE PASSAGE ({chunk['filename']}, {chunk['location']}):\n{chunk['text']}")
     try:
         data = judge.parse_json(res.text)
         q, a = data["question"].strip(), data["answer"].strip()
@@ -130,7 +143,7 @@ def gen_factual(chunk: dict, sys_prompt: str) -> BenchItem | None:
 def gen_multihop(c1: dict, c2: dict) -> BenchItem | None:
     up = (f"PASSAGE A ({c1['filename']}, {c1['location']}):\n{c1['text']}\n\n"
           f"PASSAGE B ({c2['filename']}, {c2['location']}):\n{c2['text']}")
-    res = judge.ask(_MULTIHOP_SYS, up)
+    res = _author(_MULTIHOP_SYS, up)
     try:
         data = judge.parse_json(res.text)
         q, a = data["question"].strip(), data["answer"].strip()
@@ -149,7 +162,7 @@ def gen_oos_or_ambiguous(sys_prompt: str, category: str, want: int) -> list[Benc
     attempts = 0
     while len(items) < want and attempts < 8:
         attempts += 1
-        res = judge.ask(sys_prompt, f"Produce {want - len(items) + 5} questions now. Vary them.")
+        res = _author(sys_prompt, f"Produce {want - len(items) + 5} questions now. Vary them.")
         try:
             qs = judge.parse_json(res.text)["questions"]
         except Exception:

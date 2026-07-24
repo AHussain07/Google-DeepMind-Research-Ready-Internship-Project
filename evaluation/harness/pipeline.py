@@ -81,7 +81,8 @@ def run(
 ) -> PipelineRecord:
     """Run one question through the instrumented pipeline and return a record
     with per-stage timings, tokens and the final answer/sources/confidence."""
-    from app.services import confidence, embeddings, generation, prompts
+    from app import prompts
+    from app.services import confidence, embeddings, generation
     from app.services.store import get_vector_store
 
     history = history or []

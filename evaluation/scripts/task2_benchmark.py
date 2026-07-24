@@ -80,7 +80,9 @@ def build_in_scope(chunks, target, rng):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", type=int, default=40, help="Questions per category.")
+    ap.add_argument("--target", type=int, default=20,
+                    help="Questions per category. 20 under the free-tier scope cut; the "
+                         "brief's 40 needs paid billing. n<30 per category is flagged.")
     args = ap.parse_args()
 
     config.seed_everything()

@@ -48,6 +48,10 @@ INDEX_ROOT = EVAL_DIR / "index"          # dedicated, reproducible indexes live 
 BENCHMARK_DIR = EVAL_DIR / "benchmark"
 RESULTS_DIR = EVAL_DIR / "results"
 RAW_DIR = RESULTS_DIR / "raw"
+# Expensive LLM outputs (tutor answers with confidence) are generated once and
+# reused across tasks to conserve the free-tier quota. These are canonical
+# artefacts, not raw-per-run, so they live outside raw/.
+ARTIFACTS_DIR = RESULTS_DIR / "artifacts"
 
 
 # --- Models and pricing ------------------------------------------------------
