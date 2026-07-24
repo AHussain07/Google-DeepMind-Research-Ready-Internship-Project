@@ -39,7 +39,8 @@ class PipelineRecord:
     sources: list = field(default_factory=list)
     confidence: int | None = None
     retrieval_strength: float | None = None
-    retrieved: list = field(default_factory=list)  # [{location, document_id, score}]
+    retrieved: list = field(default_factory=list)  # [{location, document_id, score, text}]
+    context: str = ""  # the assembled [Sn] context block the model saw
     timings: StageTimings = field(default_factory=StageTimings)
     gen_input_tokens: int = 0
     gen_output_tokens: int = 0
@@ -105,7 +106,8 @@ def run(
 
     strength = confidence.retrieval_strength(chunks)
     retrieved = [
-        {"location": c["location"], "document_id": c["document_id"], "score": float(c["score"])}
+        {"location": c["location"], "document_id": c["document_id"],
+         "score": float(c["score"]), "text": c["text"]}
         for c in chunks
     ]
 
@@ -148,7 +150,7 @@ def run(
     s = time.perf_counter()
     rec = PipelineRecord(
         question=question, approach=approach, refused=False, answer=answer,
-        retrieval_strength=strength, retrieved=retrieved, timings=t,
+        retrieval_strength=strength, retrieved=retrieved, context=context, timings=t,
         gen_input_tokens=gen.input_tokens, gen_output_tokens=gen.output_tokens,
     )
     if generation.is_refusal(answer):

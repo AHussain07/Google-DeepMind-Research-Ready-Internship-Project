@@ -1,0 +1,53 @@
+{
+  "benchmark": "validation_benchmark.json",
+  "n_in_scope": 16,
+  "underpowered": true,
+  "axes": {
+    "top_k": {
+      "rows": {
+        "k=3": {
+          "hit_rate": "100.0% (16/16)",
+          "mrr": 0.8958
+        },
+        "k=5": {
+          "hit_rate": "100.0% (16/16)",
+          "mrr": 0.8958
+        },
+        "k=10": {
+          "hit_rate": "100.0% (16/16)",
+          "mrr": 0.8958
+        }
+      },
+      "note": "Higher k trivially cannot lower hit@k; trade-off is answer precision/noise, scored in the paid run."
+    },
+    "chunk_size": {
+      "skipped": true
+    },
+    "embedding_model": {
+      "skipped": true,
+      "reason": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://"
+    },
+    "reranking": {
+      "skipped": true,
+      "reason": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://"
+    }
+  },
+  "default": {
+    "config": "cs600_ov100_bge-m3",
+    "n": 16,
+    "underpowered": true,
+    "hit_rate": {
+      "@1": "81.2% (13/16)",
+      "@3": "100.0% (16/16)",
+      "@5": "100.0% (16/16)",
+      "@10": "100.0% (16/16)"
+    },
+    "hit_rate_pct": {
+      "@1": 81.2,
+      "@3": 100.0,
+      "@5": 100.0,
+      "@10": 100.0
+    },
+    "mrr": 0.8958
+  }
+}
