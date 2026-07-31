@@ -13,8 +13,7 @@ function EmptyState() {
       </h2>
       <p className="empty-state-text">
         Upload your notes on the right, then ask a question to get started. Choose a
-        Direct, Hint based or Socratic answer for each question — the tutor works only
-        from what you give it.
+        Direct, Hint based or Socratic answer for each question
       </p>
     </div>
   )
