@@ -22,6 +22,8 @@ export default function GenerateMenu({ documents }) {
 
   const readyDocuments = documents.filter((doc) => doc.status === 'ready')
   const activeLabel = MATERIAL_TYPES.find((type) => type.id === materialType)?.label || ''
+  const allSelected =
+    readyDocuments.length > 0 && selectedIds.length === readyDocuments.length
 
   function open(typeId) {
     setMaterialType(typeId)
@@ -40,6 +42,12 @@ export default function GenerateMenu({ documents }) {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((d) => d !== id) : [...prev, id],
     )
+  }
+
+  // One click to generate from everything uploaded, which is the common case
+  // once a few weeks of material are indexed.
+  function toggleAllDocuments() {
+    setSelectedIds(allSelected ? [] : readyDocuments.map((doc) => doc.id))
   }
 
   async function runGeneration() {
@@ -98,22 +106,36 @@ export default function GenerateMenu({ documents }) {
                     No documents are ready yet. Upload your material first.
                   </p>
                 ) : (
-                  <ul className="modal-doc-list">
-                    {readyDocuments.map((doc) => (
-                      <li key={doc.id}>
-                        <label className="modal-doc-option">
-                          <input
-                            type="checkbox"
-                            checked={selectedIds.includes(doc.id)}
-                            onChange={() => toggleDocument(doc.id)}
-                          />
-                          <span className="modal-doc-name" title={doc.name}>
-                            {doc.name}
-                          </span>
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    <div className="modal-doc-head">
+                      <span className="modal-doc-count">
+                        {selectedIds.length} of {readyDocuments.length} selected
+                      </span>
+                      <button
+                        type="button"
+                        className="modal-select-all"
+                        onClick={toggleAllDocuments}
+                      >
+                        {allSelected ? 'Clear all' : 'Select all'}
+                      </button>
+                    </div>
+                    <ul className="modal-doc-list">
+                      {readyDocuments.map((doc) => (
+                        <li key={doc.id}>
+                          <label className="modal-doc-option">
+                            <input
+                              type="checkbox"
+                              checked={selectedIds.includes(doc.id)}
+                              onChange={() => toggleDocument(doc.id)}
+                            />
+                            <span className="modal-doc-name" title={doc.name}>
+                              {doc.name}
+                            </span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
                 )}
                 {error && <p className="modal-error">{error}</p>}
                 <div className="modal-actions">
