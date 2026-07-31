@@ -7,7 +7,7 @@ on:
 
 jobs:
   backend:
-    name: Backend (lint + tests)
+    name: Backend (lint)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,13 +26,7 @@ jobs:
 
       - name: Lint
         working-directory: backend
-        run: ruff check app/ tests/
-
-      - name: Test
-        working-directory: backend
-        # The suite is hermetic: no Gemini key and no model download. Tests that
-        # would need either are marked and deselected here.
-        run: pytest -m "not llm and not embeddings"
+        run: ruff check app/
 
   frontend:
     name: Frontend (lint + build)

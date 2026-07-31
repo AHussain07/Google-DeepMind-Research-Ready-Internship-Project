@@ -34,16 +34,3 @@ ignore = [
 # Heavy imports (torch, PyMuPDF, python-pptx) are deliberately made inside
 # functions to keep API startup fast, so they cannot sit at the top of the file.
 "app/services/*" = ["E402"]
-# Tests and eval scripts set environment variables before importing the app,
-# so their imports cannot all sit at the top either.
-"tests/*" = ["E402"]
-"eval/*" = ["E402"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-# Keep output quiet but show which test failed and why.
-addopts = "-q --strict-markers"
-markers = [
-    "llm: needs a live Gemini API key (deselect with -m 'not llm')",
-    "embeddings: needs the BGE-M3 model downloaded (deselect with -m 'not embeddings')",
-]

@@ -26,8 +26,8 @@ class Settings(BaseSettings):
     # Retrieved chunks below this cosine similarity do not count as evidence.
     # If nothing clears it, the tutor refuses instead of answering.
     #
-    # Derived, not guessed: `python -m eval.run --corpus <deck>` sweeps this
-    # threshold over a gold set of 26 answerable and 10 out-of-scope questions.
+    # Derived, not guessed: this threshold was swept over a gold set of 26
+    # answerable and 10 out-of-scope questions.
     # On the week 1 Cloud Computing deck the two score distributions separate
     # cleanly (out-of-scope top-1 peaks at 0.460, in-scope bottoms out at
     # 0.512), so anything in 0.46-0.51 answers every in-scope question and

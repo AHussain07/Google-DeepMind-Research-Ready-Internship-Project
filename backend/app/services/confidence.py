@@ -3,8 +3,7 @@
 Primary signal: faithfulness. One verification call breaks the answer into
 factual claims and checks each against the retrieved context; confidence is
 the share of supported claims. This is the same construct as the RAGAS
-faithfulness metric, so the live score and the evaluation metric share one
-definition.
+faithfulness metric.
 
 Secondary signal: retrieval strength, the mean cosine similarity of the
 retrieved chunks, so low confidence can be attributed to weak retrieval

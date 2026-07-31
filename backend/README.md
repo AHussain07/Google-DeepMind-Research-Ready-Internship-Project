@@ -72,35 +72,14 @@ the answer as it is generated and scores it afterwards, so the student starts
 reading at roughly the halfway point (measured on the sample deck: first token
 at 3.8s, fully scored at 7.7s) instead of watching a spinner for the lot.
 
-## Tests
+## Linting
 
 ```bash
 pip install -r requirements.txt -r requirements-dev.txt
-pytest
+ruff check app/
 ```
 
-The suite is hermetic: every test runs against a throwaway `DATA_DIR`, the
-Gemini key is blanked so a stray LLM call fails loudly rather than spending
-quota, and the embedding model is never loaded. Nothing touches the real index
-or records, and no network is needed.
-
-`ruff check app/ tests/ eval/` lints. Both run on every push (`.github/workflows/ci.yml`).
-
-## Evaluation
-
-```bash
-python -m eval.run --corpus data/uploads/<your-deck>.pptx
-```
-
-Scores retrieval (hit rate, recall@k, MRR), refusal behaviour swept across
-similarity thresholds, and — with `--with-generation` — answer faithfulness.
-Faithfulness reuses `confidence.faithfulness_score`, the same function behind
-the live confidence badge, so the offline metric and the number shown to the
-student are one construct rather than two that share a name.
-
-This is how `MIN_SIMILARITY` was set: at its original 0.30 the threshold never
-fired, because every out-of-scope question scored above it. See
-[eval/README.md](eval/README.md) for the numbers.
+This runs on every push (`.github/workflows/ci.yml`).
 
 ## Known trade-offs
 

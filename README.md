@@ -42,28 +42,24 @@ Notes:
 - `npm run dev:frontend` runs Vite on its own, but API calls will fail without
   the backend.
 
-## Tests, linting and evaluation
+## Linting
 
 ```bash
-# Backend: 113 tests, hermetic (no network, no Gemini key, no model download)
-cd backend && pytest
-cd backend && ruff check app/ tests/ eval/
+# Backend
+cd backend && ruff check app/
 
 # Frontend
 npm run lint
 npm run format:check
 npm run build
-
-# Evaluation: retrieval quality, refusal threshold sweep, faithfulness
-cd backend && python -m eval.run --corpus data/uploads/<your-deck>.pptx
 ```
 
-Both suites run on every push via [.github/workflows/ci.yml](.github/workflows/ci.yml).
+These run on every push via [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
-The evaluation harness is what sets `MIN_SIMILARITY`, the threshold below which
-the tutor refuses to answer rather than guess. It is derived from a gold set of
-26 answerable and 10 out-of-scope questions, not picked by hand — see
-[backend/eval/README.md](backend/eval/README.md).
+`MIN_SIMILARITY` is the threshold below which the tutor refuses to answer
+rather than guess. It was derived by sweeping a gold set of 26 answerable and
+10 out-of-scope questions, not picked by hand — see the comment on it in
+[backend/app/config.py](backend/app/config.py).
 
 ## Layout
 
