@@ -74,6 +74,35 @@ function mapMessage(message) {
 }
 
 // ---------------------------------------------------------------------------
+// Readiness
+// ---------------------------------------------------------------------------
+
+// Poll the lightweight health endpoint until the backend answers. During a cold
+// start the backend takes a few seconds to bind its port; probing a cheap
+// endpoint with a short per-attempt timeout lets the UI attach the instant it is
+// up, rather than losing seconds to slow failures on the real data endpoints.
+export async function waitForBackend({ signal, perAttemptMs = 1000, intervalMs = 300 } = {}) {
+  for (;;) {
+    if (signal?.aborted) return false
+    const attempt = new AbortController()
+    const timer = setTimeout(() => attempt.abort(), perAttemptMs)
+    const onAbort = () => attempt.abort()
+    signal?.addEventListener('abort', onAbort, { once: true })
+    try {
+      const res = await fetch(`${BASE}/health`, { signal: attempt.signal })
+      if (res.ok) return true
+    } catch {
+      // Backend not up yet (refused/timed out); fall through and retry.
+    } finally {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', onAbort)
+    }
+    if (signal?.aborted) return false
+    await delay(intervalMs)
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Conversations
 // ---------------------------------------------------------------------------
 
