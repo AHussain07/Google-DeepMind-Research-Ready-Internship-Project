@@ -1,0 +1,10 @@
+[
+  {
+    "id": "oos_adjacent_002",
+    "category": "oos_adjacent",
+    "question": "Explain how RSA public-key encryption generates its key pair.",
+    "in_scope": false,
+    "top1": 0.5941450595855713,
+    "error": "answered_out_of_scope"
+  }
+]

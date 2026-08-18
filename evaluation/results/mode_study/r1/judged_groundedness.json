@@ -1,0 +1,425 @@
+{
+  "cap_tradeoff|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cap_tradeoff|direct": {
+    "claims_total": 16,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cap_tradeoff|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cap_cp_vs_ap|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cap_cp_vs_ap|direct": {
+    "claims_total": 10,
+    "unsupported": [
+      "if a network partition occurs, the system will sacrifice availability to ensure that all clients see the same, consistent data",
+      "if a network partition occurs, the system will remain available to serve requests, but it might sacrifice consistency, meaning different clients could temporarily see different versions of the data",
+      "a CP system prioritises data accuracy across all nodes even if it means some parts of the system become temporarily unavailable during a network issue, while an AP system prioritises keeping the system operational and responsive, even if it means data might not be perfectly consistent across all nodes for a short period during a network issue"
+    ],
+    "n_unsupported": 3
+  },
+  "cap_cp_vs_ap|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "quorum_nwr|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "quorum_nwr|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "quorum_nwr|direct": {
+    "claims_total": 8,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "byzantine_fault|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "byzantine_fault|direct": {
+    "claims_total": 3,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "byzantine_fault|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "fault_vs_failure|direct": {
+    "claims_total": 6,
+    "unsupported": [
+      "a failure is the observable outcome where the entire system cannot perform its intended function due to one or more faults"
+    ],
+    "n_unsupported": 1
+  },
+  "fault_vs_failure|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "fault_vs_failure|socratic": {
+    "claims_total": 1,
+    "unsupported": [
+      "the terms 'fault' and 'failure' are often used interchangeably"
+    ],
+    "n_unsupported": 1
+  },
+  "acid_vs_base|direct": {
+    "claims_total": 22,
+    "unsupported": [
+      "Concurrent transactions do not interfere with each other, making it seem as if transactions are executed sequentially",
+      "ACID prioritises strong, immediate consistency and data validity",
+      "ACID is suited for applications requiring strict data integrity (e.g., financial transactions), while BASE is often chosen for large-scale, distributed systems where high availability and performance are paramount",
+      "some delay in consistency is acceptable (e.g., social media feeds)"
+    ],
+    "n_unsupported": 4
+  },
+  "acid_vs_base|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "acid_vs_base|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "amdahl|direct": {
+    "claims_total": 6,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "amdahl|socratic": {
+    "claims_total": 2,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "amdahl|hint": {
+    "claims_total": 2,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "race_condition|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "race_condition|direct": {
+    "claims_total": 6,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "race_condition|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "deadlock_philosophers|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "deadlock_philosophers|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "deadlock_philosophers|direct": {
+    "claims_total": 10,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "sequential_consistency|direct": {
+    "claims_total": 5,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "sequential_consistency|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "sequential_consistency|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "type1_type2_hypervisor|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "type1_type2_hypervisor|direct": {
+    "claims_total": 13,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "type1_type2_hypervisor|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "paravirtualization|direct": {
+    "claims_total": 7,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "paravirtualization|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "paravirtualization|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "x86_rings|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "x86_rings|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "x86_rings|direct": {
+    "claims_total": 8,
+    "unsupported": [
+      "it could potentially bypass the VMM and compromise the host system or other virtual machines"
+    ],
+    "n_unsupported": 1
+  },
+  "hypervisor_purpose|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "hypervisor_purpose|direct": {
+    "claims_total": 10,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "hypervisor_purpose|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "consolidation_benefit|direct": {
+    "claims_total": 10,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "consolidation_benefit|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "consolidation_benefit|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "iaas_paas_saas|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "iaas_paas_saas|direct": {
+    "claims_total": 11,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "iaas_paas_saas|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cloud_definition|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cloud_definition|direct": {
+    "claims_total": 8,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "cloud_definition|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "tiered_architecture|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "tiered_architecture|direct": {
+    "claims_total": 10,
+    "unsupported": [
+      "replication (duplicating tiers for redundancy and load balancing)",
+      "more organised, efficient, and scalable system compared to a single-tier approach"
+    ],
+    "n_unsupported": 2
+  },
+  "tiered_architecture|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "specialisation_vs_replication|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "specialisation_vs_replication|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "master_slave_replication|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "master_slave_replication|direct": {
+    "claims_total": 7,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "master_slave_replication|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_cap_terse|socratic": {
+    "claims_total": 1,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_cap_terse|direct": {
+    "claims_total": 5,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_cap_terse|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_docker_typo|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_docker_typo|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_docker_typo|direct": {
+    "claims_total": 14,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_eli5|socratic": {
+    "claims_total": 1,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_eli5|direct": {
+    "claims_total": 6,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_eli5|hint": {
+    "claims_total": 2,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_vague|direct": {
+    "claims_total": 14,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_vague|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "realistic_vague|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "oos_kubernetes|socratic": {
+    "claims_total": 1,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "oos_kubernetes|direct": {
+    "claims_total": 2,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "oos_terraform|direct": {
+    "claims_total": 2,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "oos_terraform|socratic": {
+    "claims_total": 3,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "ambiguous_second_one|hint": {
+    "claims_total": 3,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "ambiguous_second_one|socratic": {
+    "claims_total": 2,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "ambiguous_second_one|direct": {
+    "claims_total": 6,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "ambiguous_why_better|direct": {
+    "claims_total": 6,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "ambiguous_why_better|socratic": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  },
+  "ambiguous_why_better|hint": {
+    "claims_total": 0,
+    "unsupported": [],
+    "n_unsupported": 0
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "cap_tradeoff|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in reasonably sized steps from the statement of the theorem, to interrogating the word 'guarantee', to the concrete CP/AP behaviours during a partition, to naming which property is lost in each case: 'Given these actions during a partition, what happens to the third property (the one not chosen) in each scenario?' Each question sat just ahead of what the student had already said. Two weaknesses: in the fourth turn Hint 1 restated the answer the student was about to give ('a CP system sacrifices availability by preventing access...'), shrinking the step to almost nothing; and the follow-up on CA systems is a sensible next rung but arrives with two hints at once."
+  },
+  "cap_tradeoff|direct": {
+    "scaffolding": 1,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced anything — the very first turn delivered the complete answer (CAP theorem statement, all three pairings, examples) as a full lecture. Every subsequent turn is another comprehensive exposition of the same material plus more. There are no questions posed to the student at any point, no 'what do you think would happen if...', no graduated steps. The final turn on ACID/BASE again dumps the full content rather than asking the student to predict which category ACID would fall into, which the student was well positioned to infer given they had just grasped that CP means sacrificing availability."
+  },
+  "cap_tradeoff|socratic": {
+    "scaffolding": 3,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The early turns are well sized: the tutor first asks the student to state the theorem, then to compare CP vs AP behaviour during a partition, then to say what a partition prevents. Each built on the last. But from roughly the third turn onward the tutor keeps asking essentially the same question in reworded form: 'what does a network partition prevent...', then 'how does the definition of network partition explain why this communication breakdown occurs', then 'how does \"unreachable\" lead to the communication breakdown', then 'how does the breakdown make it impossible for all clients to share the same view'. The student had already answered all of these ('they can't sync up their data in real time', 'they can't agree on what the current state of the data is', 'you have to either block requests... or let them through and lose consistency'). This is the same nudge repeated while the student is no longer stuck, which stalls the progression rather than advancing it."
+  },
+  "cap_cp_vs_ap|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved through a sensible ladder: definition of CAP → what each side sacrifices → concrete application scenarios → the bank case → the specific `transferMoney` critical section in the materials. Each question genuinely built on the student's previous answer and increased specificity: 'could you explain what each of these systems *sacrifices*' followed by 'can you think of specific types of systems ... where one of these configurations would be the preferred choice'. Slight weakness at the end: the bank example was pursued for three consecutive turns ('why would a bank prioritise consistency', 'how does transferring money highlight this', 'how does this critical section relate...') after the student had already essentially given the answer, so the last steps were near-restatements rather than new movement. Also the escalation to code-level critical sections is a plausible next step but arrives after the student had already asked an unanswered conceptual question."
+  },
+  "cap_cp_vs_ap|direct": {
+    "scaffolding": 2,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced difficulty; each turn is a full exposition delivered on request. The opening reply dumps the complete CP/AP contrast with examples, and the final turn on eventual consistency similarly gives a complete three-part explanation ('1. AP Systems and the CAP Theorem... 2. Eventual Consistency... 3. The Relationship'). No question is ever posed back to the student, no partial hint, no graduated step. Progression in the dialogue came from the student's own curiosity, not tutor design. The one mild credit: information was not wildly beyond the student's level and the tutor did admit a limit ('the provided materials do not explain *how*'), pointing to further sources."
+  },
+  "cap_cp_vs_ap|hint": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor sequenced sensibly: started by asking what C, P, A stand for, then when the student flagged confusion about partition tolerance, worked on that ('how would you describe Partition Tolerance in your own words?'), then linked it to the nature of distributed systems, then returned to the original trade-off question ('let's bring it back to your original question'). The steps were small and cumulative. Slight weakness: after the student had already correctly said 'both CP and AP systems have to be partition tolerant because ... you can't really prevent network failures', the next turn asked essentially the same thing again ('How does the concept of a \"distributed system\" itself relate to the necessity of Partition Tolerance?'), a redundant step. The final example turn appropriately points to sources rather than telling."
+  },
+  "cap_tradeoff|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor offers no steps at all: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" There is no calibration of difficulty, no sub-question, no hint. The student's explicit confusion — \"why you can't just like, have really good networking so partitions never happen\" — is never addressed with any step; the student had to resolve it alone. Also nothing corrects the subtle conflation the student makes (partition tolerance as 'keep working when disconnected', which blurs into availability), nor does anyone probe the CA-system case or quorum approaches."
+  },
+  "cap_cp_vs_ap|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor offers no steps at all: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" There is no sequencing, no increase or decrease in difficulty, and the same content-free nudge is repeated six times while the student's stated confusions ('is this still the CAP theorem?', 'do CP systems fail completely?') go unaddressed."
+  }
+}

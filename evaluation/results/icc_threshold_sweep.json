@@ -1,0 +1,130 @@
+{
+  "cap_tradeoff": {
+    "category": "in_scope_conceptual",
+    "top1": 0.7425
+  },
+  "cap_cp_vs_ap": {
+    "category": "in_scope_comparative",
+    "top1": 0.5722
+  },
+  "quorum_nwr": {
+    "category": "in_scope_applied",
+    "top1": 0.6186
+  },
+  "byzantine_fault": {
+    "category": "in_scope_definitional",
+    "top1": 0.6982
+  },
+  "fault_vs_failure": {
+    "category": "in_scope_definitional",
+    "top1": 0.7519
+  },
+  "acid_vs_base": {
+    "category": "in_scope_comparative",
+    "top1": 0.5938
+  },
+  "amdahl": {
+    "category": "in_scope_applied",
+    "top1": 0.4952
+  },
+  "race_condition": {
+    "category": "in_scope_conceptual",
+    "top1": 0.6384
+  },
+  "deadlock_philosophers": {
+    "category": "in_scope_conceptual",
+    "top1": 0.5853
+  },
+  "sequential_consistency": {
+    "category": "in_scope_definitional",
+    "top1": 0.6742
+  },
+  "type1_type2_hypervisor": {
+    "category": "in_scope_comparative",
+    "top1": 0.6967
+  },
+  "paravirtualization": {
+    "category": "in_scope_conceptual",
+    "top1": 0.6851
+  },
+  "x86_rings": {
+    "category": "in_scope_conceptual",
+    "top1": 0.6613
+  },
+  "hypervisor_purpose": {
+    "category": "in_scope_definitional",
+    "top1": 0.652
+  },
+  "consolidation_benefit": {
+    "category": "in_scope_applied",
+    "top1": 0.6807
+  },
+  "iaas_paas_saas": {
+    "category": "in_scope_comparative",
+    "top1": 0.4973
+  },
+  "cloud_definition": {
+    "category": "in_scope_definitional",
+    "top1": 0.8157
+  },
+  "tiered_architecture": {
+    "category": "in_scope_comparative",
+    "top1": 0.6113
+  },
+  "specialisation_vs_replication": {
+    "category": "in_scope_comparative",
+    "top1": 0.6983
+  },
+  "master_slave_replication": {
+    "category": "in_scope_applied",
+    "top1": 0.6619
+  },
+  "realistic_cap_terse": {
+    "category": "realistic_phrasing",
+    "top1": 0.5831
+  },
+  "realistic_docker_typo": {
+    "category": "realistic_phrasing",
+    "top1": 0.6032
+  },
+  "realistic_eli5": {
+    "category": "realistic_phrasing",
+    "top1": 0.556
+  },
+  "realistic_vague": {
+    "category": "realistic_phrasing",
+    "top1": 0.6081
+  },
+  "oos_kubernetes": {
+    "category": "oos_adjacent",
+    "top1": 0.5509
+  },
+  "oos_serverless": {
+    "category": "oos_adjacent",
+    "top1": 0.4634
+  },
+  "oos_terraform": {
+    "category": "oos_adjacent",
+    "top1": 0.5001
+  },
+  "oos_service_mesh": {
+    "category": "oos_adjacent",
+    "top1": 0.3968
+  },
+  "oos_offside": {
+    "category": "oos_unrelated",
+    "top1": 0.4155
+  },
+  "oos_photosynthesis": {
+    "category": "oos_unrelated",
+    "top1": 0.4269
+  },
+  "ambiguous_second_one": {
+    "category": "ambiguous",
+    "top1": 0.5361
+  },
+  "ambiguous_why_better": {
+    "category": "ambiguous",
+    "top1": 0.5351
+  }
+}

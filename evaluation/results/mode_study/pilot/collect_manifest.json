@@ -1,0 +1,18 @@
+{
+  "run": "pilot",
+  "index": {
+    "present": true,
+    "chunks": 499,
+    "figure_chunks": 176,
+    "content_sha256_16": "426d69bb86974fd9"
+  },
+  "gen_model": "gemini-2.5-flash",
+  "student_model": "claude-haiku-4-5",
+  "min_similarity": 0.48,
+  "gen_temperature": 0.2,
+  "turn_cap": 6,
+  "phase_a_replies": 96,
+  "dialogues": 8,
+  "seconds": 594.9,
+  "seed": 20260724
+}
