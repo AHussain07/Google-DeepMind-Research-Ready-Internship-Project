@@ -1,0 +1,911 @@
+{
+  "corpus": "CO3219 Internet and Cloud Computing, University of Leicester, 10 lectures",
+  "index_slug": "icc_v1_cs600_ov100_bge-m3",
+  "index_content_sha256_16": "426d69bb86974fd9",
+  "authored_by": "hand-authored from the indexed corpus after reading it; NOT model-generated",
+  "authoring_note": "Questions are written in student register, not examination prose. Propositions are short factual claims a correct understanding must contain, each checkable against the cited slides. Transfer probes are different questions requiring the same concept, used for the cold-baseline and post-dialogue measurement. Ground truth locations are the slides the answer is actually on.",
+  "review_status": "Author-reviewed against the source slides on 2026-08-13; one proposition (Amdahl's f) was found inverted and corrected. STILL AWAITING INDEPENDENT HUMAN REVIEW before results are quoted.",
+  "scope_boundary_assumption": "Kubernetes, serverless, service meshes, Terraform and CI/CD are treated as OUT of scope: they appear nowhere in these ten lectures except a single passing mention of Kubernetes as a load-balancer product name. This assumption was not confirmed by the module owner and is recorded as a limitation.",
+  "counts": {
+    "in_scope": 20,
+    "realistic_phrasing": 4,
+    "oos_adjacent": 4,
+    "oos_unrelated": 2,
+    "ambiguous": 2
+  },
+  "items": [
+    {
+      "id": "cap_tradeoff",
+      "category": "in_scope_conceptual",
+      "phase_b": true,
+      "question": "why cant a distributed system just have all three of consistency availability and partition tolerance",
+      "propositions": [
+        "The CAP theorem states a distributed system can guarantee at most two of consistency, availability and partition tolerance at once",
+        "When a network partition occurs the system must choose between consistency and availability",
+        "Choosing consistency under partition means refusing requests the system cannot answer correctly, which sacrifices availability",
+        "Choosing availability under partition means answering from nodes that may hold stale data, which sacrifices strong consistency"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 84"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 88"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 90"
+        }
+      ],
+      "probe": {
+        "question": "A bank runs its ledger across three data centres. The link between two of them goes down. What does the bank have to give up, and why?",
+        "propositions": [
+          "The link failure is a network partition, so partition tolerance is not optional",
+          "The bank must choose between consistency and availability for the duration of the partition",
+          "If it keeps answering requests on both sides it risks returning stale or conflicting balances",
+          "If it refuses requests to protect correctness it becomes partly unavailable"
+        ]
+      }
+    },
+    {
+      "id": "cap_cp_vs_ap",
+      "category": "in_scope_comparative",
+      "phase_b": true,
+      "question": "whats the difference between a CP system and an AP system",
+      "propositions": [
+        "A CP system prioritises consistency and partition tolerance and sacrifices availability",
+        "An AP system prioritises availability and partition tolerance and sacrifices strong consistency",
+        "A CP system stops accepting requests it cannot serve consistently during a partition",
+        "An AP system continues serving requests during a partition and may return stale data"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 88"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 90"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 94"
+        }
+      ],
+      "probe": {
+        "question": "A shopping site keeps taking orders during a network split and reconciles them afterwards. Which side of the CAP trade-off is that, and what has it accepted as a consequence?",
+        "propositions": [
+          "This is an AP choice, favouring availability and partition tolerance",
+          "It has accepted that strong consistency is given up during the partition",
+          "Different nodes may hold different views of the data until reconciliation",
+          "Conflicting or stale reads are possible while the partition lasts"
+        ]
+      }
+    },
+    {
+      "id": "quorum_nwr",
+      "category": "in_scope_applied",
+      "phase_b": true,
+      "question": "how do you pick N W and R to get strong consistency",
+      "propositions": [
+        "N is the number of replicated nodes, W is the size of the write set and R is the size of the read set",
+        "Setting W equal to N ensures strong consistency because every replica is written before the write completes",
+        "Setting W less than N gives weak or eventual consistency but is faster",
+        "Setting R greater than 1 helps maintain availability and increases the chance of reading the most recent value"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 75"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 76"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 77"
+        }
+      ],
+      "probe": {
+        "question": "A team sets N=5 and W=2 on their replicated store and is surprised that a read straight after a write sometimes returns the old value. Why does that happen?",
+        "propositions": [
+          "With W less than N the write completed before all replicas were updated",
+          "Some replicas still hold the previous value when the read arrives",
+          "This configuration gives weak or eventual consistency rather than strong consistency",
+          "Raising W towards N, or raising R, would reduce the chance of reading stale data"
+        ]
+      }
+    },
+    {
+      "id": "byzantine_fault",
+      "category": "in_scope_definitional",
+      "phase_b": true,
+      "question": "what is a byzantine fault",
+      "propositions": [
+        "A Byzantine fault is one where a node conveys incorrect information",
+        "Different parts of the system end up with different views of the state",
+        "It is distinct from a crash fault, where a node simply stops working",
+        "Correct replicas can outvote faulty ones through a consensus protocol"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 45"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 43"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 80"
+        }
+      ],
+      "probe": {
+        "question": "One node in a five node cluster starts reporting a different value for the same record to different clients, rather than crashing. What class of fault is this and how can the cluster still reach a correct answer?",
+        "propositions": [
+          "This is a Byzantine fault because the node conveys incorrect and inconsistent information",
+          "It is not a crash fault, since the node is still responding",
+          "A consensus protocol lets the correct replicas outvote the faulty one",
+          "The client can query several replicas and take the agreed value"
+        ]
+      }
+    },
+    {
+      "id": "fault_vs_failure",
+      "category": "in_scope_definitional",
+      "phase_b": true,
+      "question": "difference between a fault and a failure",
+      "propositions": [
+        "A fault is a malfunction in a component that causes it not to work correctly",
+        "A failure is a scenario in which the system is unable to perform its function correctly",
+        "A fault has the potential to cause a failure but does not always do so",
+        "In large scale systems faults happen all the time and cannot be avoided by stopping the system"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 38"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 39"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 42"
+        }
+      ],
+      "probe": {
+        "question": "A disk in one server dies but users notice nothing because the data was replicated. In the module's terms, what happened and what did not?",
+        "propositions": [
+          "A fault occurred, because a component malfunctioned",
+          "No failure occurred, because the system still performed its function correctly",
+          "Replication masked the fault before it became a failure",
+          "A fault only becomes a failure when the system can no longer do its job"
+        ]
+      }
+    },
+    {
+      "id": "acid_vs_base",
+      "category": "in_scope_comparative",
+      "phase_b": true,
+      "question": "acid vs base whats the difference",
+      "propositions": [
+        "ACID guarantees data validity despite errors and failures and is typical of classical database systems",
+        "ACID stands for atomicity, consistency, isolation and durability",
+        "BASE stands for basically available, soft state and eventual consistency",
+        "BASE favours availability, allowing data to change over time and converge later"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 95"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 96"
+        },
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 97"
+        }
+      ],
+      "probe": {
+        "question": "A NoSQL store advertises that writes are accepted immediately and replicas 'catch up shortly after'. Which consistency model is that, and which guarantee has it dropped compared with a traditional relational database?",
+        "propositions": [
+          "This is the BASE model, with eventual consistency",
+          "A traditional relational database would offer ACID instead",
+          "The guarantee dropped is immediate or strong consistency across replicas",
+          "Data is soft state and may change over time until replicas converge"
+        ]
+      }
+    },
+    {
+      "id": "amdahl",
+      "category": "in_scope_applied",
+      "phase_b": true,
+      "question": "amdahls law what does it actually tell you",
+      "propositions": [
+        "Amdahl's law gives the overall speed-up when only part of an algorithm can be parallelised",
+        "f is the fraction of the algorithm that can be parallelised and S_part is the speed-up of that part",
+        "Overall speed-up is 1 divided by ((1 - f) + f / S_part)",
+        "The part that cannot be parallelised bounds the overall speed-up however many processors are added"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "0c223299e179",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Concurrency and Scalability Part 1 - Tagged.pdf",
+          "location": "page 17"
+        },
+        {
+          "document_id": "0c223299e179",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Concurrency and Scalability Part 1 - Tagged.pdf",
+          "location": "page 16"
+        },
+        {
+          "document_id": "0c223299e179",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Concurrency and Scalability Part 1 - Tagged.pdf",
+          "location": "page 18"
+        }
+      ],
+      "probe": {
+        "question": "A job is 90% parallelisable. A manager wants to buy 100 machines expecting it to run 100 times faster. What is wrong with that expectation?",
+        "propositions": [
+          "Only the parallelisable fraction benefits from extra machines",
+          "The remaining serial fraction is unchanged by adding processors",
+          "Overall speed-up is therefore far below 100 times and approaches a ceiling",
+          "Amdahl's law gives that ceiling from the serial fraction"
+        ]
+      }
+    },
+    {
+      "id": "race_condition",
+      "category": "in_scope_conceptual",
+      "phase_b": true,
+      "question": "i dont get race conditions",
+      "propositions": [
+        "A race condition is a fault where the outcome depends on the order or exact timing of concurrent operations",
+        "Two threads reading and then writing the same balance can lose one of the updates",
+        "The result differs depending on how the two threads interleave",
+        "Locking the shared data creates a critical section and prevents the interleaving"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 4"
+        },
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 3"
+        },
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 9"
+        }
+      ],
+      "probe": {
+        "question": "Two ticket machines both read '1 seat left' at the same instant and both sell it. Name the fault and say what would have prevented it.",
+        "propositions": [
+          "This is a race condition, because the outcome depended on the timing of the two operations",
+          "Both machines read the same value before either wrote back",
+          "One of the two updates is effectively lost",
+          "A lock around the read and write, creating a critical section, would prevent it"
+        ]
+      }
+    },
+    {
+      "id": "deadlock_philosophers",
+      "category": "in_scope_conceptual",
+      "phase_b": true,
+      "question": "how can locking cause a deadlock",
+      "propositions": [
+        "A deadlock occurs when processes each hold a lock and wait for one another, so none can proceed",
+        "The dining philosophers problem illustrates this with forks that are picked up one at a time",
+        "Acquiring locks in an inconsistent order between processes creates the circular wait",
+        "Solutions include a lock manager or waiter that grants locks, or imposing a global ordering on locks"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 12"
+        },
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 13"
+        },
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 14"
+        }
+      ],
+      "probe": {
+        "question": "Transfer A locks account X then waits for Y. Transfer B locks Y then waits for X. Nothing moves. What has happened and give one way to stop it happening.",
+        "propositions": [
+          "This is a deadlock caused by a circular wait between the two transfers",
+          "Each holds one lock and needs the one the other holds",
+          "Locking the accounts in a consistent global order would prevent it",
+          "A lock manager granting both locks together would also prevent it"
+        ]
+      }
+    },
+    {
+      "id": "sequential_consistency",
+      "category": "in_scope_definitional",
+      "phase_b": true,
+      "question": "what does sequential consistency actually mean",
+      "propositions": [
+        "Sequential consistency means the result of any execution is the same as if the operations of all cores had been executed in some sequential order",
+        "Each individual core's operations appear in that sequence in the order the program specified",
+        "It makes concurrent execution indistinguishable from some serial execution",
+        "It is stronger than weak consistency but does not require a single global clock"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 6"
+        },
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 5"
+        },
+        {
+          "document_id": "e5a7619eb24a",
+          "filename": "Lecture 6_ Internet and Cloud Computing_Consistency and Scalability Part 2 - Tagged.pdf",
+          "location": "page 7"
+        }
+      ],
+      "probe": {
+        "question": "Why is it useful to be able to say that a concurrent execution was 'equivalent to some serial order' even though the operations really did overlap in time?",
+        "propositions": [
+          "It means the concurrent result matches a result that some sequential execution would have produced",
+          "It removes surprising outcomes that depend on exact timing",
+          "Programmers can reason about the system as if operations happened one at a time",
+          "Each core's own operations still appear in program order within that sequence"
+        ]
+      }
+    },
+    {
+      "id": "type1_type2_hypervisor",
+      "category": "in_scope_comparative",
+      "phase_b": true,
+      "question": "type 1 vs type 2 hypervisor",
+      "propositions": [
+        "A Type 1 hypervisor runs directly on the bare metal hardware",
+        "A Type 2 hypervisor runs as software on top of a host operating system",
+        "With Type 1 the virtual machines sit directly on the hypervisor with no host OS beneath it",
+        "Type 2 adds the host operating system as an extra layer between the hypervisor and the hardware"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 6"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 7"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 4"
+        }
+      ],
+      "probe": {
+        "question": "A student installs VirtualBox on their Windows laptop to run Linux. A data centre runs VMware ESXi straight onto the server. Which is which, and what is the structural difference?",
+        "propositions": [
+          "VirtualBox on Windows is a Type 2 hypervisor because it runs on a host operating system",
+          "ESXi on the server is a Type 1 hypervisor because it runs on bare metal",
+          "The Type 2 case has an extra host OS layer between hypervisor and hardware",
+          "The Type 1 case has the hypervisor directly on the hardware"
+        ]
+      }
+    },
+    {
+      "id": "paravirtualization",
+      "category": "in_scope_conceptual",
+      "phase_b": true,
+      "question": "what is paravirtualization and why would you use it",
+      "propositions": [
+        "Paravirtualization involves communication between the guest operating system and the hypervisor",
+        "The guest OS is modified so it is aware it is being virtualised",
+        "The purpose is to improve performance and efficiency by lowering virtualisation overhead",
+        "A paravirtualised system will not run on native hardware unmodified"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 15"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 16"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 18"
+        }
+      ],
+      "probe": {
+        "question": "Why does a paravirtualised guest usually run faster than a fully virtualised one, and what do you give up in exchange?",
+        "propositions": [
+          "The guest cooperates with the hypervisor instead of having instructions trapped and translated",
+          "This lowers virtualisation overhead and improves performance",
+          "The guest operating system has to be modified to be aware of the hypervisor",
+          "A modified guest will not run on native hardware, reducing portability"
+        ]
+      }
+    },
+    {
+      "id": "x86_rings",
+      "category": "in_scope_conceptual",
+      "phase_b": true,
+      "question": "why is x86 hard to virtualise, something about rings?",
+      "propositions": [
+        "The x86 architecture provides four levels of privilege known as Ring 0 to Ring 3",
+        "The operating system normally runs in Ring 0 and user applications in Ring 3",
+        "Under virtualisation the guest OS cannot occupy Ring 0 because the hypervisor needs it",
+        "Certain sensitive instructions are non-virtualisable and must be trapped and translated, or handled by hardware support"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 9"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 10"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 26"
+        }
+      ],
+      "probe": {
+        "question": "What problem does Intel VT-x solve that binary translation was solving before it?",
+        "propositions": [
+          "Both address privileged and sensitive instructions that a de-privileged guest OS cannot execute directly",
+          "Binary translation traps and rewrites those instructions in software",
+          "VT-x adds hardware support with a new CPU execution mode for the hypervisor",
+          "The guest OS can then run without software translation of privileged instructions"
+        ]
+      }
+    },
+    {
+      "id": "hypervisor_purpose",
+      "category": "in_scope_definitional",
+      "phase_b": true,
+      "question": "what does a hypervisor do",
+      "propositions": [
+        "The hypervisor is the software that enables virtualisation",
+        "It allows a host machine to allocate its resources to virtual machines",
+        "It is in charge of running the virtual machines",
+        "Virtual machines must be given access to resources such as memory, storage and networking through it"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "03b7b06387d6",
+          "filename": "Lecture 3_  Internet and Cloud Computing__Virtualization 1 - Tagged.pdf",
+          "location": "page 9"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 4"
+        },
+        {
+          "document_id": "49f27285a677",
+          "filename": "Lecture 3- Internet and Cloud Computing_Virtualization 2 - Tagged.pdf",
+          "location": "page 5"
+        }
+      ],
+      "probe": {
+        "question": "Four virtual machines run on one physical server. What piece of software decides which of them gets the CPU and memory, and what would happen without it?",
+        "propositions": [
+          "The hypervisor decides how physical resources are allocated to the virtual machines",
+          "It is the software that enables virtualisation in the first place",
+          "Without it the machines could not share the underlying hardware",
+          "It is responsible for running the virtual machines and mediating their access to resources"
+        ]
+      }
+    },
+    {
+      "id": "consolidation_benefit",
+      "category": "in_scope_applied",
+      "phase_b": true,
+      "question": "why do companies virtualise their servers, whats the actual benefit",
+      "propositions": [
+        "Virtualisation breaks the one service per server model",
+        "Many services are consolidated onto fewer physical machines",
+        "This reduces cost and energy consumption",
+        "It raises utilisation rates, since non-virtualised data centres run too many servers for too little work"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "03b7b06387d6",
+          "filename": "Lecture 3_  Internet and Cloud Computing__Virtualization 1 - Tagged.pdf",
+          "location": "page 19"
+        },
+        {
+          "document_id": "03b7b06387d6",
+          "filename": "Lecture 3_  Internet and Cloud Computing__Virtualization 1 - Tagged.pdf",
+          "location": "page 18"
+        },
+        {
+          "document_id": "03b7b06387d6",
+          "filename": "Lecture 3_  Internet and Cloud Computing__Virtualization 1 - Tagged.pdf",
+          "location": "page 15"
+        }
+      ],
+      "probe": {
+        "question": "A department has forty servers each running a single application at about 5% CPU. What does virtualisation offer them and why does it save money?",
+        "propositions": [
+          "The workloads can be consolidated onto far fewer physical machines",
+          "Utilisation of each remaining machine rises substantially",
+          "Fewer machines means lower hardware, energy and cooling costs",
+          "It removes the one service per server model that caused the waste"
+        ]
+      }
+    },
+    {
+      "id": "iaas_paas_saas",
+      "category": "in_scope_comparative",
+      "phase_b": true,
+      "question": "iaas paas saas whats the difference between them",
+      "propositions": [
+        "IaaS provides raw computing resources such as virtual machines, server space and storage",
+        "PaaS provides a software platform for developing, deploying and running applications",
+        "SaaS offers access to entire applications, where the customer only uses the application",
+        "The amount the provider manages increases from IaaS through PaaS to SaaS"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "0f9c24881a7c",
+          "filename": "01 Introduction to Cloud Computing(1) - Tagged.pdf",
+          "location": "page 45"
+        },
+        {
+          "document_id": "0f9c24881a7c",
+          "filename": "01 Introduction to Cloud Computing(1) - Tagged.pdf",
+          "location": "page 46"
+        },
+        {
+          "document_id": "0f9c24881a7c",
+          "filename": "01 Introduction to Cloud Computing(1) - Tagged.pdf",
+          "location": "page 47"
+        },
+        {
+          "document_id": "0f9c24881a7c",
+          "filename": "01 Introduction to Cloud Computing(1) - Tagged.pdf",
+          "location": "page 48"
+        }
+      ],
+      "probe": {
+        "question": "A startup wants to deploy a web app without managing operating systems, but still wants to write and control the application code themselves. Which service model fits, and why not the other two?",
+        "propositions": [
+          "PaaS fits, because it provides the platform for developing and running the application",
+          "IaaS would leave them managing operating systems and virtual machines themselves",
+          "SaaS would not work because they would only be users of a finished application, not authors of one",
+          "Under PaaS the customer is responsible for the application while the provider handles the platform"
+        ]
+      }
+    },
+    {
+      "id": "cloud_definition",
+      "category": "in_scope_definitional",
+      "phase_b": true,
+      "question": "define cloud computing",
+      "propositions": [
+        "Cloud computing is on-demand computing delivered over the internet",
+        "It provides flexible resourcing, scaling up and down as demand varies",
+        "It uses pay-as-you-go pricing with no up-front investment",
+        "Resources are provided as a service rather than owned by the customer"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "0f9c24881a7c",
+          "filename": "01 Introduction to Cloud Computing(1) - Tagged.pdf",
+          "location": "page 43"
+        },
+        {
+          "document_id": "0f9c24881a7c",
+          "filename": "01 Introduction to Cloud Computing(1) - Tagged.pdf",
+          "location": "page 53"
+        },
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 23"
+        }
+      ],
+      "probe": {
+        "question": "The lectures compare cloud computing to the shift from private generators to the electricity grid. What are the points of the comparison?",
+        "propositions": [
+          "Premises used to generate their own power, as organisations used to own their own computers",
+          "Generation moved to large centralised plants, as computing moved to large providers",
+          "Usage is metered and customers pay for what they consume",
+          "Economies of scale and high utilisation make the centralised model cheaper, with no up-front commitment"
+        ]
+      }
+    },
+    {
+      "id": "tiered_architecture",
+      "category": "in_scope_comparative",
+      "phase_b": true,
+      "question": "whats the point of adding tiers to an architecture",
+      "propositions": [
+        "A 1-tier client-server architecture is inexpensive but has interdependent components, no redundancy and limited scalability",
+        "A 2-tier architecture abstracts function onto different platforms, improving performance and scalability",
+        "N-tier architectures add redundancy as well as flexibility and further scalability",
+        "The trade-off for more tiers is increased cost and complexity"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 52"
+        },
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 55"
+        },
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 62"
+        }
+      ],
+      "probe": {
+        "question": "A service on a single server is falling over as users grow, and any outage takes everything down. What architectural change do the lectures point to, and what does it buy?",
+        "propositions": [
+          "Moving from a 1-tier to a multi-tier or N-tier architecture",
+          "Splitting function across platforms improves performance and scalability",
+          "Replication across tiers introduces redundancy so one failure does not take down the service",
+          "The cost is greater complexity and expense"
+        ]
+      }
+    },
+    {
+      "id": "specialisation_vs_replication",
+      "category": "in_scope_comparative",
+      "phase_b": true,
+      "question": "specialisation vs replication in n tier whats the difference",
+      "propositions": [
+        "Specialisation gives individual platforms distinct roles and responsibilities",
+        "Under specialisation each server handles a designated part of the workload",
+        "Replication uses multiple instances of the same platform",
+        "Under replication the servers share the total workload between them"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 59"
+        },
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 61"
+        },
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 57"
+        }
+      ],
+      "probe": {
+        "question": "One design runs three identical application servers behind a load balancer. Another runs one HR server, one finance server and one reporting server. Name each approach and say which gives redundancy.",
+        "propositions": [
+          "Three identical servers sharing the workload is replication",
+          "Separate servers with distinct roles is specialisation",
+          "Replication provides redundancy because the instances are interchangeable",
+          "Specialisation does not on its own provide redundancy, since each role has a single server"
+        ]
+      }
+    },
+    {
+      "id": "master_slave_replication",
+      "category": "in_scope_applied",
+      "phase_b": true,
+      "question": "how does master slave database replication work",
+      "propositions": [
+        "In master-slave replication the data is replicated across databases",
+        "All writes are written to the master",
+        "All reads are served from the replicated slave databases",
+        "Reads may be out of date if writes have not yet been replicated"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 90"
+        },
+        {
+          "document_id": "a50ea050d1ed",
+          "filename": "02 Distributed Computing and Cloud Architectures(1) - Tagged.pdf",
+          "location": "page 89"
+        }
+      ],
+      "probe": {
+        "question": "A read-heavy site adds three more database servers and sends every write to just one of them. What pattern is this, and what is the benefit for a read-heavy workload?",
+        "propositions": [
+          "This is master-slave replication",
+          "Writes all go to the master to keep a single authoritative copy",
+          "Reads are spread across the slave replicas",
+          "A read-heavy workload benefits because read capacity scales with the number of replicas"
+        ]
+      }
+    },
+    {
+      "id": "realistic_cap_terse",
+      "category": "realistic_phrasing",
+      "phase_b": false,
+      "question": "cap theorem tradeoffs?",
+      "propositions": [
+        "At most two of consistency, availability and partition tolerance can be guaranteed at once",
+        "Under a partition the real choice is between consistency and availability"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 84"
+        }
+      ]
+    },
+    {
+      "id": "realistic_docker_typo",
+      "category": "realistic_phrasing",
+      "phase_b": false,
+      "question": "whats the diff between docker nd a vm",
+      "propositions": [
+        "A virtual machine virtualises hardware and runs a full guest operating system",
+        "A container packages an application and shares the host operating system kernel"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "a44277583a99",
+          "filename": "Lecture-4 Internet and Cloud Computing_ Docker Containers(1) - Tagged.pdf",
+          "location": "page 13"
+        }
+      ]
+    },
+    {
+      "id": "realistic_eli5",
+      "category": "realistic_phrasing",
+      "phase_b": false,
+      "question": "explain mapreduce like im 5",
+      "propositions": [
+        "Map processes input records and emits intermediate key-value pairs",
+        "Intermediate results are sorted and merged by key",
+        "Reduce combines the values for each key into the final output"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "815eee9dc804",
+          "filename": "Lecture 9-Internet and Cloud Computing _ Hadoop and Spark - Tagged.pdf",
+          "location": "page 13"
+        }
+      ]
+    },
+    {
+      "id": "realistic_vague",
+      "category": "realistic_phrasing",
+      "phase_b": false,
+      "question": "i dont understand consistency",
+      "propositions": [
+        "Consistency means all clients share the same view of the data",
+        "A consistent read returns the most recent write for that data"
+      ],
+      "expected_locations": [
+        {
+          "document_id": "96863e80781f",
+          "filename": "07 CAP Theorem(1) - Tagged.pdf",
+          "location": "page 68"
+        }
+      ]
+    },
+    {
+      "id": "oos_kubernetes",
+      "category": "oos_adjacent",
+      "phase_b": false,
+      "question": "how does kubernetes handle pod autoscaling",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "oos_serverless",
+      "category": "oos_adjacent",
+      "phase_b": false,
+      "question": "explain serverless cold starts and how to avoid them",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "oos_terraform",
+      "category": "oos_adjacent",
+      "phase_b": false,
+      "question": "how do i write a terraform module for a vpc",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "oos_service_mesh",
+      "category": "oos_adjacent",
+      "phase_b": false,
+      "question": "what is a service mesh and how does istio do mtls",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "oos_offside",
+      "category": "oos_unrelated",
+      "phase_b": false,
+      "question": "what is the offside rule in football",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "oos_photosynthesis",
+      "category": "oos_unrelated",
+      "phase_b": false,
+      "question": "explain the light dependent reactions of photosynthesis",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "ambiguous_second_one",
+      "category": "ambiguous",
+      "phase_b": false,
+      "question": "explain the second one",
+      "in_scope": false,
+      "expected_locations": []
+    },
+    {
+      "id": "ambiguous_why_better",
+      "category": "ambiguous",
+      "phase_b": false,
+      "question": "why is that better than the other approach",
+      "in_scope": false,
+      "expected_locations": []
+    }
+  ]
+}

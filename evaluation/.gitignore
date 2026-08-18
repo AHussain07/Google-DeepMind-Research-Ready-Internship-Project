@@ -1,0 +1,13 @@
+# Built FAISS indexes are large binary artefacts and fully reproducible from
+# the uploads via `python -m evaluation.harness.build_worker`. Do not commit.
+index/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# The free-tier call ledger is machine state, not a result: it records what this
+# key spent today. The collected answers and dialogues under results/artifacts/
+# ARE results and are committed.
+results/quota_ledger.json
+results/quota_ledger.json.tmp

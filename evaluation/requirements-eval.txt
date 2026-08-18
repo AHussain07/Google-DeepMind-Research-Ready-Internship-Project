@@ -1,0 +1,18 @@
+# Extra dependencies for the evaluation suite, on top of backend/requirements.txt.
+# Install into the backend venv:
+#   backend/.venv/Scripts/python.exe -m pip install -r evaluation/requirements-eval.txt
+
+# The judge and the simulated student run on Claude, a different provider from
+# the Gemini tutor. anthropic is the only hard requirement here.
+anthropic>=0.69
+pydantic>=2.7
+# Standalone scripts read ANTHROPIC_API_KEY out of backend/.env; the app gets
+# this via pydantic-settings, but a script has to load the file itself.
+python-dotenv>=1.0
+
+# Optional, each degrading gracefully when absent:
+#   textstat -> Flesch-Kincaid reading level in the mode study (falls back to a
+#               words-per-sentence proxy, clearly labelled as such)
+#   psutil   -> CPU/RAM in the hardware manifest for the latency task
+textstat>=0.7
+psutil>=5.9
