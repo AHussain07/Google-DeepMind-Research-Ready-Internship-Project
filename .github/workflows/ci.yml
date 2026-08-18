@@ -26,7 +26,41 @@ jobs:
 
       - name: Lint
         working-directory: backend
-        run: ruff check app/
+        run: ruff check app/ tests/
+
+      - name: Test
+        working-directory: backend
+        # The suite needs no network: the Gemini key is blanked and the embedder
+        # is never loaded. The two marked exceptions are deselected.
+        run: pytest -q -m "not llm and not embeddings"
+
+  evaluation:
+    name: Evaluation suite (lint + test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        # The harness tests cover the budget, the answer cache and the decision
+        # rule, none of which make a request, so the heavy backend dependencies
+        # (torch, faiss, PyMuPDF) are not needed. anthropic and pydantic are:
+        # the judge's module is imported even though no call is made.
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff numpy pydantic anthropic
+
+      - name: Lint
+        # evaluation/ruff.toml applies the same rules as the backend, with the
+        # per-file exceptions the task scripts need for their sys.path setup.
+        run: ruff check evaluation/
+
+      - name: Test
+        run: pytest evaluation/tests -q
 
   frontend:
     name: Frontend (lint + build)
