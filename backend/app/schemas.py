@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 
 Approach = Literal["direct", "hint", "socratic"]
 DocumentStatus = Literal["uploading", "indexing", "ready", "error"]
-MaterialType = Literal["summary", "flashcards", "faq", "study_guide"]
+MaterialType = Literal["summary", "flashcards", "faq", "study_guide", "concept_map"]
 
 
 class Source(BaseModel):
