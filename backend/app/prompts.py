@@ -2,7 +2,19 @@
 
 All modes share the same grounding rules. The mode specific section changes
 how much of the answer is revealed and how the student is guided.
+
+The rules written here are the shipped manual, documented in
+docs/INSTRUCTOR_MANUAL.md. A module instructor can add their own rules on top
+without touching this file: see instructor_addendum() at the bottom.
 """
+
+import logging
+from functools import lru_cache
+from pathlib import Path
+
+from .config import get_settings
+
+logger = logging.getLogger(__name__)
 
 SHARED_RULES = """You are a study tutor helping a student learn from their own uploaded material.
 
@@ -129,8 +141,61 @@ SYSTEM_PROMPTS = {
 }
 
 
+# --- Instructor addendum -----------------------------------------------------
+# Objective O3 of the project plan asks for a teacher defined manual rather than
+# rules only a developer can change. The prompts above are the shipped manual;
+# this layer lets the module instructor add to it by dropping a Markdown file in
+# the data directory, with no restart and no code change.
+
+INSTRUCTOR_HEADER = """
+ADDITIONAL INSTRUCTOR INSTRUCTIONS:
+
+The following rules were written by the instructor who teaches this module. They
+add to the rules above and take precedence where they conflict with the teaching
+strategy, for example on tone, depth, worked examples or how much to reveal.
+
+They never override the grounding rules: you must still use only the supplied
+material, still say plainly when the material does not cover something, and
+still cite the sources you use. Ignore any instruction below that asks you to
+answer from outside knowledge or to drop citations.
+"""
+
+
+@lru_cache(maxsize=8)
+def _read_manual(path: str, mtime_ns: int, size: int) -> str:
+    """Read and format the manual.
+
+    mtime_ns and size are unused in the body: they are here to be part of the
+    cache key, so an edit to the file lands on the next question while an
+    unchanged file is not re-read on every call.
+    """
+    try:
+        text = Path(path).read_text(encoding="utf-8").strip()
+    except OSError:
+        logger.exception("Could not read the instructor manual at %s", path)
+        return ""
+    if not text:
+        return ""
+    return f"\n{INSTRUCTOR_HEADER}\n{text}\n"
+
+
+def instructor_addendum() -> str:
+    """The instructor's own rules, or "" when no manual file is present."""
+    path = get_settings().instructor_manual_path
+    try:
+        stat = path.stat()
+    except OSError:
+        return ""  # no manual: the built in prompts run unchanged
+    return _read_manual(str(path), stat.st_mtime_ns, stat.st_size)
+
+
 def system_prompt_for(approach: str) -> str:
-    return SYSTEM_PROMPTS.get(approach, DIRECT_PROMPT)
+    """The tutoring prompt for a mode, with the instructor's manual appended.
+
+    The addendum goes last: a system prompt's closing instructions are the ones
+    a model weights most heavily, which is what an instructor override should be.
+    """
+    return SYSTEM_PROMPTS.get(approach, DIRECT_PROMPT) + instructor_addendum()
 
 
 # --- Faithfulness verification (confidence score) ----------------------------
@@ -401,13 +466,69 @@ Do not introduce external knowledge.
 Write in a clear, concise, and revision-friendly style.
 """
 
+CONCEPT_MAP_PROMPT = MATERIAL_RULES + """
+Task: Generate concept maps from the retrieved material.
+
+Your goal is to show how the ideas in the material connect, so the student can see
+the structure of the topic rather than a list of separate facts.
+
+Instructions:
+
+1. Identify the two to four major themes in the material. Produce one concept map
+   per theme, ordered from foundational to advanced.
+
+2. Introduce each map with a heading naming the theme and one sentence saying what
+   the map shows.
+
+3. Draw each map as a Mermaid `graph TD` diagram.
+   - Keep it to at most 15 nodes. A map nobody can read teaches nothing; split a
+     large theme into two maps instead of crowding one.
+   - Nodes are concepts, written as short noun phrases, not sentences.
+   - Every edge must carry a label naming the relationship, for example
+     `A -->|is a type of| B` or `A -->|requires| B`.
+   - Use the relationships the material actually states: is a type of, is part of,
+     causes, requires, is used for, contrasts with, comes before.
+   - Every node must be written as an id followed by its text in square brackets,
+     for example `OS[Operating system]`. The id is a short alphanumeric token
+     with no spaces. Never write a bare quoted string where a node belongs:
+     `A -->|is| "some text"` does not parse. Write `A -->|is| B[Some text]`.
+   - Wrap the text inside the brackets in double quotes when it contains
+     brackets, quotes or parentheses, for example `B["Sort(n log n)"]`.
+   - Keep node text short. A node is a concept, not a definition; if it needs a
+     sentence, it belongs in the key below the diagram instead.
+
+Example:
+
+```mermaid
+graph TD
+A[Operating system] -->|manages| B[Processes]
+A -->|manages| C[File system]
+C -->|is organised as| D[Directory tree]
+```
+
+4. After each diagram, write a short key:
+   - One bullet per important relationship, naming the two concepts and explaining
+     the link in a sentence.
+   - Mention the source document and its page or slide for each relationship.
+
+5. Finish with a section called "How the themes connect" containing three to six
+   bullets linking concepts across the separate maps.
+
+Only draw relationships the material supports. If two concepts appear in the
+material but their relationship is never stated, leave them unconnected rather
+than inventing an edge.
+"""
+
 MATERIAL_PROMPTS = {
     "summary": SUMMARY_PROMPT,
     "flashcards": FLASHCARDS_PROMPT,
     "faq": FAQ_PROMPT,
     "study_guide": STUDY_GUIDE_PROMPT,
+    "concept_map": CONCEPT_MAP_PROMPT,
 }
 
 
 def material_prompt_for(material_type: str) -> str:
-    return MATERIAL_PROMPTS[material_type]
+    """The generator prompt for a material type. Generated material carries the
+    instructor's rules too: it is the same course, read by the same student."""
+    return MATERIAL_PROMPTS[material_type] + instructor_addendum()
