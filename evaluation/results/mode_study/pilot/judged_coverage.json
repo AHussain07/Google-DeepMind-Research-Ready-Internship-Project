@@ -1,0 +1,92 @@
+{
+  "cold|cap_tradeoff": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|cap_cp_vs_ap": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|cap_tradeoff|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|placebo": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|placebo": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  }
+}

@@ -214,6 +214,43 @@ class TestChatStream:
         assert client.post("/api/chat/stream", json={"question": "   "}).status_code == 400
 
 
+class TestGenerate:
+    """The material types the frontend can ask for.
+
+    None of these reach Gemini: with no documents indexed, generation fails on
+    document validation first. That is enough to prove the request got past
+    schema validation, which is where a material type added to prompts.py but
+    forgotten in schemas.py would fail.
+    """
+
+    def test_every_material_type_is_accepted(self, client):
+        for material_type in ("summary", "flashcards", "faq", "study_guide", "concept_map"):
+            response = client.post(
+                "/api/generate",
+                json={"material_type": material_type, "document_ids": ["missing"]},
+            )
+            # 400 = accepted, then failed on the missing document. 422 would
+            # mean the type itself was rejected.
+            assert response.status_code == 400, material_type
+            assert "no longer exists" in response.json()["detail"]
+
+    def test_an_unknown_material_type_is_rejected(self, client):
+        response = client.post(
+            "/api/generate",
+            json={"material_type": "podcast", "document_ids": ["missing"]},
+        )
+        assert response.status_code == 422
+
+    def test_at_least_one_document_is_required(self, client):
+        response = client.post(
+            "/api/generate", json={"material_type": "concept_map", "document_ids": []}
+        )
+        assert response.status_code == 422
+
+    def test_downloading_an_unknown_generation_is_404(self, client):
+        assert client.get("/api/generate/nope/download").status_code == 404
+
+
 class TestPersistence:
     def test_conversation_survives_a_store_reload(self, client):
         """The stores are module singletons; dropping them forces a read back

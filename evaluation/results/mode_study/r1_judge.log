@@ -1,0 +1,16 @@
+groundedness: 0 replies to judge
+probe coverage: 86 attempts to grade
+    20/86
+    40/86
+    60/86
+    80/86
+teaching ratings: 66 dialogues (strong model)
+    10/66
+    20/66
+    30/66
+    40/66
+    50/66
+    60/66
+agreement sample: 21 coverage items re-graded on the strong model
+
+judging cost: GBP 2.27 (small 0.12, strong 2.15)

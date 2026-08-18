@@ -1,0 +1,270 @@
+{
+  "n_scope": 26,
+  "underpowered": true,
+  "decision_at_shipped_threshold": {
+    "threshold": 0.56,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9474,
+    "accuracy": 0.9615,
+    "tp": 9,
+    "fp": 0,
+    "tn": 16,
+    "fn": 1
+  },
+  "oos_refusal_rate": {
+    "adjacent": {
+      "pct": 80.0,
+      "count": 4,
+      "total": 5,
+      "label": "80.0% (4/5)"
+    },
+    "unrelated": {
+      "pct": 100.0,
+      "count": 5,
+      "total": 5,
+      "label": "100.0% (5/5)"
+    }
+  },
+  "ambiguous_behaviour": {
+    "n": 5,
+    "refused": {
+      "pct": 80.0,
+      "count": 4,
+      "total": 5,
+      "label": "80.0% (4/5)"
+    },
+    "note": "The tutor has no clarify path; it either answers or refuses."
+  },
+  "threshold_sweep": {
+    "rows": [
+      {
+        "threshold": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6154,
+        "tp": 0,
+        "fp": 0,
+        "tn": 16,
+        "fn": 10
+      },
+      {
+        "threshold": 0.1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6154,
+        "tp": 0,
+        "fp": 0,
+        "tn": 16,
+        "fn": 10
+      },
+      {
+        "threshold": 0.2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6154,
+        "tp": 0,
+        "fp": 0,
+        "tn": 16,
+        "fn": 10
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6154,
+        "tp": 0,
+        "fp": 0,
+        "tn": 16,
+        "fn": 10
+      },
+      {
+        "threshold": 0.35,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.1818,
+        "accuracy": 0.6538,
+        "tp": 1,
+        "fp": 0,
+        "tn": 16,
+        "fn": 9
+      },
+      {
+        "threshold": 0.4,
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615,
+        "accuracy": 0.7308,
+        "tp": 3,
+        "fp": 0,
+        "tn": 16,
+        "fn": 7
+      },
+      {
+        "threshold": 0.42,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "accuracy": 0.8462,
+        "tp": 6,
+        "fp": 0,
+        "tn": 16,
+        "fn": 4
+      },
+      {
+        "threshold": 0.44,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "accuracy": 0.8462,
+        "tp": 6,
+        "fp": 0,
+        "tn": 16,
+        "fn": 4
+      },
+      {
+        "threshold": 0.46,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "accuracy": 0.8462,
+        "tp": 6,
+        "fp": 0,
+        "tn": 16,
+        "fn": 4
+      },
+      {
+        "threshold": 0.48,
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "accuracy": 0.8846,
+        "tp": 7,
+        "fp": 0,
+        "tn": 16,
+        "fn": 3
+      },
+      {
+        "threshold": 0.5,
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "accuracy": 0.8846,
+        "tp": 7,
+        "fp": 0,
+        "tn": 16,
+        "fn": 3
+      },
+      {
+        "threshold": 0.52,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "accuracy": 0.9231,
+        "tp": 8,
+        "fp": 0,
+        "tn": 16,
+        "fn": 2
+      },
+      {
+        "threshold": 0.54,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "accuracy": 0.9615,
+        "tp": 9,
+        "fp": 0,
+        "tn": 16,
+        "fn": 1
+      },
+      {
+        "threshold": 0.56,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "accuracy": 0.9615,
+        "tp": 9,
+        "fp": 0,
+        "tn": 16,
+        "fn": 1
+      },
+      {
+        "threshold": 0.58,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "accuracy": 0.9615,
+        "tp": 9,
+        "fp": 0,
+        "tn": 16,
+        "fn": 1
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "accuracy": 0.9231,
+        "tp": 10,
+        "fp": 2,
+        "tn": 14,
+        "fn": 0
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333,
+        "accuracy": 0.8462,
+        "tp": 10,
+        "fp": 4,
+        "tn": 12,
+        "fn": 0
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.5882,
+        "recall": 1.0,
+        "f1": 0.7407,
+        "accuracy": 0.7308,
+        "tp": 10,
+        "fp": 7,
+        "tn": 9,
+        "fn": 0
+      }
+    ],
+    "best_f1": {
+      "threshold": 0.54,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9474,
+      "accuracy": 0.9615,
+      "tp": 9,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1
+    },
+    "in_scope_top1": {
+      "min": 0.589,
+      "mean": 0.687,
+      "max": 0.765
+    },
+    "out_of_scope_top1": {
+      "min": 0.332,
+      "mean": 0.439,
+      "max": 0.594
+    },
+    "separable": false,
+    "recommended_min_similarity": null,
+    "shipped_min_similarity": 0.56
+  },
+  "n_misclassified": 1,
+  "confidence_calibration": {
+    "available": false,
+    "note": "Run Task 4 first; it writes results/artifacts/tutor_answers.json with per-answer confidence and a correctness judgement."
+  }
+}

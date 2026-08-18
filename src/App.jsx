@@ -12,17 +12,24 @@ import {
   getDocuments,
   uploadDocument,
   deleteDocument,
+  waitForBackend,
 } from './api/studyBot.js'
+import { readCache, writeCache } from './api/historyCache.js'
 
 const NEW_CHAT_TITLE = 'New chat'
 
 let localMessageCount = 0
 const makeMessageId = () => `msg-${Date.now()}-${localMessageCount++}`
 
+// Seed from the browser cache so the sidebar and the last open chat paint on the
+// first render, before the backend has even answered. The network revalidates
+// below and stays the source of truth.
+const cached = readCache()
+
 export default function App() {
-  const [conversations, setConversations] = useState([])
-  const [activeId, setActiveId] = useState(null)
-  const [messagesByConv, setMessagesByConv] = useState({})
+  const [conversations, setConversations] = useState(cached?.conversations ?? [])
+  const [activeId, setActiveId] = useState(cached?.conversations?.[0]?.id ?? null)
+  const [messagesByConv, setMessagesByConv] = useState(cached?.messagesByConv ?? {})
   const [documents, setDocuments] = useState([])
   const [isResponding, setIsResponding] = useState(false)
   // True once the first token of an answer has arrived, so the typing dots can
@@ -39,24 +46,23 @@ export default function App() {
   // Initial load of history and documents.
   useEffect(() => {
     let active = true
+    const controller = new AbortController()
 
     async function load() {
       // The backend may still be starting when the page first opens (npm run
-      // dev launches both together), so keep retrying the initial load until
-      // it is up. Failed attempts already take about two seconds on Windows
-      // (refused connections are slow), so keep the extra wait short and the
-      // window generous rather than giving up and leaving the panels empty.
+      // dev launches both together). Wait on the cheap health endpoint so the
+      // UI attaches the instant the backend binds its port, instead of losing
+      // seconds to slow failures on the real data endpoints. The cached history
+      // (seeded above) keeps the panels populated meanwhile.
+      const ready = await waitForBackend({ signal: controller.signal })
+      if (!active || !ready) return
+
       let convs = []
       let docs = []
-      const maxAttempts = 60
-      for (let attempt = 0; attempt < maxAttempts; attempt++) {
-        try {
-          ;[convs, docs] = await Promise.all([getConversations(), getDocuments()])
-          break
-        } catch {
-          if (!active || attempt === maxAttempts - 1) return
-          await new Promise((resolve) => setTimeout(resolve, 500))
-        }
+      try {
+        ;[convs, docs] = await Promise.all([getConversations(), getDocuments()])
+      } catch {
+        return // backend answered health but not yet the data; cache stays shown
       }
       if (!active) return
 
@@ -66,7 +72,10 @@ export default function App() {
       if (convs.length > 0) {
         const first = convs[0]
         setActiveId(first.id)
-        setIsLoadingMessages(true)
+        // Only show the loading state when there is nothing cached to show; if
+        // the cache already painted this chat, revalidate silently underneath.
+        const haveCached = cached?.messagesByConv?.[first.id] !== undefined
+        if (!haveCached) setIsLoadingMessages(true)
         try {
           // A couple of retries in case the backend is still warming up.
           let messages = null
@@ -90,8 +99,16 @@ export default function App() {
     load()
     return () => {
       active = false
+      controller.abort()
     }
   }, [])
+
+  // Persist history to the browser so the next cold start paints instantly. This
+  // covers every mutation (send, new chat, delete, selection) since they all
+  // flow through these two pieces of state.
+  useEffect(() => {
+    writeCache({ conversations, messagesByConv })
+  }, [conversations, messagesByConv])
 
   const activeMessages = activeId ? messagesByConv[activeId] || [] : []
   const activeConversation = conversations.find((c) => c.id === activeId)

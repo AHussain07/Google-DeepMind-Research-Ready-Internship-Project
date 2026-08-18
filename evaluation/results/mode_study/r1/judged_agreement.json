@@ -1,0 +1,296 @@
+{
+  "cold|x86_rings": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|acid_vs_base|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "post|acid_vs_base|socratic": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "post|byzantine_fault|direct": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|byzantine_fault|placebo": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "post|cap_cp_vs_ap|placebo": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|cap_cp_vs_ap|socratic": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|cap_tradeoff|socratic": {
+    "strong_flags": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|cloud_definition|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|deadlock_philosophers|direct": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "post|deadlock_philosophers|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "post|fault_vs_failure|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|fault_vs_failure|placebo": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|fault_vs_failure|socratic": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|hypervisor_purpose|direct": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|hypervisor_purpose|socratic": {
+    "strong_flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      false,
+      true,
+      true
+    ]
+  },
+  "post|master_slave_replication|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|paravirtualization|direct": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|paravirtualization|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "post|race_condition|direct": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "post|race_condition|hint": {
+    "strong_flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_flags": [
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

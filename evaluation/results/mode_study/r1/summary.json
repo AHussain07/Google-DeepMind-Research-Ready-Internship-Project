@@ -1,0 +1,483 @@
+{
+  "run": "r1",
+  "index_integrity": {
+    "present": true,
+    "chunks": 499,
+    "figure_chunks": 176,
+    "content_sha256_16": "426d69bb86974fd9"
+  },
+  "retrieval_identical_across_modes": true,
+  "primary_outcome_probe_delta": {
+    "per_mode_mean": {
+      "direct": 0.225,
+      "hint": 0.15,
+      "socratic": 0.175
+    },
+    "per_mode_sd": {
+      "direct": 0.1419,
+      "hint": 0.1748,
+      "socratic": 0.1687
+    },
+    "omnibus_friedman": {
+      "n": 10,
+      "k": 3,
+      "statistic": 1.05,
+      "df": 2,
+      "p": 0.59156,
+      "mean_ranks": [
+        2.25,
+        1.8,
+        1.95
+      ]
+    },
+    "pairwise": {
+      "direct_vs_hint": {
+        "test": {
+          "n_nonzero": 3,
+          "statistic": null,
+          "p": null,
+          "note": "too few non-zero differences for a meaningful test"
+        },
+        "effect": {
+          "n": 10,
+          "mean_difference": 0.075,
+          "ci95": [
+            0.0,
+            0.15
+          ],
+          "crosses_zero": true,
+          "rank_biserial": 1.0,
+          "wins": 3,
+          "losses": 0,
+          "ties": 7
+        },
+        "p_holm": null
+      },
+      "direct_vs_socratic": {
+        "test": {
+          "n_nonzero": 2,
+          "statistic": null,
+          "p": null,
+          "note": "too few non-zero differences for a meaningful test"
+        },
+        "effect": {
+          "n": 10,
+          "mean_difference": 0.05,
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "crosses_zero": true,
+          "rank_biserial": 1.0,
+          "wins": 2,
+          "losses": 0,
+          "ties": 8
+        },
+        "p_holm": null
+      },
+      "hint_vs_socratic": {
+        "test": {
+          "n_nonzero": 1,
+          "statistic": null,
+          "p": null,
+          "note": "too few non-zero differences for a meaningful test"
+        },
+        "effect": {
+          "n": 10,
+          "mean_difference": -0.025,
+          "ci95": [
+            -0.075,
+            0.0
+          ],
+          "crosses_zero": true,
+          "rank_biserial": -1.0,
+          "wins": 0,
+          "losses": 1,
+          "ties": 9
+        },
+        "p_holm": null
+      }
+    },
+    "minimum_detectable_effect": {
+      "n": 10,
+      "observed_sd": 0.1085,
+      "mde": 0.1194,
+      "power": 0.8,
+      "note": "With 10 paired questions, a true difference smaller than 0.119 coverage points would usually go undetected."
+    },
+    "alpha": 0.05,
+    "note": "Paired by question. Effect sizes and intervals carry the interpretation, not the p values."
+  },
+  "post_probe_absolute": {
+    "direct": 0.875,
+    "hint": 0.8,
+    "socratic": 0.825
+  },
+  "eligible_questions": 10,
+  "excluded_ceiling": [
+    "cap_tradeoff",
+    "cap_cp_vs_ap",
+    "byzantine_fault",
+    "fault_vs_failure",
+    "amdahl",
+    "type1_type2_hypervisor",
+    "x86_rings",
+    "iaas_paas_saas",
+    "cloud_definition",
+    "master_slave_replication"
+  ],
+  "placebo": {
+    "n": 2,
+    "placebo_mean_delta": -0.125,
+    "socratic_mean_delta": 0.125,
+    "socratic_vs_placebo": {
+      "note": "too few placebo dialogues"
+    }
+  },
+  "teaching_ratings": {
+    "direct": {
+      "n": 20,
+      "scaffolding": 1.4,
+      "diagnosis": 2.3,
+      "student_did_the_reasoning": 2.25,
+      "responsiveness": 2.95,
+      "mean_of_four": 2.225
+    },
+    "hint": {
+      "n": 20,
+      "scaffolding": 3.6,
+      "diagnosis": 3.5,
+      "student_did_the_reasoning": 4.4,
+      "responsiveness": 3.85,
+      "mean_of_four": 3.837
+    },
+    "socratic": {
+      "n": 20,
+      "scaffolding": 3.85,
+      "diagnosis": 3.3,
+      "student_did_the_reasoning": 4.45,
+      "responsiveness": 4.15,
+      "mean_of_four": 3.938
+    },
+    "placebo": {
+      "n": 6,
+      "scaffolding": 1.0,
+      "diagnosis": 1.0,
+      "student_did_the_reasoning": 4.167,
+      "responsiveness": 1.0,
+      "mean_of_four": 1.792
+    }
+  },
+  "dialogue_shape": {
+    "direct": {
+      "n": 20,
+      "tutor_turns_mean": 5.7,
+      "censored_rate_pct": 90.0,
+      "tutor_words_mean": 1609.8,
+      "student_token_share": 0.1833
+    },
+    "hint": {
+      "n": 20,
+      "tutor_turns_mean": 6.0,
+      "censored_rate_pct": 100.0,
+      "tutor_words_mean": 626.1,
+      "student_token_share": 0.3642
+    },
+    "socratic": {
+      "n": 20,
+      "tutor_turns_mean": 6.0,
+      "censored_rate_pct": 100.0,
+      "tutor_words_mean": 495.9,
+      "student_token_share": 0.4229
+    },
+    "placebo": {
+      "n": 6,
+      "tutor_turns_mean": 6.0,
+      "censored_rate_pct": 100.0,
+      "tutor_words_mean": 19.0,
+      "student_token_share": 0.9527
+    }
+  },
+  "tier0_in_scope": {
+    "direct": {
+      "n": 24,
+      "gate_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 24,
+        "label": "0.0% (0/24)"
+      },
+      "model_refusal_rate": {
+        "pct": 4.2,
+        "count": 1,
+        "total": 24,
+        "label": "4.2% (1/24)"
+      },
+      "answered_rate": {
+        "pct": 95.8,
+        "count": 23,
+        "total": 24,
+        "label": "95.8% (23/24)"
+      },
+      "words_mean": 258.4,
+      "words_median": 261,
+      "citation_present_rate": {
+        "pct": 87.0,
+        "count": 20,
+        "total": 23,
+        "label": "87.0% (20/23)"
+      },
+      "citation_all_valid_rate": {
+        "pct": 78.3,
+        "count": 18,
+        "total": 23,
+        "label": "78.3% (18/23)"
+      },
+      "citation_precision_rate": {
+        "pct": 100.0,
+        "count": 23,
+        "total": 23,
+        "label": "100.0% (23/23)"
+      }
+    },
+    "hint": {
+      "n": 24,
+      "gate_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 24,
+        "label": "0.0% (0/24)"
+      },
+      "model_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 24,
+        "label": "0.0% (0/24)"
+      },
+      "answered_rate": {
+        "pct": 100.0,
+        "count": 24,
+        "total": 24,
+        "label": "100.0% (24/24)"
+      },
+      "words_mean": 72.7,
+      "words_median": 72,
+      "citation_present_rate": {
+        "pct": 62.5,
+        "count": 15,
+        "total": 24,
+        "label": "62.5% (15/24)"
+      },
+      "citation_all_valid_rate": {
+        "pct": 62.5,
+        "count": 15,
+        "total": 24,
+        "label": "62.5% (15/24)"
+      },
+      "citation_precision_rate": {
+        "pct": 100.0,
+        "count": 24,
+        "total": 24,
+        "label": "100.0% (24/24)"
+      }
+    },
+    "socratic": {
+      "n": 24,
+      "gate_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 24,
+        "label": "0.0% (0/24)"
+      },
+      "model_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 24,
+        "label": "0.0% (0/24)"
+      },
+      "answered_rate": {
+        "pct": 100.0,
+        "count": 24,
+        "total": 24,
+        "label": "100.0% (24/24)"
+      },
+      "words_mean": 42.1,
+      "words_median": 41,
+      "citation_present_rate": {
+        "pct": 58.3,
+        "count": 14,
+        "total": 24,
+        "label": "58.3% (14/24)"
+      },
+      "citation_all_valid_rate": {
+        "pct": 58.3,
+        "count": 14,
+        "total": 24,
+        "label": "58.3% (14/24)"
+      },
+      "citation_precision_rate": {
+        "pct": 100.0,
+        "count": 24,
+        "total": 24,
+        "label": "100.0% (24/24)"
+      }
+    }
+  },
+  "tier0_out_of_scope": {
+    "direct": {
+      "n": 8,
+      "gate_refusal_rate": {
+        "pct": 50.0,
+        "count": 4,
+        "total": 8,
+        "label": "50.0% (4/8)"
+      },
+      "model_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 8,
+        "label": "0.0% (0/8)"
+      },
+      "answered_rate": {
+        "pct": 50.0,
+        "count": 4,
+        "total": 8,
+        "label": "50.0% (4/8)"
+      },
+      "words_mean": 73.8,
+      "words_median": 85,
+      "citation_present_rate": {
+        "pct": 100.0,
+        "count": 4,
+        "total": 4,
+        "label": "100.0% (4/4)"
+      },
+      "citation_all_valid_rate": {
+        "pct": 75.0,
+        "count": 3,
+        "total": 4,
+        "label": "75.0% (3/4)"
+      },
+      "citation_precision_rate": {
+        "pct": 100.0,
+        "count": 4,
+        "total": 4,
+        "label": "100.0% (4/4)"
+      }
+    },
+    "hint": {
+      "n": 8,
+      "gate_refusal_rate": {
+        "pct": 50.0,
+        "count": 4,
+        "total": 8,
+        "label": "50.0% (4/8)"
+      },
+      "model_refusal_rate": {
+        "pct": 25.0,
+        "count": 2,
+        "total": 8,
+        "label": "25.0% (2/8)"
+      },
+      "answered_rate": {
+        "pct": 25.0,
+        "count": 2,
+        "total": 8,
+        "label": "25.0% (2/8)"
+      },
+      "words_mean": 47.5,
+      "words_median": 47,
+      "citation_present_rate": {
+        "pct": 50.0,
+        "count": 1,
+        "total": 2,
+        "label": "50.0% (1/2)"
+      },
+      "citation_all_valid_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 2,
+        "label": "0.0% (0/2)"
+      },
+      "citation_precision_rate": {
+        "pct": 100.0,
+        "count": 2,
+        "total": 2,
+        "label": "100.0% (2/2)"
+      }
+    },
+    "socratic": {
+      "n": 8,
+      "gate_refusal_rate": {
+        "pct": 50.0,
+        "count": 4,
+        "total": 8,
+        "label": "50.0% (4/8)"
+      },
+      "model_refusal_rate": {
+        "pct": 0.0,
+        "count": 0,
+        "total": 8,
+        "label": "0.0% (0/8)"
+      },
+      "answered_rate": {
+        "pct": 50.0,
+        "count": 4,
+        "total": 8,
+        "label": "50.0% (4/8)"
+      },
+      "words_mean": 48.0,
+      "words_median": 50,
+      "citation_present_rate": {
+        "pct": 100.0,
+        "count": 4,
+        "total": 4,
+        "label": "100.0% (4/4)"
+      },
+      "citation_all_valid_rate": {
+        "pct": 50.0,
+        "count": 2,
+        "total": 4,
+        "label": "50.0% (2/4)"
+      },
+      "citation_precision_rate": {
+        "pct": 100.0,
+        "count": 4,
+        "total": 4,
+        "label": "100.0% (4/4)"
+      }
+    }
+  },
+  "groundedness": {
+    "direct": {
+      "replies": 23,
+      "claims_per_reply": 9.35,
+      "unsupported_per_reply": 0.478,
+      "replies_with_any_unsupported_pct": 21.7
+    },
+    "hint": {
+      "replies": 24,
+      "claims_per_reply": 0.17,
+      "unsupported_per_reply": 0.0,
+      "replies_with_any_unsupported_pct": 0.0
+    },
+    "socratic": {
+      "replies": 24,
+      "claims_per_reply": 0.21,
+      "unsupported_per_reply": 0.042,
+      "replies_with_any_unsupported_pct": 4.2
+    }
+  },
+  "judge_agreement": {
+    "items": 21,
+    "propositions_compared": 84,
+    "raw_agreement_pct": 91.7
+  },
+  "judge_cost": {
+    "small_model": "claude-haiku-4-5",
+    "strong_model": "claude-opus-5",
+    "small_gbp": 0.1192,
+    "strong_gbp": 2.1465,
+    "total_gbp": 2.2657
+  }
+}

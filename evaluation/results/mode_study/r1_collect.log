@@ -1,0 +1,240 @@
+index: 499 chunks, 176 with figures, hash 426d69bb86974fd9
+
+Phase A: 32 questions x 3 modes
+  cap_tradeoff               done
+  cap_cp_vs_ap               done
+  quorum_nwr                 done
+  byzantine_fault            done
+  fault_vs_failure           done
+  acid_vs_base               done
+  amdahl                     done
+  race_condition             done
+  deadlock_philosophers      done
+  sequential_consistency     done
+  type1_type2_hypervisor     done
+  paravirtualization         done
+  x86_rings                  done
+  hypervisor_purpose         done
+  consolidation_benefit      done
+  iaas_paas_saas             done
+  cloud_definition           done
+  tiered_architecture        done
+  specialisation_vs_replication done
+  master_slave_replication   done
+  realistic_cap_terse        done
+  realistic_docker_typo      done
+  realistic_eli5             done
+  realistic_vague            done
+  oos_kubernetes             done
+  oos_serverless             done
+  oos_terraform              done
+  oos_service_mesh           done
+  oos_offside                done
+  oos_photosynthesis         done
+  ambiguous_second_one       done
+  ambiguous_why_better       done
+
+Cold baselines: 20 probes
+  20 collected
+
+Phase B: 20 questions x 3 modes, cap 6 turns
+  cap_tradeoff               direct:6t  hint:6t  socratic:6t
+  cap_cp_vs_ap               direct:6t  hint:6t  socratic:6t
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|##########| 391/391 [00:00<00:00, 16898.23it/s]
+  quorum_nwr                 direct:6t  hint:6t  socratic:6t
+  byzantine_fault            direct:4t  hint:6t  socratic:6t
+  fault_vs_failure           direct:6t  hint:6t  socratic:6t
+  acid_vs_base               direct:6t  hint:6t  socratic:6t
+  amdahl                     direct:6t  hint:6t  socratic:6t
+  race_condition             direct:6t  hint:6t  socratic:6t
+  deadlock_philosophers      direct:6t  hint:6t  socratic:6t
+  sequential_consistency     direct:2t  hint:6t  socratic:6t
+Traceback (most recent call last):
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpcore\_sync\http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\scripts\mode_study.py", line 519, in main
+    {"collect": collect, "judge": judge_all, "analyse": analyse}[args.command](args)
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\scripts\mode_study.py", line 143, in collect
+    dialogues[key] = run_dialogue(item, mode)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\scripts\mode_study.py", line 196, in run_dialogue
+    record = pipeline.run(
+             ^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\harness\pipeline.py", line 203, in run
+    gen = instrumented.generate(system_prompt, user_prompt,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\harness\instrumented.py", line 157, in generate
+    response = _with_retry(_call)
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\harness\instrumented.py", line 52, in _with_retry
+    return fn()
+           ^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\evaluation\harness\instrumented.py", line 153, in _call
+    resp = client.models.generate_content(model=model, contents=user_prompt, config=cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\google\genai\models.py", line 6526, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\google\genai\models.py", line 4954, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1618, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1411, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\google\genai\_api_client.py", line 1387, in _request_once
+    response = self._httpx_client.send(httpx_request, stream=stream)  # type: ignore[union-attr]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\aadam\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.
+^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Users\aadam\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\aadam\OneDrive\Desktop\RAG study chatbot\backend\.venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.
+index: 499 chunks, 176 with figures, hash 426d69bb86974fd9
+
+Phase A: 32 questions x 3 modes
+  cap_tradeoff               done
+  cap_cp_vs_ap               done
+  quorum_nwr                 done
+  byzantine_fault            done
+  fault_vs_failure           done
+  acid_vs_base               done
+  amdahl                     done
+  race_condition             done
+  deadlock_philosophers      done
+  sequential_consistency     done
+  type1_type2_hypervisor     done
+  paravirtualization         done
+  x86_rings                  done
+  hypervisor_purpose         done
+  consolidation_benefit      done
+  iaas_paas_saas             done
+  cloud_definition           done
+  tiered_architecture        done
+  specialisation_vs_replication done
+  master_slave_replication   done
+  realistic_cap_terse        done
+  realistic_docker_typo      done
+  realistic_eli5             done
+  realistic_vague            done
+  oos_kubernetes             done
+  oos_serverless             done
+  oos_terraform              done
+  oos_service_mesh           done
+  oos_offside                done
+  oos_photosynthesis         done
+  ambiguous_second_one       done
+  ambiguous_why_better       done
+
+Cold baselines: 20 probes
+  20 collected
+
+Phase B: 20 questions x 3 modes, cap 6 turns
+  cap_tradeoff               direct:6t  hint:6t  socratic:6t
+  cap_cp_vs_ap               direct:6t  hint:6t  socratic:6t
+  quorum_nwr                 direct:6t  hint:6t  socratic:6t
+  byzantine_fault            direct:4t  hint:6t  socratic:6t
+  fault_vs_failure           direct:6t  hint:6t  socratic:6t
+  acid_vs_base               direct:6t  hint:6t  socratic:6t
+  amdahl                     direct:6t  hint:6t  socratic:6t
+  race_condition             direct:6t  hint:6t  socratic:6t
+  deadlock_philosophers      direct:6t  hint:6t  socratic:6t
+  sequential_consistency     direct:2t  hint:6t  socratic:6t
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|##########| 391/391 [00:00<00:00, 17715.46it/s]
+  type1_type2_hypervisor     direct:6t  hint:6t  socratic:6t
+  paravirtualization         direct:6t  hint:6t  socratic:6t
+  x86_rings                  direct:6t  hint:6t  socratic:6t
+  hypervisor_purpose         direct:6t  hint:6t  socratic:6t
+  consolidation_benefit      direct:6t  hint:6t  socratic:6t
+  iaas_paas_saas             direct:6t  hint:6t  socratic:6t
+  cloud_definition           direct:6t  hint:6t  socratic:6t
+  tiered_architecture        direct:6t  hint:6t  socratic:6t
+  specialisation_vs_replication direct:6t  hint:6t  socratic:6t
+  master_slave_replication   direct:6t  hint:6t  socratic:6t
+
+Placebo arm: 6 questions
+
+collection complete in 20.6 min

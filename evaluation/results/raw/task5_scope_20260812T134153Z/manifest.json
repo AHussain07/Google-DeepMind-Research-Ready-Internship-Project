@@ -1,0 +1,39 @@
+{
+  "task": "task5_scope",
+  "started_utc": "20260812T134153Z",
+  "seed": 20260724,
+  "gen_model": "gemini-2.5-flash",
+  "judge_model": "claude-opus-5",
+  "judge_effort": "medium",
+  "student_model": "claude-opus-5",
+  "embedding_model": "BAAI/bge-m3",
+  "embedding_dim": 1024,
+  "pipeline": {
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "min_similarity": 0.56,
+    "embedding_model": "BAAI/bge-m3",
+    "gemini_model": "gemini-2.5-flash",
+    "gen_temperature": 0.2,
+    "faithfulness_temperature": 0.0,
+    "judge_temperature": 0.0
+  },
+  "pricing_usd_per_mtok": {
+    "gemini-2.5-flash": {
+      "input": 0.3,
+      "output": 2.5
+    }
+  },
+  "judge_pricing_usd_per_mtok": {
+    "claude-opus-5": {
+      "input": 5.0,
+      "output": 25.0
+    }
+  },
+  "usd_to_gbp": 0.78,
+  "usd_to_gbp_date": "2026-07-24",
+  "free_tier_rpm": 5,
+  "free_tier_daily_calls": 20,
+  "extra": {}
+}

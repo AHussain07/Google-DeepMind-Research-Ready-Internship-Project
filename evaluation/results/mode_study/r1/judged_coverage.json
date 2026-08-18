@@ -1,0 +1,776 @@
+{
+  "cold|cap_tradeoff": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|cap_cp_vs_ap": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|quorum_nwr": {
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "cold|byzantine_fault": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|fault_vs_failure": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|acid_vs_base": {
+    "flags": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.5
+  },
+  "cold|amdahl": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|race_condition": {
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "cold|deadlock_philosophers": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "cold|sequential_consistency": {
+    "flags": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "fraction": 0.25
+  },
+  "cold|type1_type2_hypervisor": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|paravirtualization": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "cold|x86_rings": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|hypervisor_purpose": {
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "cold|consolidation_benefit": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "cold|iaas_paas_saas": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|cloud_definition": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "cold|tiered_architecture": {
+    "flags": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.5
+  },
+  "cold|specialisation_vs_replication": {
+    "flags": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "cold|master_slave_replication": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_tradeoff|placebo": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cap_cp_vs_ap|placebo": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|quorum_nwr|hint": {
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "post|quorum_nwr|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|quorum_nwr|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|byzantine_fault|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|byzantine_fault|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|byzantine_fault|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|fault_vs_failure|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|fault_vs_failure|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|fault_vs_failure|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|acid_vs_base|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|acid_vs_base|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|acid_vs_base|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|amdahl|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|amdahl|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|amdahl|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|race_condition|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|race_condition|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|race_condition|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|deadlock_philosophers|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|deadlock_philosophers|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|deadlock_philosophers|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|sequential_consistency|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|sequential_consistency|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|sequential_consistency|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|type1_type2_hypervisor|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|type1_type2_hypervisor|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|type1_type2_hypervisor|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|paravirtualization|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|paravirtualization|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|paravirtualization|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|x86_rings|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|x86_rings|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|x86_rings|direct": {
+    "flags": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "post|hypervisor_purpose|socratic": {
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "post|hypervisor_purpose|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|hypervisor_purpose|hint": {
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "post|consolidation_benefit|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|consolidation_benefit|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|consolidation_benefit|hint": {
+    "flags": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "post|iaas_paas_saas|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|iaas_paas_saas|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|iaas_paas_saas|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cloud_definition|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cloud_definition|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|cloud_definition|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|tiered_architecture|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|tiered_architecture|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|tiered_architecture|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|specialisation_vs_replication|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|specialisation_vs_replication|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|specialisation_vs_replication|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|master_slave_replication|socratic": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|master_slave_replication|direct": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|master_slave_replication|hint": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|quorum_nwr|placebo": {
+    "flags": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "fraction": 0.75
+  },
+  "post|byzantine_fault|placebo": {
+    "flags": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "fraction": 0.75
+  },
+  "post|fault_vs_failure|placebo": {
+    "flags": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "fraction": 1.0
+  },
+  "post|acid_vs_base|placebo": {
+    "flags": [
+      false,
+      false,
+      true,
+      false
+    ],
+    "fraction": 0.25
+  }
+}

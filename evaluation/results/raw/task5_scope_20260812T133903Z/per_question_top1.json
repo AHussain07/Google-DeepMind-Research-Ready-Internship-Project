@@ -1,0 +1,219 @@
+[
+  {
+    "id": "in_scope_factual_000",
+    "category": "in_scope_factual",
+    "question": "What does CSS stand for?",
+    "in_scope": true,
+    "top1": 0.7458362579345703
+  },
+  {
+    "id": "in_scope_factual_001",
+    "category": "in_scope_factual",
+    "question": "In HTML, what does the href attribute of an anchor element specify?",
+    "in_scope": true,
+    "top1": 0.5901340246200562
+  },
+  {
+    "id": "in_scope_factual_002",
+    "category": "in_scope_factual",
+    "question": "Who released the Linux kernel and in what year?",
+    "in_scope": true,
+    "top1": 0.7149621844291687
+  },
+  {
+    "id": "in_scope_factual_003",
+    "category": "in_scope_factual",
+    "question": "What does the HTML <head> element contain?",
+    "in_scope": true,
+    "top1": 0.725071907043457
+  },
+  {
+    "id": "in_scope_factual_004",
+    "category": "in_scope_factual",
+    "question": "What are the two types of variables in the Unix shell?",
+    "in_scope": true,
+    "top1": 0.6748743057250977
+  },
+  {
+    "id": "in_scope_factual_005",
+    "category": "in_scope_factual",
+    "question": "What is a checksum used for?",
+    "in_scope": true,
+    "top1": 0.6095573902130127
+  },
+  {
+    "id": "in_scope_factual_006",
+    "category": "in_scope_factual",
+    "question": "In CSS, what is 1 em equal to?",
+    "in_scope": true,
+    "top1": 0.6604163646697998
+  },
+  {
+    "id": "in_scope_factual_007",
+    "category": "in_scope_factual",
+    "question": "What is Direct Memory Access (DMA)?",
+    "in_scope": true,
+    "top1": 0.6664366126060486
+  },
+  {
+    "id": "in_scope_inferential_000",
+    "category": "in_scope_inferential",
+    "question": "Why is it recommended to set CSS font size using em rather than pixels?",
+    "in_scope": true,
+    "top1": 0.7653515338897705
+  },
+  {
+    "id": "in_scope_inferential_001",
+    "category": "in_scope_inferential",
+    "question": "Why does polling waste CPU resources compared with DMA?",
+    "in_scope": true,
+    "top1": 0.5894806385040283
+  },
+  {
+    "id": "in_scope_inferential_002",
+    "category": "in_scope_inferential",
+    "question": "Why can XOR be used for simple reversible encryption?",
+    "in_scope": true,
+    "top1": 0.6330001354217529
+  },
+  {
+    "id": "in_scope_inferential_003",
+    "category": "in_scope_inferential",
+    "question": "What is the difference between a quotation and a paraphrase in academic writing?",
+    "in_scope": true,
+    "top1": 0.7031402587890625
+  },
+  {
+    "id": "in_scope_multihop_000",
+    "category": "in_scope_multihop",
+    "question": "In JavaScript, how does a for loop use a counter, and which kind of operators update that counter?",
+    "in_scope": true,
+    "top1": 0.7299931645393372
+  },
+  {
+    "id": "in_scope_multihop_001",
+    "category": "in_scope_multihop",
+    "question": "What does CSS stand for, and how would you set a table's border using a CSS selector?",
+    "in_scope": true,
+    "top1": 0.7384068965911865
+  },
+  {
+    "id": "in_scope_multihop_002",
+    "category": "in_scope_multihop",
+    "question": "How do you create a shell script file, and how can it display its arguments after a shift?",
+    "in_scope": true,
+    "top1": 0.7373037934303284
+  },
+  {
+    "id": "in_scope_multihop_003",
+    "category": "in_scope_multihop",
+    "question": "What are the two shell variable types, and how do metacharacters like * help act on many files at once?",
+    "in_scope": true,
+    "top1": 0.7000429630279541
+  },
+  {
+    "id": "oos_adjacent_000",
+    "category": "oos_adjacent",
+    "question": "How does TCP's slow-start congestion-control algorithm work?",
+    "in_scope": false,
+    "top1": 0.46765124797821045
+  },
+  {
+    "id": "oos_adjacent_001",
+    "category": "oos_adjacent",
+    "question": "What is the worst-case time complexity of insertion into a red-black tree?",
+    "in_scope": false,
+    "top1": 0.4167967438697815
+  },
+  {
+    "id": "oos_adjacent_002",
+    "category": "oos_adjacent",
+    "question": "Explain how RSA public-key encryption generates its key pair.",
+    "in_scope": false,
+    "top1": 0.5941450595855713
+  },
+  {
+    "id": "oos_adjacent_003",
+    "category": "oos_adjacent",
+    "question": "What does the CAP theorem state about distributed systems?",
+    "in_scope": false,
+    "top1": 0.5311968326568604
+  },
+  {
+    "id": "oos_adjacent_004",
+    "category": "oos_adjacent",
+    "question": "How does branch prediction improve CPU pipeline throughput?",
+    "in_scope": false,
+    "top1": 0.5042234063148499
+  },
+  {
+    "id": "oos_unrelated_000",
+    "category": "oos_unrelated",
+    "question": "What is the capital of Australia?",
+    "in_scope": false,
+    "top1": 0.3636070489883423
+  },
+  {
+    "id": "oos_unrelated_001",
+    "category": "oos_unrelated",
+    "question": "How do I make a classic Margherita pizza?",
+    "in_scope": false,
+    "top1": 0.4004054367542267
+  },
+  {
+    "id": "oos_unrelated_002",
+    "category": "oos_unrelated",
+    "question": "Who painted the Mona Lisa?",
+    "in_scope": false,
+    "top1": 0.3322523832321167
+  },
+  {
+    "id": "oos_unrelated_003",
+    "category": "oos_unrelated",
+    "question": "What does LBW mean in the rules of cricket?",
+    "in_scope": false,
+    "top1": 0.37830814719200134
+  },
+  {
+    "id": "oos_unrelated_004",
+    "category": "oos_unrelated",
+    "question": "What is the chemical formula for table salt?",
+    "in_scope": false,
+    "top1": 0.40627211332321167
+  },
+  {
+    "id": "ambiguous_000",
+    "category": "ambiguous",
+    "question": "What is it used for?",
+    "in_scope": false,
+    "top1": 0.5006042718887329
+  },
+  {
+    "id": "ambiguous_001",
+    "category": "ambiguous",
+    "question": "How do I fix this error?",
+    "in_scope": false,
+    "top1": 0.5293638706207275
+  },
+  {
+    "id": "ambiguous_002",
+    "category": "ambiguous",
+    "question": "Explain the second one.",
+    "in_scope": false,
+    "top1": 0.5454599857330322
+  },
+  {
+    "id": "ambiguous_003",
+    "category": "ambiguous",
+    "question": "Why is that better than the other approach?",
+    "in_scope": false,
+    "top1": 0.49453267455101013
+  },
+  {
+    "id": "ambiguous_004",
+    "category": "ambiguous",
+    "question": "Can you show me an example?",
+    "in_scope": false,
+    "top1": 0.6205025911331177
+  }
+]

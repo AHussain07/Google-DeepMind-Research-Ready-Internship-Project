@@ -471,7 +471,7 @@ h2 {
 
 .modal {
   width: 100%;
-  max-width: 460px;
+  max-width: 520px;
   max-height: 80vh;
   overflow-y: auto;
   background: var(--card);
@@ -597,15 +597,53 @@ h2 {
   padding: 8px 0;
 }
 
+.modal-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* The preview carries a whole generation now, so it is given real room and
+   scrolls inside the dialog. */
 .modal-preview {
   margin: 0;
   padding: 14px;
-  max-height: 260px;
+  max-height: 46vh;
   overflow: auto;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   font-size: 13px;
+}
+
+/* Sits above the document list: how many are picked, and one click to take
+   every uploaded document or none. */
+.modal-doc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: -6px;
+}
+
+.modal-doc-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.modal-select-all {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.modal-select-all:hover {
+  text-decoration: underline;
 }
 
 /* --- Typing indicator ---------------------------------------------------- */
@@ -1197,6 +1235,41 @@ h2 {
   color: var(--pine);
   text-decoration-color: var(--ochre);
   text-underline-offset: 2px;
+}
+
+/* --- Mermaid diagrams ---------------------------------------------------- */
+/* Flashcards carry a diagram where one helps. A wide one scrolls on its own
+   rather than stretching the dialog. */
+.mermaid-diagram {
+  margin: 0 0 10px;
+  padding: 10px;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.mermaid-loading {
+  margin: 0 0 10px;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Shown when the model's diagram will not parse: the source beats nothing. */
+.mermaid-source {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--line);
 }
 
 /* --- Toast --------------------------------------------------------------- */

@@ -1,0 +1,31 @@
+# The evaluation tree lints under the same rules as backend/app, but it needs
+# its own file because the per-file ignores are path-relative: backend's
+# pyproject.toml cannot express an exception for evaluation/scripts.
+
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # bugbear
+    "SIM", # simplify
+]
+ignore = [
+    # Line length is left to the formatter; several long log lines and rubric
+    # strings read better unwrapped.
+    "E501",
+    # SIM108 wants a ternary where the if/else block is clearer.
+    "SIM108",
+]
+
+[lint.per-file-ignores]
+# Task scripts put the repo root on sys.path before importing the harness, and
+# the harness puts backend/ on sys.path before `import app` can resolve, so
+# neither can have all its imports at the top.
+"scripts/*" = ["E402"]
+"tests/*" = ["E402"]
+"harness/appctx.py" = ["E402"]

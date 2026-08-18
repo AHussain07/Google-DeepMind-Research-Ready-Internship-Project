@@ -8,31 +8,43 @@ second to API startup, which delays the first page load."""
 import logging
 
 from ..config import get_settings
-from . import embeddings
+from . import embeddings, vision
 from .store import get_record_store, get_vector_store
 
 logger = logging.getLogger(__name__)
 
 
+def _combine(text: str, figure: str | None) -> str:
+    """A page's extracted text plus its figure description, if it has one."""
+    return "\n\n".join(part for part in (text, figure) if part).strip()
+
+
 def extract_pdf(path: str) -> list[tuple[str, str]]:
-    """Return (location, text) pairs, one per page with any text."""
+    """Return (location, text) pairs, one per page with any content.
+
+    A page qualifies on its extracted text or on its figure description. That
+    second route matters: a slide holding nothing but a diagram used to extract
+    to an empty string and be dropped from the index entirely.
+    """
     import fitz  # PyMuPDF
 
     pages = []
     with fitz.open(path) as doc:
+        figures = vision.describe_pdf_figures(doc)
         for number, page in enumerate(doc, start=1):
-            text = page.get_text().strip()
+            text = _combine(page.get_text().strip(), figures.get(number))
             if text:
                 pages.append((f"page {number}", text))
     return pages
 
 
 def extract_pptx(path: str) -> list[tuple[str, str]]:
-    """Return (location, text) pairs, one per slide with any text."""
+    """Return (location, text) pairs, one per slide with any content."""
     from pptx import Presentation
 
     slides = []
     presentation = Presentation(path)
+    figures = vision.describe_pptx_figures(presentation)
     for number, slide in enumerate(presentation.slides, start=1):
         parts = []
         for shape in slide.shapes:
@@ -42,6 +54,7 @@ def extract_pptx(path: str) -> list[tuple[str, str]]:
                 for row in shape.table.rows:
                     parts.append(" | ".join(cell.text for cell in row.cells))
         text = "\n".join(p.strip() for p in parts if p.strip())
+        text = _combine(text, figures.get(number))
         if text:
             slides.append((f"slide {number}", text))
     return slides
@@ -93,11 +106,16 @@ def ingest_document(doc_id: str) -> None:
                 )
 
         if not texts:
-            records.set_document_status(
-                doc_id,
-                "error",
-                "No readable text was found in this file. If it is a scanned document, it may need OCR first.",
+            # With figure descriptions on, a picture-only document should still
+            # have produced something, so reaching here means neither route
+            # worked and the advice differs accordingly.
+            detail = (
+                "No readable content was found in this file, and its images could not be read either."
+                if settings.enable_image_descriptions
+                else "No readable text was found in this file. If it is a scanned document or a slide "
+                "deck of images, turn on ENABLE_IMAGE_DESCRIPTIONS and upload it again."
             )
+            records.set_document_status(doc_id, "error", detail)
             return
 
         embedded = embeddings.embed_texts(texts)

@@ -18,12 +18,8 @@ venv/
 # Runtime state: uploads, the FAISS index and the JSON records.
 backend/data/
 
-# Test and eval artefacts
-.pytest_cache/
+# Lint artefacts
 .ruff_cache/
-htmlcov/
-.coverage
-backend/eval/results/
 
 # Editor / OS
 .DS_Store

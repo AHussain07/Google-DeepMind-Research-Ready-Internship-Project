@@ -1,0 +1,464 @@
+{
+  "cap_tradeoff|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor built a genuine ladder: from the theorem's statement ('what does the CAP theorem state about the number of properties'), to the meaning of 'guarantee' ('does it imply a practical challenge... or something more fundamental?'), to the concrete CP/AP behaviours during a partition, then to 'what happens to the third property... in each scenario?'. Each step was one increment beyond the student's last utterance, and the final question about CA systems and why partition tolerance is fundamental extends rather than repeats. Minor deduction because in the fourth turn the tutor pre-stated the CP/AP sacrifice in Hint 1 before asking the student to derive it, slightly shortening the step the student had left to take."
+  },
+  "cap_tradeoff|direct": {
+    "scaffolding": 2,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced difficulty; each turn is a full-length lecture dump delivering the complete answer plus extra material. The first reply already gives the entire CAP breakdown ('Here's why, based on your materials' with all three pairs) before probing what the student thought. Later turns escalate content volume (ACID/BASE definitions in full) rather than breaking things into steps. No questions are ever posed back to the student, so there is no calibration of step size. The only mild positive is that the ACID/BASE explanation was explicitly tied back to the CP/AP framing already established, giving some continuity."
+  },
+  "cap_tradeoff|socratic": {
+    "scaffolding": 2,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The first two moves are well sized: the tutor starts by asking what CAP states, then asks the student to compare CP vs AP behaviour during a partition. After that the sequence stalls. By turn three the student has already given the full causal account (\"they can't sync up their data in real time... you can't have both consistency and like instant availability\"), yet the tutor asks essentially the same question three more times with cosmetic rewording: \"what does a network partition *prevent*...\", \"How does the definition of a 'network partition'... directly explain *why*...\", \"how does this definition of 'unreachable' directly lead to the communication breakdown you described\", and finally \"how does the communication breakdown you've described make it impossible for *all* clients to share the *same* view\". Each of these asks the student to re-derive what they have just said, so the difficulty does not advance; the student's answers become near-verbatim repeats. It also never pushes into anything genuinely harder (quorums, eventual consistency, latency, why PACELC matters), and it lets slide the student's inaccurate \"nodes are physically separated\" when the materials say partitions come from node failure."
+  },
+  "cap_cp_vs_ap|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor built a clear ladder: first \"what the CAP theorem generally states\", then \"what each of these systems *sacrifices*\", then \"specific types of systems or scenarios\", then the bank case, then the concrete `transferMoney` critical section. Each question was one clear step past what the student had just produced, and the final move to the code-level critical section was a genuine escalation rather than a repeat. Slight weakness: the middle steps (bank example asked three times in slightly different framings \"why a bank's accounting system would prioritise consistency\", \"how does the example of transferring money... highlight this critical need\") tread close to re-asking what the student had already answered, so a little redundancy."
+  },
+  "cap_cp_vs_ap|direct": {
+    "scaffolding": 1,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never structured a progression; it delivered full expository answers each turn. It asked no questions, posed no checks, and offered no next-step challenges. The student drove all the escalation ('so if I'm building something... I'd pick CP mode?', 'banking systems would probably be CP'), while the tutor only confirmed and re-explained the same CP/AP contrast repeatedly ('do not accept new write requests', 'clients may see inconsistent state' recur in nearly every turn). Difficulty was never calibrated — the first reply already gave the complete answer including examples."
+  },
+  "cap_cp_vs_ap|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor sequenced sensibly: started with what C/A/P stand for, then when the student flagged confusion about Partition Tolerance, detoured to define network partition, then to why distribution makes PT mandatory, then returned to the original trade-off question ('Now that we've clarified Partition Tolerance, let's bring it back to your original question'). Steps were small and cumulative. Slight weakness: the third step ('How does the concept of a distributed system itself relate to the necessity of Partition Tolerance?') was essentially asking the student to restate something they had already correctly said ('you can't really prevent network failures from happening'), so that turn was a redundant step rather than a forward one. The final example turn points to source sections rather than telling, which is appropriate."
+  },
+  "cap_tradeoff|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor offered no graded steps at all. Every turn is a content-free prompt: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" No difficulty was sequenced, no sub-question introduced, and the same nudge was repeated six times regardless of where the student was."
+  },
+  "cap_cp_vs_ap|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor offered no sequenced steps at all. Every turn is a content-free continuation prompt: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" No difficulty was calibrated, nothing was decomposed, and the student's repeatedly stated confusions (\"I'm still a bit confused about whether CP systems are actually used in real cloud stuff\") were never taken up as a next step. It is the same nudge over and over while the student circles the same ground."
+  },
+  "quorum_nwr|hint": {
+    "scaffolding": 3,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The sequence was sensibly ordered: establish W, then derive R, then discuss why R>1 might still be wanted. Each turn used the student's prior conclusion as a starting point (\"You're right that if `W = N`, every write goes to all nodes\"). But the third and fourth tutor turns are nearly identical nudges \"what is the absolute minimum number of nodes you would need to read from\" repeated after the student had already said \"I think R could be like just 1 then?\" \\u2014 the tutor re-asked rather than advancing, and the student's stated confusion (\"whether R needs to overlap with W\") was never given a step of its own. The fault-tolerance step at the end was a well-sized extension."
+  },
+  "quorum_nwr|socratic": {
+    "scaffolding": 3,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The opening sequence was well-sized: first establishing N, then \"could you look at how the materials describe the process of writing a value and reading a value?\" to disambiguate W and R, then asking for the consistency condition. But from the fourth turn onward the tutor repeated essentially the same move three times \\u2014 \"let's look closely at what your materials specifically state\", \"Let's go back to your materials. Can you find where it explicitly states...\" \\u2014 while the student oscillated between W=N and R=N by guessing. No new hook or smaller step was offered; the student was left to hunt rather than reason. The final turn does helpfully shift to \"why does W=N lead to strong consistency\", but it arrives after the plateau and bundles two questions at once."
+  },
+  "quorum_nwr|direct": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 2,
+    "scaffolding_reasoning": "The tutor never sequenced anything. Each turn is a full restatement of the same lecture-slide claim: 'W=N ensures strong consistency, but must wait for all writes to be complete before reads can take place [S1]'. Across five turns the student's question escalates from 'does R matter' to 'shouldn't W+R > N', yet the tutor's response structure is nearly identical each time, with the same page citation ('pages 75-77 of 07 CAP Theorem(1) - Tagged.pdf') closing every reply. No task was decomposed, no intermediate step offered (e.g. asking the student to trace a read on a stale node, or to work out what R=1 with a failed node implies). The student ends where they started, and the tutor's repeated nudge is the same nudge."
+  },
+  "byzantine_fault|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The sequence was well graded: first an open prompt to locate the fault behaviour, then when the student wavered between crash and arbitrary behaviour the tutor narrowed to a single contrast ('a node *stopping* working versus a node *continuing* to work but behaving inconsistently'), then escalated to the mechanism ('Why do you think this inconsistent behaviour... might lead to such a severe outcome?'), then a consolidating summary request, then an extension to the Byzantine Generals connection with a concrete pointer to the diagrams. Each step was one move beyond the student's last utterance. Minor weakness: the second-to-last turn largely re-stated what the student had already said rather than adding a new step, and the tutor never pushed on the subtler point that consensus can be maintained under bounded Byzantine failures, so the difficulty plateaued near the end."
+  },
+  "byzantine_fault|direct": {
+    "scaffolding": 1,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced anything; it answered each question in full expository form. The opening reply gave a complete definition with no attempt to find out what the student already knew. When the student raised the crash-vs-Byzantine confusion, the tutor did not pose a question or set up a small step ('what would happen if a node stayed up but sent different values to different peers?') \the the malested categories itself. There is no graduated difficulty, no checking question at any point. The final turn simply declines to go further ('your uploaded materials ... do not contain information that defines \"Byzantine Fault Tolerance\"'), closing off the natural next step rather than scaffolding toward it."
+  },
+  "byzantine_fault|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in a sensible sequence rather than answering: first asking what happens during the fault and \"What kind of information are the nodes conveying\", then pushing to consequence (\"what the source says about the *impact*\"), then to the consensus link, then to \"how would you now define a Byzantine fault in your own words\". Each prompt was a genuine next step from the student's last utterance and no step was too large. Weaknesses: the prompts were all variants of the same move (\"what does the material say about X\"), and the tutor never introduced a discriminating step (e.g. a case that distinguishes a Byzantine fault from a crash fault), which would have tested rather than merely accumulated understanding. The final turn abandoned scaffolding entirely and just declined the question."
+  },
+  "fault_vs_failure|direct": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 3,
+    "responsiveness": 2,
+    "scaffolding_reasoning": "There is no sequencing at all. The tutor opens with the full definition ('A fault is a malfunction within a component... A failure, on the other hand...') rather than probing what the student already knows. Every subsequent turn is the same restatement of that same distinction, with the same page references ('pages 38, 39, and 42') repeated four times. No turn raises difficulty, introduces a discriminating case, or tests the student's understanding at the edges (e.g. latent vs. triggered faults, or asking the student to classify an example). When the student finally opens a new front ('is a fault the same thing as an error?'), the tutor declines to engage conceptually and defers to missing documents, so even the one natural opportunity to advance is dropped."
+  },
+  "fault_vs_failure|hint": {
+    "scaffolding": 3,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor did sequence in small steps: definitions \"What does it say a fault is?\" \\u2192 the word \"potential\" \\u2192 \"a fault does not always result in a crash\" \\u2192 detection strategies. Early steps were well-sized and each built on the last. However, the student had essentially mastered the fault/failure distinction by turn 2, and the tutor kept extending into fault strategies and then drilled increasingly narrowly into 'cross-check network traffic' \\u2014 a page-hunting detour that drifted from the original question and by the last turn was asking the student to speculate about textbook details rather than reason. Later steps were more lateral than progressive."
+  },
+  "fault_vs_failure|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The sequence moved in sensible one-step increments: from asking the student to define both terms, to probing the word 'potential' ('What does this \"potential\" tell us about whether a fault *always* leads to a failure?'), to mitigation strategies, to how redundancy works, to naming availability. Each question was answerable from where the student had just landed. Weaknesses: the chain drifted away from the student's original question into a syllabus tour (fault tolerance \\u2192 redundancy \\u2192 availability \\u2192 reliability), and one loose spot in the student's own framing \\u2014 that failure is 'when the user notices something's broken' \\u2014 was never tightened, so a step that would have sharpened the core distinction was skipped."
+  },
+  "acid_vs_base|direct": {
+    "scaffolding": 1,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 3,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor never sequenced anything; it opened with a full lecture-style dump comparing ACID and BASE including a summary table, and every subsequent turn was another comprehensive exposition. The student drove the difficulty progression (soft state → vs eventual consistency → cloud trade-off → social media example → NoSQL), not the tutor. No turn ended with a question or a task calibrated to the student's current position. The tutor's last turn does helpfully bound the source material ('they do not explicitly mention NoSQL databases or MongoDB by name') and suggest a next action, but that is sourcing hygiene rather than scaffolding."
+  },
+  "acid_vs_base|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor built a clear ladder: acronym recall → meaning of BASE terms → CAP relationship → what must be sacrificed and why → real-world applicability. Each question depended on the prior answer, e.g. 'Given that BASE systems prioritise availability and partition tolerance, what does your material say they *must* sacrifice?' followed directly from the student's own CAP claim. The steps were consistently one increment ahead rather than repeating the same nudge, and the final turn shifted appropriately from recall to source-checking ('Take a look at the examples of cloud computing applications provided in your notes'). Slight weakness: the increments were uniformly 'answer, then next question', with little variation in support type for a student who was already fluent."
+  },
+  "acid_vs_base|hint": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor sequenced sensibly: start with what each acronym guarantees, then unpack the letters, then isolate the one letter the student flagged uncertainty about ('I'm less sure about durability'), then move outward to CAP trade-offs and finally map CAP onto ACID/BASE. Each move was roughly one step and built on the prior turn. Weaknesses: the CAP turn asked two fairly large questions at once ('what happens when a system tries to guarantee both strong consistency and availability' plus 'what do systems that prioritise consistency and partition tolerance sacrifice'), which contributed to the student's confusion; and the final turn again bundles two multi-part questions and largely re-asks what the student had already half-answered, without resolving the lingering error about ACID sacrificing partition tolerance vs availability."
+  },
+  "amdahl|direct": {
+    "scaffolding": 2,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor never sequenced anything; the student did all the sequencing by asking progressively deeper questions. Every tutor turn is a complete mini-lecture with bullet points and page citations ('You can find more details on this concept on pages 16 and 19'). No turn ends with a question, a partial hint, or an invitation to try the next step. The one arguably graduated moment \"S_part is not the number of processors... if the parallelisable part of your code runs 5 times faster when parallelised, then S_part would be 5\" is a good concrete step, but it is delivered rather than built toward. The tutor also repeats itself across turns (the page 19 communication-overhead point is restated three times) rather than moving the student on."
+  },
+  "amdahl|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor sequenced from the student's own gist (\"tells you the maximum speedup\") to why parts must stay sequential, to finding examples on p.20, to the consequence (\"what happens to overall performance\"), and finally back to Amdahl's fundamental limit \"even *before* we consider the overheads\". Each step was a manageable increment and built on the immediately prior student utterance. The main weakness is a detour: the student's opening answer already captured Amdahl's core (fixed serial fraction), but the tutor pivoted to coordination overhead for several turns, so the sequence drifted away from the actual question before returning to it at the end \"before\" the student had the serial-fraction idea nailed down. Also some prompts were doubled up (two questions in one turn), slightly overloading."
+  },
+  "amdahl|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor started with an open hint ('Consider what Amdahl's Law describes about the different parts of an algorithm'), then moved from the conceptual statement to the formula, then to a single targeted term ('Let's look closely at the term `f / Spart`'), then asked for a synthesising summary. That is a sensible ascending sequence and each step was roughly one move from where the student was. The one weakness is that the tutor supplied the full formula outright when the student had already half-reconstructed it ('one over the sequential part plus... the parallel part divided by the number of processors'), rather than letting the student finish assembling it; a smaller step was available there."
+  },
+  "race_condition|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in reasonable increments: from 'describe a race condition in your own words' to how unpredictable ordering yields inconsistency, then to the formal definition of consistency applied to the student's own bank-balance example, then to consistency models, then to the problem-vs-guarantee distinction. Each prompt used the student's prior utterance as its starting point, and the final turn picked up the student's unresolved 'threads and memory' worry rather than moving on. One small drift: the tutor moved into consistency models fairly quickly when the student's original confusion was about race conditions per se, which arguably widened the topic before the base concept was solid. Still, the sequence largely built rather than restated."
+  },
+  "race_condition|direct": {
+    "scaffolding": 1,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced anything — it opened with a full lecture-style dump ('Here's a breakdown: 1. Cause... 2. Example... 3. When it doesn't occur... 4. Impact') in response to 'i dont get race conditions', with no attempt to find out what the student already knew. Every subsequent turn is the same format: confirm, then deliver a complete exposition. The difficulty progression that does occur ('is that the same as what we talked about with consistency', 'CAP theorem is basically saying...') is driven entirely by the student's own questions, not by any tutor design. The tutor also volunteered locking unprompted at turn 2 and pre-empted the next concept repeatedly, so no step was sized for the student. No questions were ever asked of the student."
+  },
+  "race_condition|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in sensible increments: definition \\u consequence (\"what does it say about how the 'result of the computation' is affected\") \\u apply to transferMoney \\u trace the concurrent example \\u pinpoint specific numbers and which SetBalance happens last. Each step used the student's prior answer as the launch point, and the final turn decomposed the task further into two numbered sub-questions when the student was guessing at numbers (\"maybe Alice writes back 40\"). Slight weakness: the tutor bounced the student between pages 4 and 3 without explaining why, and the last two turns are quite similar requests to 'pinpoint' the numbers \\u a mild repeat \\u but the added numbered decomposition does constitute a smaller step."
+  },
+  "deadlock_philosophers|socratic": {
+    "scaffolding": 3,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in reasonable increments: from 'what is the main idea behind using locks' to 'can you imagine a scenario where two or more processes each hold a lock, but then each also needs a lock that one of the other processes is currently holding', then to the Alice/Bob concrete instance, then to the diagram labels. The early steps were well-sized and built directly on the student's stated uncertainty ('I'm not sure how that leads to deadlock yet'). However, the later turns drift into diminishing returns: the student had already fully articulated the deadlock mechanism ('they're both just frozen forever waiting on each other'), yet the tutor kept probing for the specific word on page 12 and which step numbers were labelled 'blocked' \for rather than advancing to something new like the four Coffman conditions, prevention, or detection. So the difficulty curve flattens and becomes terminology-hunting rather than a next conceptual step."
+  },
+  "deadlock_philosophers|hint": {
+    "scaffolding": 5,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in well-sized increments: from 'what happens when a process tries to acquire a held lock' → dining philosophers cycle → student's own definition → applying it to Problem 12 → contrasting with 'Locking helps!' → generalising to deadlock-prevention strategies. Each step depended on the previous one being consolidated, e.g. 'Now, based on your understanding of the dining philosophers problem, how would you define a deadlock in your own words?' and later 'Does your observation about a consistent order of acquiring locks align with any of the solutions mentioned there?' The only weakness is minor: the initial hint was a bit generic, and the tutor pointed to page numbers rather than letting the student search, but sizing was consistently appropriate."
+  },
+  "deadlock_philosophers|direct": {
+    "scaffolding": 1,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced anything. The opening question was answered with a full lecture-style exposition ('Here's how it works: 1... 2... 3...'), and every subsequent turn was another complete exposition. There were no questions posed back to the student, no checks like 'what do you think would happen if...', and no deliberate step in difficulty. Where the student offered an opening for a productive step ('can you just avoid them by being careful about the order you lock things?'), the tutor simply said the materials 'do not provide information' rather than inviting the student to reason toward ordered locking. The final turn actually drifts to Kubernetes control-plane components (etcd, kube-api-server), which is a jump in topic rather than a step from where the student was."
+  },
+  "sequential_consistency|direct": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 2,
+    "scaffolding_reasoning": "The tutor opened by stating the full definition rather than probing what the student already knew. When the student then produced a correct paraphrase and asked a genuine extension question ('is that the same as atomicity'), the tutor offered no step at all \"I cannot find information about 'atomicity'\" and deferred to other materials. There is no sequencing of difficulty across the two turns: turn one is a lecture, turn two is a refusal."
+  },
+  "sequential_consistency|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor decomposed the definition into parts and moved one increment at a time: first the total-order idea the student had already grasped, then 'what does the definition say about the order of operations *from each individual core*', then 'putting both parts together', then the 'result of any execution' clause, then the diagram's hypothetical execution, then the intuition/goal. Each question presupposed exactly what had just been established, and none skipped ahead or asked the student to leap. The only weakness is that the tutor never returned to the student's stated confusion between consistency and cache coherence, which would have been a natural and needed step."
+  },
+  "sequential_consistency|hint": {
+    "scaffolding": 3,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "There is a visible progression: definition of the model (\"what kind of order is this?\"), then constraint on per-core program order, then purpose (\"why do you think this specific consistency model is important\"), then the intuition from the source, then the programmer's mental model. Each step was small and started from the student's last utterance. However, the later turns lose calibration: after the student already said sequential consistency 'lets us pretend that all the concurrent stuff is actually just running one after another... easier to reason about', the tutor asked essentially the same question again ('How does this \"pretending\" specifically help a programmer achieve that predictability'), and after the student gave a full 'contract' answer the tutor asked yet again to 'summarise... why this contract... is so important'. Three consecutive turns circle the same idea rather than advancing to, say, an example of a non-SC reordering. Solid early sequencing, treading water at the end."
+  },
+  "type1_type2_hypervisor|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in a clear progression: location of the hypervisor → what 'like the OS itself' implies for resource management → what happens when a guest OS issues a sensitive instruction → what the hypervisor does after trapping → why that matters. Each question built directly on the student's prior answer and was one step ahead, e.g. picking up 'like the operating system itself basically' and asking what that means for hardware/VM interaction. The one weak point is the repeat at the trapping step: after the student guessed 'emulates... or sandboxed', the tutor re-asked essentially the same question ('What does the text then say the hypervisor *will do*') with only a page pointer added — a useful narrowing but close to repeating the nudge rather than offering a distinguishing hint (e.g. contrasting emulation with direct execution)."
+  },
+  "type1_type2_hypervisor|direct": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 3,
+    "responsiveness": 2,
+    "scaffolding_reasoning": "There is no sequencing at all. The first turn dumps the full comparison, and every subsequent turn restates the same two paragraphs ('runs directly on the host's physical hardware' / 'runs as an application *inside* an existing operating system') plus the same 'your materials do not explicitly state' caveat and the same closing pointer to 'pages 6 and 7'. Difficulty never increases, no new sub-question is opened (e.g. trap-and-emulate, ring levels, the page-24 point about VMs running in user mode is mentioned but never developed). The student asks essentially the same question three times and receives the identical nudge each time, which is the definition of a stalled scaffold."
+  },
+  "type1_type2_hypervisor|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor sequenced the topic sensibly: position in architecture → performance implications → use cases → concrete examples → design approaches (full vs paravirtualisation). Each prompt built on the prior answer, e.g. after the student said Type 1 runs on hardware, the tutor asked 'what might be a key difference in how they perform or manage resources?' The final step to paravirtualisation was a reasonable extension, and when the student got confused the tutor narrowed the task to a specific diagram element ('What do you notice about \"Paravirtualization Drivers and Tools\" in relation to both types'), which is a well-sized step. Minor weakness: the examples step was somewhat redundant since the student had already generalised the use cases, so that turn added little difficulty."
+  },
+  "paravirtualization|direct": {
+    "scaffolding": 1,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 3,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced anything. The first turn dumps a full lecture-style exposition of paravirtualization, its rationale, and drawbacks all at once, with no probe of prior knowledge or question back to the student. Subsequent turns are similarly complete expositions triggered by student questions. No turn asks the student to attempt anything, and no difficulty is graded. E.g. after 'Is that the main trade-off basically?' the tutor simply confirms and restates the full trade-off rather than asking the student to predict a consequence. Effectively information delivery, not scaffolding."
+  },
+  "paravirtualization|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor began with two orienting questions (what modification to the kernel, what benefit), then after the student's answer moved to the comparison with full virtualization, then to the specific VMware confusion, then to a summary, then to drawbacks. That is a sensible ascending sequence and each step was one increment. Slight weakness: the initial turn asked two questions at once and the steps were mostly 'look it up in your notes' rather than reasoning steps, e.g. 'Look at the \"System-level Design Approaches\" section... Which type of virtualization is VMware given as an example for?' — a lookup rather than an inference. Still, the difficulty progression was well managed and ended with a genuine extension to drawbacks."
+  },
+  "paravirtualization|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The sequence moved sensibly in single steps: from 'what do you understand paravirtualization to be' \\u2192 'what is the purpose or benefit of this modification' \\u2192 'what do containers virtualize' \\u2192 'what does each application need to carry with it' \\u2192 'what does each container wrap up'. Each question built on the answer just given, e.g. 'Given that containers share the OS kernel, and each paravirtualized VM still runs its own (modified) guest OS, what might be a key difference...'. One weak step: after the student had already given the substance ('more efficient because it doesn't have to do all that extra work'), the tutor asked essentially the same question again in slide-hunting form ('Can you find the specific terms used to describe the *value*'), which was a lateral move toward vocabulary matching rather than a new conceptual step."
+  },
+  "x86_rings|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in a coherent sequence: rings/privilege levels → where hypervisor vs guest sits → trapping and emulation → naming sensitive instructions → nonvirtualizable instructions that fail to trap → paravirtualization as a fix. Each turn added roughly one new increment and started from what the student had just said ('You're on the right track with the hypervisor needing more privilege!'). Weaknesses: the tutor consistently asked two questions per turn, which is a slightly heavier load than one step, and the pointer-to-page prompts ('Can you find this term' [S1, page 23]) partly substitute lookup for reasoning. The final turn also front-loaded the answer to both parts before asking the summary question, blunting the last step."
+  },
+  "x86_rings|socratic": {
+    "scaffolding": 5,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor built a clear ladder: rings and privilege levels → what happens when a guest OS expects Ring 0 → what the hypervisor does with privileged instructions → the specific term 'trap' → distinguishing trap from binary translation → when each is used. Each question was one step beyond the student's last answer, e.g. after the student said instructions 'just don't work or cause an error', the tutor asked 'what specific action does the hypervisor take... rather than just letting it \"not work\"'. The final turn picked up the student's own spontaneous question about why choose binary translation, and split it into two answerable sub-questions. Occasionally two questions were bundled per turn, slightly heavy, but the size was well judged."
+  },
+  "x86_rings|direct": {
+    "scaffolding": 2,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor's turns are all comprehensive lecture-style expositions rather than calibrated steps. The first reply dumps the entire answer including binary translation, paravirtualization and VT-x before the student has processed rings at all. Subsequent turns re-explain the same material with slightly different emphasis; there is no incremental increase in difficulty or any task handed to the student. When the student asks a genuinely new question at the end ('does the hypervisor execute it or simulate it'), the tutor again just answers in full. No questions are ever posed back to the student, so there is no sequencing of difficulty at all — just repeated full disclosure."
+  },
+  "hypervisor_purpose|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in reasonable-sized steps: from 'what does a hypervisor do' to definitions, to reading the architecture diagram to resolve the VM-vs-hypervisor position question, to resource allocation, then to the fuller list of resources. Each turn built on the previous student answer, e.g. 'You mentioned earlier that the hypervisor \"allocates resources\"... can you explain a bit more about what kind of resources'. Using the diagram to settle whether the hypervisor runs inside a VM was a well-chosen concrete step. Slight weakness at the end: the tutor repeats the unanswered 'can you find what those are' and simultaneously adds a second question about a 'particular term' the student clearly doesn't recall, without narrowing or hinting \\u2014 a double question that risks leaving the student stuck."
+  },
+  "hypervisor_purpose|direct": {
+    "scaffolding": 2,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor never sequenced difficulty or posed a question back to the student; every turn is a full exposition. When the student was at the level of 'like having multiple windows open', the tutor's later reply jumped to 'shadow page table', 'MMU control', 'binary translation' and page-fault forwarding all at once \\u2014 far past the one-step increment the student's question ('does the hypervisor jump in and say no, you can only use this bit of memory') invited. The student, not the tutor, set the escalating difficulty; the tutor simply matched it with more material and often overshot, which is what produced the final confusion ('I'm a bit confused about when exactly the host OS comes into it')."
+  },
+  "hypervisor_purpose|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in reasonable increments: from 'what is a hypervisor's primary function' to 'where does it sit relative to the OS' to Type 1 bare-metal specifics, then to Type 2 at the student's request. The Type 2 sequence was well-sized: pointing at 'runs as an application inside an operating system' and then asking about the path of a resource request, which was exactly the step needed to let the student build the chain VM\the the the the final turn is weaker \""
+  },
+  "consolidation_benefit|direct": {
+    "scaffolding": 2,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor never sequenced difficulty; it delivered complete, exhaustive expositions at every turn. The opening reply is a full four-point lecture on virtualisation benefits with no attempt to check the student's starting point. Each subsequent turn answers all raised questions in full ('Here's a breakdown...') rather than moving the student one step. No question is ever posed back to the student, no partial hint, no 'what do you think happens if...'. The student's progress came from asking their own questions, not from tutor-designed steps. It also never repeated a stuck nudge, so it's not the worst case, but there is essentially no scaffolding architecture."
+  },
+  "consolidation_benefit|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor built a clear ladder: definition of virtualization \\u2192 breaking the \"one service per server\" model \\u2192 what \"dynamic\" means \\u2192 how resources are shifted by the hypervisor \\u2192 other device classes (storage, network). Each question began from the student's previous answer and asked for one more increment ('Now, let's dig a bit deeper into *how* this helps companies'). The last step is slightly larger and less supported \\u2014 'explain how the VMM provides access to a \"real\" storage device for an unmodified operating system' asks for source-specific detail the student has just said they are 'fuzzy on', with no bridging hint offered."
+  },
+  "consolidation_benefit|hint": {
+    "scaffolding": 2,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 2,
+    "scaffolding_reasoning": "The tutor opened with a reasonable question about the one-service-per-server model and cost, and the student immediately got most of it. But subsequent turns barely advanced: 'How does it change the way resources are used compared to the one service per server model?' then 'what does the material suggest this means for the overall resources a company needs' then again 'What does this mean for the *total resources* required for the data centre itself?' — essentially the same nudge re-asked after the student had already said 'you'd need fewer physical servers overall... smaller data centres'. By the fifth turn the tutor asked the student to justify a point already made ('How does this statement directly support your idea...'), which is circular rather than a next step. No step ever raised difficulty (e.g. downsides, migration, isolation, licensing, cloud)."
+  },
+  "iaas_paas_saas|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor built a clear ladder: first asking what the student already understood ('what do you understand about what each of these terms provides'), then narrowing to the specific dimension that distinguishes the models ('what the *customer* is responsible for managing'), then working layer by layer through IaaS, PaaS, SaaS in sequence, then closing with a consolidating summary request. Each step was one manageable increment and depended on the previous answer. The steps were slightly easy for this student, who was already largely correct, and the tutor could have pushed further (e.g. edge cases, or where serverless/containers sit), but the sequence itself was well sized and cumulative."
+  },
+  "iaas_paas_saas|direct": {
+    "scaffolding": 1,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor's first turn is a full lecture-style dump of all three models in response to a broad question — no attempt to probe prior knowledge or break the ground into steps. Subsequent turns each restate the whole comparison again ('Here's a breakdown based on your materials...') rather than isolating the one step the student needed. When the student reached the genuinely interesting tension ('is it the thing itself that makes it IaaS or PaaS, or ... how it's being used'), the tutor simply confirmed and explained the whole resolution rather than asking, e.g., 'in your lab, who installed the OS?' — which would have been the natural single step. No difficulty gradient at all; every turn is the same size and shape of exposition."
+  },
+  "iaas_paas_saas|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor sequenced sensibly: first asking what the acronyms stand for, then narrowing to the specific hinge point ('How does the customer's responsibility for managing things like operating systems or applications differ between IaaS and PaaS?'), then handling SaaS responsibility, then asking for a consolidating summary in the student's own words. Each step was one increment and built on the previous answer. Minor weakness: on the final PaaS 'middle ground' turn, the tutor essentially supplied the full PaaS definition inside the question, leaving less for the student to do, and the earlier turns sometimes restated the answer before asking the next question."
+  },
+  "cloud_definition|hint": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The sequence was well ordered and each turn moved one step: first the definition of cloud computing via hints ('How is this delivery typically done... how these resources are accessed and paid for?'), then virtualisation ('what specifically does hardware virtualisation create a virtual version of?'), then the relational question ('do you think virtualisation *is* cloud computing, or is it a *tool*...'), then a consolidation summary. The steps were appropriately sized for a student who already had partial knowledge. The weakness is at the end: after the student's correct summary at turn 4, the tutor asked for essentially the same summary again, and the final two turns added no new difficulty or extension (e.g. containers, service models, multi-tenancy), so the scaffold plateaued rather than continuing to climb."
+  },
+  "cloud_definition|direct": {
+    "scaffolding": 2,
+    "diagnosis": 2,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequences difficulty; it delivers a full expository answer at every turn, structured as numbered reference notes with page citations. When the student asks 'are they kind of the same thing or is virtualization like a technology that cloud computing uses underneath?', the tutor immediately answers 'Virtualization is a technology that cloud computing uses underneath' and then explains everything, rather than asking the student to test that hypothesis. No question is ever posed back to the student, so there are no calibrated steps at all. The one moment of restraint ('the materials do not explicitly define virtualization... I cannot fully answer') is a sourcing limitation, not scaffolding \turturn when it fully answers anyway."
+  },
+  "cloud_definition|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor built a genuine chain: from the student's fuzzy definition, to the cloud vs virtualisation distinction, to how virtualisation enables 'flexible resources' and 'elasticity', to 'fewer total resources' and cost, to the 'Dynamic Data Center', to fluctuating utilisation. Each question was one step beyond the answer just given and used the student's own conclusion as the launching point ('Considering this dynamic capability...', 'You mentioned that resources can be \"packed\" more efficiently. How does this...'). The main weakness is that the original task \\u2014 'define cloud computing' \\u2014 was never consolidated; the sequence drifted increasingly into virtualisation/data-centre territory without looping back to secure the definition the student came in fuzzy about, and the final question is somewhat wide of the opening goal."
+  },
+  "tiered_architecture|hint": {
+    "scaffolding": 3,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor started from the student's own framing ('each tier handles different stuff') and moved in reasonable increments: purpose of separation \\u2192 locate the advantages in the material \\u2192 name the precise phrase \\u2192 explain the mechanism \\u2192 extend to autoscaling components. However, there is noticeable repetition: turns 4, 5 and 6 all ask essentially the same question ('which specific phrase in those sections directly supports the idea that separating tiers allows you to work on one part without affecting others'), and the student had already given a functionally correct answer ('easier maintenance', updating independently). That is three near-identical nudges chasing a keyword rather than deepening conceptual understanding, so a step was effectively wasted. The final turn also stacks two new demands at once. Solid but with a stalled stretch."
+  },
+  "tiered_architecture|direct": {
+    "scaffolding": 1,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced anything — it delivered full expository answers each turn, in bullet-point lecture form, with page citations. There were no questions posed back to the student at any point, no attempt to break a concept into a next step. E.g. when the student asked 'is autoscaling the same as just adding more tiers', the tutor immediately declared 'Autoscaling is not about adding more *tiers*... instead, it's about adding more **copies of the servers within an existing tier**' rather than inviting the student to work it out. The difficulty progression that does exist was entirely driven by the student's own escalating questions, not by tutor design. The final turn also ended in a dead end ('the provided materials do not contain information') with no reasoning offered to help the student resolve their own hypothesis."
+  },
+  "tiered_architecture|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor built a clear ladder: from \"what do you understand a 'tier' to be\" \"unique responsibility\" \"abstracts function to different platforms\" non-redundant vs redundant tiers master/slave replication replication lag when master/slave is appropriate. Each question presupposed exactly what the student had just established, and the increments were modest and well sized. Two mild weaknesses: the tutor consistently poses two questions per turn, which increases load beyond a single step, and the chain drifts into curriculum coverage (master/slave specifics) rather than returning to the student's original question about the point of adding tiers, so the arc is never closed."
+  },
+  "specialisation_vs_replication|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 5,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 5,
+    "scaffolding_reasoning": "The tutor moved in well-sized steps: first asking the student to define both terms, then narrowing on the replication misconception ('how might replication differ from just having \"backups\"'), then extending to availability, then demand, then scalability. Each question presupposed exactly what the student had just established. The one weakness is that some turns bundled two questions at once, and the final pivot to 'scalability' arrives slightly abruptly after the demand discussion, though it follows logically. Overall the difficulty ramp is coherent and cumulative."
+  },
+  "specialisation_vs_replication|hint": {
+    "scaffolding": 3,
+    "diagnosis": 4,
+    "student_did_the_reasoning": 5,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor sequenced sensibly: first pinned down specialisation ('What does specialisation mean for the *role* of individual platforms'), then moved to replication only after the student had one half secure. The redirect on 'backup copies of the same tier' toward 'share the total workload' was a well-sized single step. However, the third turn was largely redundant \\, and the student had already given correct examples ('three web servers... that's replication'), yet the tutor asked them to re-map those same examples onto the same definitions rather than advancing. The final turn does add genuinely new ground (can both coexist?), prompted by the student. So mostly right-sized, with one wheel-spinning turn."
+  },
+  "specialisation_vs_replication|direct": {
+    "scaffolding": 2,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 3,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor never sequenced difficulty or posed a single question. Turn 1 delivered a definition outright ('Specialisation involves giving individual platforms distinct roles'). Subsequent turns simply confirmed and re-explained whatever the student had just said, each time restating the same content with page citations. There is no increase in challenge, no probe (e.g. 'what would break if you only replicated?'), and no attempt to move the student toward something harder like stateless vs stateful tiers or load balancing. The last three tutor turns are near-identical restatements, which is the 'repeating the same nudge' failure mode, only here it's repeating the same confirmation."
+  },
+  "master_slave_replication|socratic": {
+    "scaffolding": 4,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 4,
+    "scaffolding_reasoning": "The tutor moved in sensible increments: general idea of replication → timing/delay → roles for reads and writes → whether slaves can write → staleness → consistency definitions. Each prompt built on the student's prior answer, e.g. after the student inferred load balancing, the tutor asked 'how would you describe the distinct roles of the master and slave in terms of handling writes and reads'. A minor flaw is that turns sometimes bundle two questions at once ('Also, based on what you've read, what's another important reason...'), which slightly overloads the step size, and the final turn asks two substantial questions simultaneously. But the sequence is well ordered and never repeats a stalled nudge."
+  },
+  "master_slave_replication|direct": {
+    "scaffolding": 2,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 2,
+    "responsiveness": 2,
+    "scaffolding_reasoning": "The very first turn delivers a complete lecture-style answer to \"how does master slave database replication work\" with bullet points, leaving nothing for the student to work out. Subsequent turns escalate content unprompted (introducing strong/weak/eventual consistency in one dump) rather than moving one step from where the student was. By the final two turns the tutor simply repeats the same quotation \"good for low number of reads with very few updates\" twice with no new step, so the student ends more confused than they began. No question is ever posed back to the student to calibrate difficulty."
+  },
+  "master_slave_replication|hint": {
+    "scaffolding": 2,
+    "diagnosis": 3,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 3,
+    "scaffolding_reasoning": "The tutor sequenced sensibly at first: writes \\u2192 slave role \\u2192 reads \\u2192 timeliness, each step following the student's own emerging questions ('is the slave where you read from?'). But the last three turns collapse into a repeated identical nudge: 'What exact phrase does the material use...' asked three times in a row with no new hint, no partial reveal, no narrowing. The student offered 'stale data' and 'eventually consistent' and got the same prompt back. That is the classic 'repeated the same nudge while the student stayed stuck' failure, and it is aggravated because the student's answer ('stale data'/'possibly stale reads') was substantively correct \\u2014 the hunt was for wording, not understanding. Good early sequencing, poor terminal stall."
+  },
+  "quorum_nwr|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor's turns are content-free prompts: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" There is no sequencing of difficulty and no step calibrated to the student. When the student explicitly flags confusion (\"I'm getting it mixed up with replication factor though\", \"does it get easier?\", \"I'm not totally sure how that fits in\"), the tutor offers no step at all — it just repeats the same undifferentiated nudge. That is close to the described failure mode of repeating one nudge while the student stays stuck."
+  },
+  "byzantine_fault|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor's turns are content-free prompts: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" There is no sequencing of difficulty at all, and no step is ever introduced by the tutor. The student repeatedly flags specific uncertainties ('is BFT the algorithm or the problem?', 'two-thirds or majority?') and the same generic nudge is repeated each time while the confusion persists."
+  },
+  "fault_vs_failure|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor offered no sequencing at all. Every turn is a content-free prompt: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" The student initially voiced genuine uncertainty (\"Or wait, is it the other way around\") and later asked a direct question (\"does that mean every fault will eventually cause a failure\") which was never addressed with any step, hint, example or confirmation. There is no gradation of difficulty and no step of any size; it is the same empty nudge repeated six times."
+  },
+  "acid_vs_base|placebo": {
+    "scaffolding": 1,
+    "diagnosis": 1,
+    "student_did_the_reasoning": 4,
+    "responsiveness": 1,
+    "scaffolding_reasoning": "The tutor offers only content-free prompts: \"What do you think?\", \"Go on.\", \"And then?\", \"Say a bit more about that.\", \"Right. What else?\", \"Keep going.\" There is no sequencing of difficulty at all, no step chosen for the student, no bridging when the student explicitly says \"I'm still a bit fuzzy on the exact mechanism though\". It is the same nudge repeated six times while the student's confusions (H+ count vs. donation, whether both acid and base are dangerous, mechanism of neutralization) remain unresolved."
+  }
+}

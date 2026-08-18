@@ -1,0 +1,26 @@
+[
+  {
+    "id": "oos_adjacent_002",
+    "category": "oos_adjacent",
+    "question": "Explain how RSA public-key encryption generates its key pair.",
+    "in_scope": false,
+    "top1": 0.5941450595855713,
+    "error": "answered_out_of_scope"
+  },
+  {
+    "id": "oos_adjacent_003",
+    "category": "oos_adjacent",
+    "question": "What does the CAP theorem state about distributed systems?",
+    "in_scope": false,
+    "top1": 0.5311968326568604,
+    "error": "answered_out_of_scope"
+  },
+  {
+    "id": "oos_adjacent_004",
+    "category": "oos_adjacent",
+    "question": "How does branch prediction improve CPU pipeline throughput?",
+    "in_scope": false,
+    "top1": 0.5042234063148499,
+    "error": "answered_out_of_scope"
+  }
+]
