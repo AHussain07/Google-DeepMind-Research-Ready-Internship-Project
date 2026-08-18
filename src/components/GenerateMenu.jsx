@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { generateMaterial, materialDownloadUrl } from '../api/studyBot.js'
+import { downloadMaterial, generateMaterial } from '../api/studyBot.js'
 import Markdown from './Markdown.jsx'
 
 const MATERIAL_TYPES = [
@@ -7,18 +7,37 @@ const MATERIAL_TYPES = [
   { id: 'flashcards', label: 'Flashcards' },
   { id: 'faq', label: 'FAQ' },
   { id: 'study_guide', label: 'Study guide' },
+  { id: 'concept_map', label: 'Concept map' },
 ]
 
-const PREVIEW_LIMIT = 900
+// Long enough to show a whole generation in the usual case. At 900 characters
+// a study guide previewed at about one per cent of itself, so the dialog said
+// nothing about what had actually been produced.
+const PREVIEW_LIMIT = 12000
 
-// Four Generate actions. Clicking one opens a dialog to pick the documents
-// to generate from, then shows a preview with Markdown and PDF downloads.
+function buildPreview(content) {
+  if (!content || content.length <= PREVIEW_LIMIT) {
+    return { text: content, truncated: false }
+  }
+  let cut = content.slice(0, PREVIEW_LIMIT)
+  // Never end inside a fenced block: the unclosed fence would swallow the rest
+  // of the preview, and half a diagram cannot be drawn.
+  const fences = cut.match(/```/g)?.length ?? 0
+  if (fences % 2 === 1) cut = cut.slice(0, cut.lastIndexOf('```'))
+  return { text: `${cut.trimEnd()}\n\n…`, truncated: true }
+}
+
+// Five Generate actions. Clicking one opens a dialog to pick the documents to
+// generate from, then shows a preview alongside every download the server
+// managed to build for it: Markdown, PDF, and an Anki deck for flashcards.
 export default function GenerateMenu({ documents }) {
   const [materialType, setMaterialType] = useState(null) // dialog open when set
   const [selectedIds, setSelectedIds] = useState([])
   const [phase, setPhase] = useState('pick') // 'pick' | 'working' | 'done'
   const [result, setResult] = useState(null)
   const [error, setError] = useState(null)
+  const [downloading, setDownloading] = useState(null) // the format in flight
+  const [downloadError, setDownloadError] = useState(null)
 
   const readyDocuments = documents.filter((doc) => doc.status === 'ready')
   const activeLabel = MATERIAL_TYPES.find((type) => type.id === materialType)?.label || ''
@@ -31,6 +50,7 @@ export default function GenerateMenu({ documents }) {
     setPhase('pick')
     setResult(null)
     setError(null)
+    setDownloadError(null)
   }
 
   function close() {
@@ -66,10 +86,19 @@ export default function GenerateMenu({ documents }) {
     }
   }
 
-  const preview =
-    result && result.content.length > PREVIEW_LIMIT
-      ? `${result.content.slice(0, PREVIEW_LIMIT)}…`
-      : result?.content
+  async function download(format) {
+    setDownloading(format)
+    setDownloadError(null)
+    try {
+      await downloadMaterial(result.generationId, format, result.filename)
+    } catch (err) {
+      setDownloadError(err.message || 'That download failed. Please try again.')
+    } finally {
+      setDownloading(null)
+    }
+  }
+
+  const preview = buildPreview(result?.content)
 
   return (
     <div className="generate-bar">
@@ -166,50 +195,48 @@ export default function GenerateMenu({ documents }) {
 
             {phase === 'done' && result && (
               <>
-                <Markdown className="modal-preview">{preview}</Markdown>
+                <Markdown className="modal-preview">{preview.text}</Markdown>
+                {preview.truncated && (
+                  <p className="modal-note">
+                    Preview shortened. The download has the whole{' '}
+                    {activeLabel.toLowerCase()}.
+                  </p>
+                )}
+                {downloadError && <p className="modal-error">{downloadError}</p>}
                 <div className="modal-actions">
                   <button type="button" className="modal-secondary" onClick={close}>
                     Close
                   </button>
-                  {result.materialType === 'flashcards' ? (
-                    // Flashcards export to Anki. Fall back to Markdown only when
-                    // the Anki deck cannot be built on this server.
-                    result.apkgAvailable ? (
-                      <a
-                        className="modal-primary modal-download"
-                        href={materialDownloadUrl(result.generationId, 'apkg')}
-                        download
-                      >
-                        Download Anki deck
-                      </a>
-                    ) : (
-                      <a
-                        className="modal-primary modal-download"
-                        href={materialDownloadUrl(result.generationId, 'markdown')}
-                        download
-                      >
-                        Download Markdown
-                      </a>
-                    )
-                  ) : (
-                    <>
-                      <a
-                        className="modal-primary modal-download"
-                        href={materialDownloadUrl(result.generationId, 'markdown')}
-                        download
-                      >
-                        Download Markdown
-                      </a>
-                      {result.pdfAvailable && (
-                        <a
-                          className="modal-primary modal-download"
-                          href={materialDownloadUrl(result.generationId, 'pdf')}
-                          download
-                        >
-                          Download PDF
-                        </a>
-                      )}
-                    </>
+                  {/* Every format the server built for this material. The Anki
+                      deck is offered alongside the others rather than in place
+                      of them, so flashcards keep their Markdown and PDF too. */}
+                  <button
+                    type="button"
+                    className="modal-primary modal-download"
+                    disabled={downloading !== null}
+                    onClick={() => download('markdown')}
+                  >
+                    {downloading === 'markdown' ? 'Preparing…' : 'Download Markdown'}
+                  </button>
+                  {result.pdfAvailable && (
+                    <button
+                      type="button"
+                      className="modal-primary modal-download"
+                      disabled={downloading !== null}
+                      onClick={() => download('pdf')}
+                    >
+                      {downloading === 'pdf' ? 'Preparing…' : 'Download PDF'}
+                    </button>
+                  )}
+                  {result.apkgAvailable && (
+                    <button
+                      type="button"
+                      className="modal-primary modal-download"
+                      disabled={downloading !== null}
+                      onClick={() => download('apkg')}
+                    >
+                      {downloading === 'apkg' ? 'Preparing…' : 'Download Anki deck'}
+                    </button>
                   )}
                 </div>
               </>

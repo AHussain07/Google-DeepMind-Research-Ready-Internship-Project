@@ -26,9 +26,10 @@ export function readCache() {
     if (!data || !Array.isArray(data.conversations)) return null
     return {
       conversations: data.conversations,
-      messagesByConv: data.messagesByConv && typeof data.messagesByConv === 'object'
-        ? data.messagesByConv
-        : {},
+      messagesByConv:
+        data.messagesByConv && typeof data.messagesByConv === 'object'
+          ? data.messagesByConv
+          : {},
     }
   } catch {
     return null
@@ -48,7 +49,10 @@ export function writeCache({ conversations, messagesByConv }) {
     }
     localStorage.setItem(
       KEY,
-      JSON.stringify({ conversations: conversations || [], messagesByConv: trimmedMessages }),
+      JSON.stringify({
+        conversations: conversations || [],
+        messagesByConv: trimmedMessages,
+      }),
     )
   } catch {
     // Private mode or quota exceeded: skip caching, the app still works.

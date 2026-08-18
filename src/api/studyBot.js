@@ -81,7 +81,11 @@ function mapMessage(message) {
 // start the backend takes a few seconds to bind its port; probing a cheap
 // endpoint with a short per-attempt timeout lets the UI attach the instant it is
 // up, rather than losing seconds to slow failures on the real data endpoints.
-export async function waitForBackend({ signal, perAttemptMs = 1000, intervalMs = 300 } = {}) {
+export async function waitForBackend({
+  signal,
+  perAttemptMs = 1000,
+  intervalMs = 300,
+} = {}) {
   for (;;) {
     if (signal?.aborted) return false
     const attempt = new AbortController()
@@ -270,9 +274,42 @@ export async function generateMaterial({ materialType, documentIds }) {
   }
 }
 
-// The download endpoint sets Content-Disposition, so a plain link works.
 export function materialDownloadUrl(generationId, format) {
   return `${BASE}/generate/${generationId}/download?format=${format}`
+}
+
+const DOWNLOAD_EXTENSIONS = { markdown: 'md', pdf: 'pdf', apkg: 'apkg' }
+
+/*
+ * Fetch a generated material and save it.
+ *
+ * A plain <a download> looked simpler, but the browser follows it whatever the
+ * status is: an export the server could not build (or a generation dropped
+ * from the in-memory cache by a restart) silently saved the JSON error body as
+ * a file, with nothing shown in the dialog. Fetching first means a failure
+ * raises and the caller can say so.
+ */
+export async function downloadMaterial(generationId, format, filename) {
+  const res = await fetch(materialDownloadUrl(generationId, format))
+  if (!res.ok) {
+    let detail = res.statusText
+    try {
+      detail = (await res.json()).detail || detail
+    } catch {
+      // Non JSON error body, keep the status text.
+    }
+    throw new Error(detail)
+  }
+
+  const blob = await res.blob()
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `${filename}.${DOWNLOAD_EXTENSIONS[format] || format}`
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
 }
 
 // ---------------------------------------------------------------------------
