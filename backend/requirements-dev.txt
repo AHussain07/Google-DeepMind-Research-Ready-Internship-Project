@@ -1,5 +1,9 @@
-# Development tooling. Install alongside requirements.txt:
+# Development and test tooling. Install alongside requirements.txt:
 #   pip install -r requirements.txt -r requirements-dev.txt
 -r requirements.txt
 
 ruff>=0.6
+pytest>=8.0
+# The evaluation suite's threshold sweep plots its distributions; matplotlib
+# also supplies the DejaVu fonts the PDF export looks for first.
+matplotlib>=3.8
